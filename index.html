@@ -2,306 +2,1039 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A.T.S. Consulting | Accounting, Tax & Business Advisory</title>
-<meta name="description" content="A.T.S. Consulting provides accounting, taxation, corporate compliance, business advisory and accounting technology solutions in Nepal.">
-<style>
-:root {
-  --navy:#102b50;
-  --blue:#1769aa;
-  --cyan:#27b5d9;
-  --ink:#192c42;
-  --muted:#64748b;
-  --light:#f3f7fb;
-  --white:#ffffff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.7}
-a{text-decoration:none;color:inherit}
-.container{width:min(1160px,90%);margin:auto}
-.topbar{background:var(--navy);color:#dce9f7;font-size:13px;padding:8px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #102b5010}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.logo{font-size:25px;font-weight:800;color:var(--navy);letter-spacing:1px}
-.logo span{color:var(--cyan)}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:600;line-height:1}
-.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:600}
-.links a:hover{color:var(--blue)}
-.contact-btn{background:var(--blue);color:white!important;padding:12px 19px;border-radius:4px}
-.hero{background:linear-gradient(110deg,#102b50f5,#164d7de8),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800') center/cover;color:white;padding:115px 0 120px}
-.hero-content{max-width:760px}
-.eyebrow{color:#70d8ef;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:20px}
-h1{font-size:clamp(38px,5.5vw,64px);line-height:1.12;letter-spacing:-1.5px;margin-bottom:24px}
-.hero p{font-size:18px;color:#e0eaf4;max-width:650px;margin-bottom:32px}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 24px;border-radius:4px;font-weight:bold;font-size:14px}
-.btn-primary{background:var(--cyan);color:var(--navy)}
-.btn-outline{border:1px solid #ffffff99;color:white}
-.section{padding:85px 0}
-.section-light{background:var(--light)}
-.section-heading{text-align:center;max-width:700px;margin:0 auto 45px}
-.kicker{color:var(--blue);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold}
-h2{font-size:clamp(29px,4vw,40px);line-height:1.2;color:var(--navy);margin:12px 0 15px}
-.section-heading p,.about-copy p{color:var(--muted)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-visual{min-height:350px;background:linear-gradient(140deg,#12365d,#1682ad);border-radius:8px;padding:40px;color:white;display:flex;flex-direction:column;justify-content:flex-end}
-.about-visual strong{font-size:30px;line-height:1.2}
-.about-copy p{margin:15px 0}
-.text-link{color:var(--blue);font-weight:bold;display:inline-block;margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.service{background:white;padding:28px;border:1px solid #e6edf4;border-radius:6px;transition:.2s}
-.service:hover{transform:translateY(-5px);box-shadow:0 12px 30px #102b5010}
-.service .number{color:var(--cyan);font-weight:bold;font-size:13px;letter-spacing:2px}
-.service h3{color:var(--navy);font-size:19px;margin:12px 0}
-.service p{color:var(--muted);font-size:14px}
-.feature-band{background:var(--navy);color:white;padding:65px 0}
-.feature-band .container{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.feature-band h2{color:white;max-width:650px;margin:8px 0}
-.feature-band p{color:#d1e0ef}
-.industries{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.industry{padding:25px 15px;background:white;border:1px solid #e5edf5;text-align:center;color:var(--navy);font-weight:bold;border-radius:5px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info p{color:var(--muted);margin:12px 0}
-.contact-card{background:white;border:1px solid #e5edf5;padding:30px;border-radius:6px}
-.contact-card a{color:var(--blue);font-weight:bold}
-footer{background:#0b2039;color:#d5e1ed;padding:45px 0 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;margin-bottom:35px}
-footer h3{color:white;margin-bottom:12px}
-footer p,footer a{font-size:14px;color:#c0cedd}
-footer a{display:block;margin:7px 0}
-.copyright{border-top:1px solid #ffffff20;padding-top:18px;font-size:12px;color:#9eb0c4}
-@media(max-width:800px){
- .links{gap:12px;font-size:12px}
- .nav{height:auto;min-height:75px;flex-wrap:wrap;padding:15px 0}
- .grid{grid-template-columns:repeat(2,1fr)}
- .about-grid,.contact-grid{grid-template-columns:1fr}
- .industries{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:540px){
- .links{width:100%;overflow-x:auto;padding:10px 0}
- .links a{white-space:nowrap}
- .topbar .container{font-size:11px}
- .hero{padding:80px 0}
- .grid{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr}
- .section{padding:65px 0}
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-/* ATS SERVICES DROPDOWN */
-.nav-dropdown {
-  position: relative;
-  display: inline-block;
-}
+  <title>A.T.S. Consulting | Accounting, Tax & Business Advisory</title>
 
-.nav-dropdown summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 10px 14px;
-}
+  <meta name="description" content="A.T.S. Consulting provides accounting, taxation, company compliance, financial reporting and professional accounting training in Nepal.">
 
-.nav-dropdown summary::-webkit-details-marker {
-  display: none;
-}
+  <meta name="theme-color" content="#0b2341">
 
-.nav-dropdown summary::after {
-  content: " ▾";
-}
+  <style>
+    :root {
+      --navy: #0b2341;
+      --blue: #1266a8;
+      --cyan: #12a8c7;
+      --light: #f3f7fb;
+      --white: #ffffff;
+      --text: #26364a;
+      --muted: #68788b;
+      --border: #e3eaf1;
+      --shadow: 0 12px 35px rgba(11, 35, 65, 0.08);
+    }
 
-.dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 290px;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  padding: 10px;
-  z-index: 9999;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.nav-dropdown[open] .dropdown-menu {
-  display: block;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-.dropdown-menu a {
-  display: block;
-  padding: 12px 14px;
-  color: #183b5b;
-  text-decoration: none;
-  border-radius: 6px;
-  font-size: 14px;
-  transition: 0.2s;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
 
-.dropdown-menu a:hover {
-  background: #eaf5fb;
-  color: #087eaa;
-}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-@media (hover: hover) and (min-width: 769px) {
-  .nav-dropdown:hover .dropdown-menu {
-    display: block;
-  }
-}
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
 
-@media (max-width: 768px) {
-  .dropdown-menu {
-    position: static;
-    min-width: 100%;
-    box-shadow: none;
-    margin-top: 8px;
-    background: #f5f8fb;
-  }
-}
+    /* TOP BAR */
 
+    .topbar {
+      background: var(--navy);
+      color: #dce8f4;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    .topbar-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .nav-links .nav-cta {
+      background: var(--blue);
+      color: var(--white);
+      padding: 11px 19px;
+      border-radius: 5px;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 28px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        linear-gradient(110deg, rgba(8, 31, 59, 0.97), rgba(13, 79, 126, 0.91)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+      color: var(--white);
+      padding: 115px 0 120px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: #72d7e7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #dce8f4;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s;
+      margin: 4px 8px 4px 0;
+    }
+
+    .button-primary {
+      background: var(--cyan);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #078ba9;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border: 1px solid rgba(255,255,255,0.7);
+      color: white;
+    }
+
+    .button-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* SECTION COMMON */
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* INTRO */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .intro-copy h2 {
+      color: var(--navy);
+      font-size: 34px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .intro-copy p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .intro-panel {
+      background: var(--light);
+      border-left: 5px solid var(--cyan);
+      padding: 35px;
+      border-radius: 8px;
+    }
+
+    .intro-panel h3 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .intro-panel p {
+      color: var(--muted);
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: var(--light);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 30px 25px;
+      border-radius: 8px;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #b8dce8;
+    }
+
+    .service-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      background: #e5f6fa;
+      color: var(--blue);
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 11px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* LIBRARY */
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .library-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      background: white;
+    }
+
+    .library-card .category {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .library-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin: 12px 0;
+    }
+
+    .library-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .library-card .read-more {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* COURSE */
+
+    .course-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .course-section .section-heading h2 {
+      color: white;
+    }
+
+    .course-section .section-heading p {
+      color: #c3d1df;
+    }
+
+    .course-box {
+      background: #123456;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .course-box h3 {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .course-box p {
+      color: #d0dce8;
+      margin-bottom: 18px;
+    }
+
+    .course-list {
+      list-style: none;
+      color: #e3edf6;
+      font-size: 14px;
+    }
+
+    .course-list li {
+      margin: 8px 0;
+    }
+
+    .course-list li::before {
+      content: "✓";
+      color: #65d6e5;
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .course-highlight {
+      background: white;
+      color: var(--navy);
+      padding: 28px;
+      border-radius: 8px;
+    }
+
+    .course-highlight h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .course-highlight p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: var(--light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-card h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin: 9px 0;
+      font-size: 14px;
+    }
+
+    .contact-card strong {
+      color: var(--navy);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #071a30;
+      color: #c3d1df;
+      padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 35px;
+    }
+
+    footer h3,
+    footer h4 {
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    footer p,
+    footer a {
+      color: #c3d1df;
+      font-size: 13px;
+    }
+
+    footer a:hover {
+      color: #65d6e5;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.13);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* WHATSAPP FLOAT BUTTON */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      background: #20b967;
+      color: white;
+      padding: 13px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+    }
+
+    .whatsapp-float:hover {
+      background: #159c54;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .intro-grid,
+      .course-box {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid,
+      .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-content {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .card-grid,
+      .library-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .course-box {
+        padding: 25px;
+      }
+
+      .intro-panel {
+        padding: 25px;
+      }
+
+      .brand {
+        font-size: 23px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="topbar">
- <div class="container">
-  <span>Professional Accounting & Business Advisory</span>
-  <span>Itahari, Sunsari, Nepal &nbsp; | &nbsp; +977 9841347915</span>
- </div>
-</div>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container topbar-content">
+      <span>Accounting · Taxation · Business Advisory</span>
+      <span>Itahari, Sunsari, Nepal | +977 9841347915</span>
+    </div>
+  </div>
 
-<header>
- <div class="container nav">
-  <a class="logo" href="#">A.T.S.<span> CONSULTING</span><small>ACCOUNTING · TAX · TECHNOLOGY</small></a>
-  <nav class="links">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   
-<details class="nav-dropdown">
-  <summary>Services</summary>
-  <div class="dropdown-menu">
-    <a href="#company-services">Company Registration & Compliance</a>
-    <a href="#accounting">Accounting & Bookkeeping</a>
-    <a href="#taxation">Taxation & VAT Services</a>
-    <a href="#financial-reporting">Financial Reporting</a>
-    <a href="#financial-planning">Financial Planning & Projections</a>
-    <a href="#professional-training">Professional Accounting Training</a>
-  </div>
-</details>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
 
-   <a href="#industries">Industries</a>
-   <a href="#training">Training</a>
-   <a href="#contact" class="contact-btn">Contact Us</a>
-  </nav>
- </div>
-</header>
+      <a href="#home" class="brand">
+        A.T.S.<span> CONSULTING</span>
+        <small>ACCOUNTING · TAX · TECHNOLOGY</small>
+      </a>
 
-<main>
-<section class="hero" id="home">
- <div class="container hero-content">
-  <div class="eyebrow">Your Business. Our Expertise.</div>
-  <h1>Building Better Businesses Through Financial Intelligence.</h1>
-  <p>We help businesses simplify accounting, navigate taxation, strengthen compliance and embrace technology for sustainable growth.</p>
-  <div class="actions">
-   <a class="btn btn-primary" href="#services">Explore Our Services</a>
-   <a class="btn btn-outline" href="#contact">Talk to Our Team</a>
-  </div>
- </div>
-</section>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
 
-<section class="section" id="about">
- <div class="container about-grid">
-  <div class="about-visual">
-   <div class="eyebrow">A.T.S. Consulting</div>
-   <strong>Clarity in Numbers.<br>Confidence in Business.</strong>
-   <p style="color:#dceaf5;margin-top:15px">Accounting · Taxation · Advisory · Technology</p>
-  </div>
-  <div class="about-copy">
-   <div class="kicker">Who We Are</div>
-   <h2>Your Partner in Business Growth</h2>
-   <p>A.T.S. Consulting is a professional business support firm based in Itahari, Nepal. We aim to make accounting, taxation and corporate compliance simpler and more accessible for businesses.</p>
-   <p>Our approach combines practical financial expertise, responsive client service and modern technology to help organizations make informed decisions.</p>
-   <a class="text-link" href="#contact">Connect with ATS →</a>
-  </div>
- </div>
-</section>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#library">Library</a>
+        <a href="#course">Course</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
+      </nav>
 
-<section class="section section-light" id="services">
- <div class="container">
-  <div class="section-heading">
-   <div class="kicker">What We Do</div>
-   <h2>Our Professional Services</h2>
-   <p>Practical solutions for every stage of your business journey.</p>
-  </div>
-  <div class="grid">
-   <article class="service"><div class="number">01 / ACCOUNTING</div><h3>Accounting & Bookkeeping</h3><p>Financial records, bookkeeping, financial statements and management reporting support.</p></article>
-   <article class="service"><div class="number">02 / TAXATION</div><h3>Taxation Services</h3><p>PAN, VAT, TDS, tax returns, reconciliation and tax compliance assistance.</p></article>
-   <article class="service"><div class="number">03 / CORPORATE</div><h3>Corporate Services</h3><p>Company registration, amendments, statutory updates and corporate compliance support.</p></article>
-   <article class="service"><div class="number">04 / ADVISORY</div><h3>Business Advisory</h3><p>Business plans, financial projections, feasibility studies and decision support.</p></article>
-   <article class="service"><div class="number">05 / TECHNOLOGY</div><h3>Accounting Technology</h3><p>Accounting software, Excel solutions, workflow improvement and digital automation.</p></article>
-   <article class="service"><div class="number">06 / EDUCATION</div><h3>Professional Training</h3><p>Practical accounting, taxation, Excel and accounting software training.</p></article>
-  </div>
- </div>
-</section>
+    </div>
+  </header>
 
-<section class="feature-band" id="training">
- <div class="container">
-  <div>
-   <div class="eyebrow">ATS Professional Training</div>
-   <h2>Learn Practical Skills. Build Your Professional Future.</h2>
-   <p>Hands-on accounting, taxation, Excel and accounting software training.</p>
-  </div>
-  <a class="btn btn-primary" href="https://wa.me/9779841347915">Enquire About Training</a>
- </div>
-</section>
+  <!-- HOME -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Your Business. Our Expertise.</div>
 
-<section class="section" id="industries">
- <div class="container">
-  <div class="section-heading">
-   <div class="kicker">Who We Support</div>
-   <h2>Industries We Serve</h2>
-   <p>Supporting businesses and organizations with practical financial solutions.</p>
-  </div>
-  <div class="industries">
-   <div class="industry">Small & Medium Businesses</div>
-   <div class="industry">Trading & Retail</div>
-   <div class="industry">Manufacturing</div>
-   <div class="industry">Startups & Entrepreneurs</div>
-   <div class="industry">Cooperatives</div>
-   <div class="industry">NGOs & Organizations</div>
-   <div class="industry">Service Companies</div>
-   <div class="industry">Professionals</div>
-  </div>
- </div>
-</section>
+          <h1>Building Better Businesses Through Financial Intelligence.</h1>
 
-<section class="section section-light" id="contact">
- <div class="container contact-grid">
-  <div class="contact-info">
-   <div class="kicker">Get in Touch</div>
-   <h2>Let's Build Your Business Forward.</h2>
-   <p>Have a question about accounting, taxation, company compliance or training? Contact our team.</p>
-   <p><strong>Location:</strong> Itahari, Sunsari, Nepal</p>
-   <p><strong>Phone:</strong> +977 9841347915</p>
-   <p><strong>Email:</strong> ats.training@gmail.com</p>
-  </div>
-  <div class="contact-card">
-   <h3 style="color:#102b50;margin-bottom:12px">Start a Conversation</h3>
-   <p style="color:#64748b;margin-bottom:22px">Our team is ready to understand your requirements and help you find the right solution.</p>
-   <a class="btn btn-primary" href="https://wa.me/9779841347915">Chat on WhatsApp</a>
-   <p style="margin-top:20px"><a href="mailto:ats.training@gmail.com">Send us an Email →</a></p>
-  </div>
- </div>
-</section>
-</main>
+          <p>
+            Practical accounting, taxation, compliance and financial
+            advisory solutions to help businesses operate with confidence
+            and grow sustainably.
+          </p>
 
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div><h3>A.T.S. Consulting</h3><p>Accounting, Taxation, Business Advisory and Technology Solutions.</p></div>
-   <div><h3>Explore</h3><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#industries">Industries</a><a href="#training">Training</a></div>
-   <div><h3>Contact</h3><a href="tel:+9779841347915">+977 9841347915</a><a href="mailto:ats.training@gmail.com">ats.training@gmail.com</a><p>Itahari, Nepal</p></div>
-  </div>
-  <div class="copyright">© 2026 A.T.S. Consulting. All rights reserved.</div>
- </div>
-</footer>
+          <a href="#services" class="button button-primary">
+            Explore Our Services
+          </a>
+
+          <a href="#contact" class="button button-outline">
+            Talk to Our Team
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section id="about">
+      <div class="container intro-grid">
+
+        <div class="intro-copy">
+          <div class="eyebrow">About A.T.S. Consulting</div>
+
+          <h2>Supporting Businesses With Practical Financial Solutions</h2>
+
+          <p>
+            A.T.S. Consulting is a professional accounting, taxation
+            and business advisory firm based in Itahari, Nepal.
+          </p>
+
+          <p>
+            We support entrepreneurs, startups, small businesses and
+            established organizations through practical financial
+            services, regulatory compliance and professional guidance.
+          </p>
+
+          <p>
+            Our approach combines accounting knowledge, technology
+            and business understanding to make financial management
+            more efficient and accessible.
+          </p>
+
+          <a href="#contact" class="button button-primary">
+            Connect With Us
+          </a>
+        </div>
+
+        <div class="intro-panel">
+          <h3>Our Commitment</h3>
+          <p>
+            To simplify accounting, taxation and business compliance
+            through reliable service, professional knowledge and
+            technology-driven solutions.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">What We Do</div>
+          <h2>Our Professional Services</h2>
+          <p>
+            Integrated accounting, taxation and business support
+            services designed for organizations at every stage.
+          </p>
+        </div>
+
+        <div class="card-grid">
+
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>Company Registration & Compliance</h3>
+            <p>
+              Company registration, amendments, share capital updates,
+              statutory documentation, renewals and company closure support.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Accounting & Bookkeeping</h3>
+            <p>
+              Daily accounting, ledger management, bank reconciliation,
+              financial records and accounting system support.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>Taxation & VAT</h3>
+            <p>
+              PAN and VAT registration, tax returns, VAT reconciliation,
+              TDS/e-TDS support and tax compliance assistance.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">04</div>
+            <h3>Financial Reporting</h3>
+            <p>
+              Financial statements, management reports, financial
+              analysis and reporting support for informed decisions.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">05</div>
+            <h3>Financial Planning</h3>
+            <p>
+              Business projections, cash flow planning, budgeting,
+              feasibility studies and loan project reports.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">06</div>
+            <h3>Professional Training</h3>
+            <p>
+              Practical accounting, taxation, Excel, Tally and
+              accounting software training for aspiring professionals.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="library">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Knowledge & Resources</div>
+          <h2>ATS Knowledge Library</h2>
+          <p>
+            Explore practical accounting knowledge, taxation updates
+            and useful resources for business owners and professionals.
+          </p>
+        </div>
+
+        <div class="library-grid">
+
+          <article class="library-card">
+            <div class="category">Taxation</div>
+            <h3>Tax & VAT Updates</h3>
+            <p>
+              Important tax information, VAT guidance, compliance
+              updates and practical taxation resources.
+            </p>
+            <a class="read-more" href="#contact">
+              Explore Resources →
+            </a>
+          </article>
+
+          <article class="library-card">
+            <div class="category">Accounting</div>
+            <h3>Accounting Resources</h3>
+            <p>
+              Accounting concepts, financial reporting guidance,
+              practical examples and useful professional materials.
+            </p>
+            <a class="read-more" href="#contact">
+              Explore Resources →
+            </a>
+          </article>
+
+          <article class="library-card">
+            <div class="category">Business</div>
+            <h3>Business Guides</h3>
+            <p>
+              Helpful information on company registration,
+              compliance, financial planning and business management.
+            </p>
+            <a class="read-more" href="#contact">
+              Explore Resources →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE -->
+    <section class="course-section" id="course">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">ATS Professional Training</div>
+          <h2>Learn Practical Skills. Build Your Career.</h2>
+          <p>
+            Develop job-ready accounting and computer skills
+            through practical, industry-oriented training.
+          </p>
+        </div>
+
+        <div class="course-box">
+
+          <div>
+            <h3>Practical Accounting Training</h3>
+
+            <p>
+              Learn accounting from the fundamentals to practical
+              business applications with guided exercises and
+              real-world accounting scenarios.
+            </p>
+
+            <ul class="course-list">
+              <li>Manual Accounting & Bookkeeping</li>
+              <li>Tally Prime Accounting Software</li>
+              <li>Microsoft Excel for Accountants</li>
+              <li>VAT, TDS and Tax Filing</li>
+              <li>QuickBooks and Accounting Reports</li>
+              <li>Practical Accounting Exercises</li>
+            </ul>
+          </div>
+
+          <div class="course-highlight">
+            <h4>ATS Professional Training</h4>
+            <p>
+              Practical learning for students, fresh graduates
+              and aspiring accounting professionals.
+            </p>
+
+            <a
+              href="https://wa.me/9779841347915?text=Hello%20ATS%20Consulting%2C%20I%20want%20to%20know%20about%20your%20accounting%20courses."
+              class="button button-primary"
+              target="_blank"
+              rel="noopener noreferrer">
+              Enquire About Courses
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Let's Discuss Your Business Needs</h2>
+          <p>
+            Contact our team for accounting, taxation,
+            compliance and professional training enquiries.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-card">
+            <h3>Contact Information</h3>
+
+            <p><strong>Company:</strong> A.T.S. Consulting</p>
+            <p><strong>Location:</strong> Itahari, Sunsari, Nepal</p>
+            <p><strong>Phone:</strong> +977 9841347915</p>
+            <p><strong>Email:</strong> ats.training@gmail.com</p>
+
+            <a
+              href="https://wa.me/9779841347915"
+              class="button button-primary"
+              target="_blank"
+              rel="noopener noreferrer">
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <h3>How Can We Help?</h3>
+
+            <p>
+              Whether you are starting a business, managing
+              accounting records, handling tax compliance or
+              developing professional skills, ATS is here to help.
+            </p>
+
+            <p>
+              Send us your enquiry and our team will get in touch.
+            </p>
+
+            <a
+              href="mailto:ats.training@gmail.com"
+              class="button button-primary">
+              Send an Email
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <h3>A.T.S. Consulting</h3>
+          <p>
+            Accounting, taxation, financial reporting and
+            business advisory solutions in Nepal.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#library">Library</a>
+            <a href="#course">Course</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="tel:+9779841347915">+977 9841347915</a>
+            <a href="mailto:ats.training@gmail.com">ats.training@gmail.com</a>
+            <p>Itahari, Sunsari, Nepal</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> A.T.S. Consulting. All Rights Reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/9779841347915"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact ATS on WhatsApp">
+    WhatsApp
+  </a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
