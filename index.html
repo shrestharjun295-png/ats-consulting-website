@@ -89,7 +89,75 @@ footer a{display:block;margin:7px 0}
  .footer-grid{grid-template-columns:1fr}
  .section{padding:65px 0}
 }
-</style>
+
+/* ATS SERVICES DROPDOWN */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown summary::after {
+  content: " ▾";
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 290px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  padding: 10px;
+  z-index: 9999;
+}
+
+.nav-dropdown[open] .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 14px;
+  color: #183b5b;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background: #eaf5fb;
+  color: #087eaa;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .nav-dropdown:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .dropdown-menu {
+    position: static;
+    min-width: 100%;
+    box-shadow: none;
+    margin-top: 8px;
+    background: #f5f8fb;
+  }
+}
+
 </head>
 <body>
 
@@ -106,7 +174,19 @@ footer a{display:block;margin:7px 0}
   <nav class="links">
    <a href="#home">Home</a>
    <a href="#about">About</a>
-   <a href="#services">Services</a>
+   
+<details class="nav-dropdown">
+  <summary>Services</summary>
+  <div class="dropdown-menu">
+    <a href="#company-services">Company Registration & Compliance</a>
+    <a href="#accounting">Accounting & Bookkeeping</a>
+    <a href="#taxation">Taxation & VAT Services</a>
+    <a href="#financial-reporting">Financial Reporting</a>
+    <a href="#financial-planning">Financial Planning & Projections</a>
+    <a href="#professional-training">Professional Accounting Training</a>
+  </div>
+</details>
+
    <a href="#industries">Industries</a>
    <a href="#training">Training</a>
    <a href="#contact" class="contact-btn">Contact Us</a>
