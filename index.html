@@ -4,24 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A.T.S. Consulting provides accounting, taxation, company compliance, financial reporting and professional training services in Nepal.">
+  <meta name="theme-color" content="#0b2341">
 
   <title>A.T.S. Consulting | Accounting, Tax & Business Advisory</title>
-
-  <meta name="description" content="A.T.S. Consulting provides accounting, taxation, company compliance, financial reporting and professional accounting training in Nepal.">
-
-  <meta name="theme-color" content="#0b2341">
 
   <style>
     :root {
       --navy: #0b2341;
       --blue: #1266a8;
-      --cyan: #12a8c7;
-      --light: #f3f7fb;
+      --cyan: #13a8c7;
+      --light: #f4f7fb;
       --white: #ffffff;
-      --text: #26364a;
+      --text: #29394c;
       --muted: #68788b;
-      --border: #e3eaf1;
-      --shadow: 0 12px 35px rgba(11, 35, 65, 0.08);
+      --border: #e2e9f0;
+      --shadow: 0 12px 35px rgba(11,35,65,.08);
     }
 
     * {
@@ -38,7 +36,6 @@
     body {
       font-family: Arial, Helvetica, sans-serif;
       color: var(--text);
-      background: var(--white);
       line-height: 1.7;
     }
 
@@ -57,41 +54,40 @@
     .topbar {
       background: var(--navy);
       color: #dce8f4;
-      font-size: 13px;
       padding: 8px 0;
+      font-size: 13px;
     }
 
-    .topbar-content {
+    .topbar-inner {
       display: flex;
       justify-content: space-between;
-      gap: 15px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     /* HEADER */
 
     header {
-      background: var(--white);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      background: white;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
     }
 
     .navbar {
       min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
       color: var(--navy);
       font-size: 27px;
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: 0.5px;
+      line-height: 1.2;
     }
 
     .brand span {
@@ -103,7 +99,6 @@
       font-size: 9px;
       letter-spacing: 2px;
       color: var(--muted);
-      font-weight: 600;
       margin-top: 5px;
     }
 
@@ -117,32 +112,31 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--navy);
-      transition: 0.2s;
+      transition: .2s;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a:hover {
       color: var(--cyan);
     }
 
-    .nav-links .nav-cta {
+    .nav-links .contact-link {
       background: var(--blue);
-      color: var(--white);
+      color: white;
       padding: 11px 19px;
       border-radius: 5px;
     }
 
-    .nav-links .nav-cta:hover {
+    .nav-links .contact-link:hover {
       background: var(--navy);
-      color: var(--white);
+      color: white;
     }
 
     .menu-toggle {
       display: none;
       border: 0;
       background: transparent;
-      font-size: 28px;
       color: var(--navy);
+      font-size: 28px;
       cursor: pointer;
     }
 
@@ -150,11 +144,11 @@
 
     .hero {
       background:
-        linear-gradient(110deg, rgba(8, 31, 59, 0.97), rgba(13, 79, 126, 0.91)),
+        linear-gradient(110deg, rgba(8,31,59,.96), rgba(13,79,126,.88)),
         url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85")
         center/cover;
-      color: var(--white);
-      padding: 115px 0 120px;
+      color: white;
+      padding: 120px 0;
     }
 
     .hero-content {
@@ -162,12 +156,16 @@
     }
 
     .eyebrow {
-      color: #72d7e7;
+      color: var(--cyan);
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
+    }
+
+    .hero .eyebrow {
+      color: #78d9e8;
     }
 
     .hero h1 {
@@ -180,7 +178,7 @@
       font-size: 17px;
       color: #dce8f4;
       max-width: 650px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .button {
@@ -189,7 +187,7 @@
       border-radius: 5px;
       font-size: 14px;
       font-weight: 700;
-      transition: 0.2s;
+      transition: .2s;
       margin: 4px 8px 4px 0;
     }
 
@@ -204,7 +202,7 @@
     }
 
     .button-outline {
-      border: 1px solid rgba(255,255,255,0.7);
+      border: 1px solid white;
       color: white;
     }
 
@@ -213,27 +211,22 @@
       color: var(--navy);
     }
 
-    /* SECTION COMMON */
+    /* GENERAL SECTIONS */
 
     section {
-      padding: 82px 0;
+      padding: 85px 0;
     }
 
     .section-heading {
-      text-align: center;
       max-width: 720px;
+      text-align: center;
       margin: 0 auto 45px;
     }
 
-    .section-heading .eyebrow {
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-
     .section-heading h2 {
+      color: var(--navy);
       font-size: clamp(28px, 4vw, 38px);
       line-height: 1.25;
-      color: var(--navy);
       margin-bottom: 15px;
     }
 
@@ -242,47 +235,47 @@
       font-size: 15px;
     }
 
-    /* INTRO */
+    /* ABOUT */
 
-    .intro-grid {
+    .about-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
+      grid-template-columns: 1.1fr .9fr;
       gap: 55px;
+      align-items: center;
     }
 
-    .intro-copy h2 {
+    .about-copy h2 {
       color: var(--navy);
       font-size: 34px;
       line-height: 1.3;
       margin-bottom: 20px;
     }
 
-    .intro-copy p {
+    .about-copy p {
       color: var(--muted);
       margin-bottom: 15px;
     }
 
-    .intro-panel {
+    .about-panel {
       background: var(--light);
       border-left: 5px solid var(--cyan);
       padding: 35px;
       border-radius: 8px;
     }
 
-    .intro-panel h3 {
+    .about-panel h3 {
       color: var(--navy);
       font-size: 23px;
       margin-bottom: 12px;
     }
 
-    .intro-panel p {
+    .about-panel p {
       color: var(--muted);
     }
 
     /* SERVICES */
 
-    .services-section {
+    .services {
       background: var(--light);
     }
 
@@ -297,7 +290,7 @@
       border: 1px solid var(--border);
       padding: 30px 25px;
       border-radius: 8px;
-      transition: 0.25s;
+      transition: .25s;
     }
 
     .service-card:hover {
@@ -315,7 +308,6 @@
       background: #e5f6fa;
       color: var(--blue);
       border-radius: 7px;
-      font-size: 16px;
       font-weight: 800;
       margin-bottom: 18px;
     }
@@ -344,14 +336,20 @@
       border-radius: 8px;
       padding: 28px;
       background: white;
+      transition: .2s;
+    }
+
+    .library-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
     }
 
     .library-card .category {
       color: var(--blue);
       font-size: 11px;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .library-card h3 {
@@ -363,13 +361,6 @@
     .library-card p {
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .library-card .read-more {
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 800;
     }
 
     /* COURSE */
@@ -389,11 +380,11 @@
 
     .course-box {
       background: #123456;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,.12);
       border-radius: 10px;
       padding: 40px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.2fr .8fr;
       gap: 35px;
       align-items: center;
     }
@@ -515,13 +506,13 @@
     }
 
     .copyright {
-      border-top: 1px solid rgba(255,255,255,0.13);
+      border-top: 1px solid rgba(255,255,255,.13);
       padding-top: 18px;
       text-align: center;
       font-size: 12px;
     }
 
-    /* WHATSAPP FLOAT BUTTON */
+    /* WHATSAPP */
 
     .whatsapp-float {
       position: fixed;
@@ -534,14 +525,14 @@
       border-radius: 50px;
       font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+      box-shadow: 0 5px 20px rgba(0,0,0,.18);
     }
 
     .whatsapp-float:hover {
       background: #159c54;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* MOBILE */
 
     @media (max-width: 850px) {
       .menu-toggle {
@@ -555,18 +546,18 @@
         left: 0;
         width: 100%;
         background: white;
-        padding: 20px 5%;
+        padding: 22px 5%;
         flex-direction: column;
         align-items: flex-start;
         gap: 18px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
       }
 
       .nav-links.open {
         display: flex;
       }
 
-      .intro-grid,
+      .about-grid,
       .course-box {
         grid-template-columns: 1fr;
       }
@@ -582,7 +573,7 @@
     }
 
     @media (max-width: 560px) {
-      .topbar-content {
+      .topbar-inner {
         justify-content: center;
         text-align: center;
       }
@@ -602,11 +593,8 @@
         grid-template-columns: 1fr;
       }
 
-      .course-box {
-        padding: 25px;
-      }
-
-      .intro-panel {
+      .course-box,
+      .about-panel {
         padding: 25px;
       }
 
@@ -621,7 +609,7 @@
 
   <!-- TOP BAR -->
   <div class="topbar">
-    <div class="container topbar-content">
+    <div class="container topbar-inner">
       <span>Accounting · Taxation · Business Advisory</span>
       <span>Itahari, Sunsari, Nepal | +977 9841347915</span>
     </div>
@@ -641,21 +629,23 @@
         aria-expanded="false">☰</button>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#home" class="active">Home</a>
+        <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#library">Library</a>
         <a href="#course">Course</a>
-        <a href="#contact" class="nav-cta">Contact Us</a>
+        <a href="#contact" class="contact-link">Contact Us</a>
       </nav>
 
     </div>
   </header>
 
-  <!-- HOME -->
   <main>
+
+    <!-- HOME -->
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
+
           <div class="eyebrow">Your Business. Our Expertise.</div>
 
           <h1>Building Better Businesses Through Financial Intelligence.</h1>
@@ -673,15 +663,16 @@
           <a href="#contact" class="button button-outline">
             Talk to Our Team
           </a>
+
         </div>
       </div>
     </section>
 
-    <!-- INTRODUCTION -->
+    <!-- ABOUT -->
     <section id="about">
-      <div class="container intro-grid">
+      <div class="container about-grid">
 
-        <div class="intro-copy">
+        <div class="about-copy">
           <div class="eyebrow">About A.T.S. Consulting</div>
 
           <h2>Supporting Businesses With Practical Financial Solutions</h2>
@@ -708,7 +699,7 @@
           </a>
         </div>
 
-        <div class="intro-panel">
+        <div class="about-panel">
           <h3>Our Commitment</h3>
           <p>
             To simplify accounting, taxation and business compliance
@@ -721,7 +712,7 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="services-section" id="services">
+    <section class="services" id="services">
       <div class="container">
 
         <div class="section-heading">
@@ -815,9 +806,6 @@
               Important tax information, VAT guidance, compliance
               updates and practical taxation resources.
             </p>
-            <a class="read-more" href="#contact">
-              Explore Resources →
-            </a>
           </article>
 
           <article class="library-card">
@@ -827,9 +815,6 @@
               Accounting concepts, financial reporting guidance,
               practical examples and useful professional materials.
             </p>
-            <a class="read-more" href="#contact">
-              Explore Resources →
-            </a>
           </article>
 
           <article class="library-card">
@@ -839,9 +824,6 @@
               Helpful information on company registration,
               compliance, financial planning and business management.
             </p>
-            <a class="read-more" href="#contact">
-              Explore Resources →
-            </a>
           </article>
 
         </div>
@@ -919,14 +901,12 @@
 
           <div class="contact-card">
             <h3>Contact Information</h3>
-
             <p><strong>Company:</strong> A.T.S. Consulting</p>
             <p><strong>Location:</strong> Itahari, Sunsari, Nepal</p>
             <p><strong>Phone:</strong> +977 9841347915</p>
             <p><strong>Email:</strong> ats.training@gmail.com</p>
 
-            <a
-              href="https://wa.me/9779841347915"
+            <a href="https://wa.me/9779841347915"
               class="button button-primary"
               target="_blank"
               rel="noopener noreferrer">
@@ -936,19 +916,16 @@
 
           <div class="contact-card">
             <h3>How Can We Help?</h3>
-
             <p>
-              Whether you are starting a business, managing
-              accounting records, handling tax compliance or
-              developing professional skills, ATS is here to help.
+              Whether you are starting a business, managing accounting
+              records, handling tax compliance or developing professional
+              skills, ATS is here to help.
             </p>
-
             <p>
               Send us your enquiry and our team will get in touch.
             </p>
 
-            <a
-              href="mailto:ats.training@gmail.com"
+            <a href="mailto:ats.training@gmail.com"
               class="button button-primary">
               Send an Email
             </a>
@@ -1003,9 +980,8 @@
     </div>
   </footer>
 
-  <!-- WHATSAPP BUTTON -->
-  <a
-    class="whatsapp-float"
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a class="whatsapp-float"
     href="https://wa.me/9779841347915"
     target="_blank"
     rel="noopener noreferrer"
