@@ -1,1017 +1,1598 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A.T.S. Consulting provides accounting, taxation, company compliance, financial reporting and professional training services in Nepal.">
-  <meta name="theme-color" content="#0b2341">
-
-  <title>A.T.S. Consulting | Accounting, Tax & Business Advisory</title>
-  <link rel="icon" type="image/png" href="ats-logo.png">
-
-  <style>
-    :root {
-      --navy: #0b2341;
-      --blue: #1266a8;
-      --cyan: #13a8c7;
-      --light: #f4f7fb;
-      --white: #ffffff;
-      --text: #29394c;
-      --muted: #68788b;
-      --border: #e2e9f0;
-      --shadow: 0 12px 35px rgba(11,35,65,.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
-    /* TOP BAR */
-
-    .topbar {
-      background: var(--navy);
-      color: #dce8f4;
-      padding: 8px 0;
-      font-size: 13px;
-    }
-
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* HEADER */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: white;
-      box-shadow: 0 3px 15px rgba(0,0,0,.05);
-    }
-
-    .navbar {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--navy);
-      font-size: 27px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .brand span {
-      color: var(--cyan);
-    }
-
-    .brand small {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      transition: .2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    .nav-links .contact-link {
-      background: var(--blue);
-      color: white;
-      padding: 11px 19px;
-      border-radius: 5px;
-    }
-
-    .nav-links .contact-link:hover {
-      background: var(--navy);
-      color: white;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: var(--navy);
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      background:
-        linear-gradient(110deg, rgba(8,31,59,.96), rgba(13,79,126,.88)),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
-      color: white;
-      padding: 120px 0;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      color: var(--cyan);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 15px;
-    }
-
-    .hero .eyebrow {
-      color: #78d9e8;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.15;
-      margin-bottom: 22px;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: #dce8f4;
-      max-width: 650px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 13px 23px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
-      margin: 4px 8px 4px 0;
-    }
-
-    .button-primary {
-      background: var(--cyan);
-      color: white;
-    }
-
-    .button-primary:hover {
-      background: #078ba9;
-      transform: translateY(-2px);
-    }
-
-    .button-outline {
-      border: 1px solid white;
-      color: white;
-    }
-
-    .button-outline:hover {
-      background: white;
-      color: var(--navy);
-    }
-
-    /* GENERAL SECTIONS */
-
-    section {
-      padding: 85px 0;
-    }
-
-    .section-heading {
-      max-width: 720px;
-      text-align: center;
-      margin: 0 auto 45px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.25;
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .about-copy h2 {
-      color: var(--navy);
-      font-size: 34px;
-      line-height: 1.3;
-      margin-bottom: 20px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 15px;
-    }
-
-    .about-panel {
-      background: var(--light);
-      border-left: 5px solid var(--cyan);
-      padding: 35px;
-      border-radius: 8px;
-    }
-
-    .about-panel h3 {
-      color: var(--navy);
-      font-size: 23px;
-      margin-bottom: 12px;
-    }
-
-    .about-panel p {
-      color: var(--muted);
-    }
-
-    /* SERVICES */
-
-    .services {
-      background: var(--light);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 23px;
-    }
-
-    .service-card {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 30px 25px;
-      border-radius: 8px;
-      transition: .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-      border-color: #b8dce8;
-    }
-
-    .service-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 43px;
-      height: 43px;
-      background: #e5f6fa;
-      color: var(--blue);
-      border-radius: 7px;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    .service-card h3 {
-      color: var(--navy);
-      font-size: 19px;
-      margin-bottom: 11px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* LIBRARY */
-
-    .library-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 23px;
-    }
-
-    .library-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-      background: white;
-      transition: .2s;
-    }
-
-    .library-card:hover {
-      box-shadow: var(--shadow);
-      transform: translateY(-4px);
-    }
-
-    .library-card .category {
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .library-card h3 {
-      color: var(--navy);
-      font-size: 19px;
-      margin: 12px 0;
-    }
-
-    .library-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* COURSE */
-
-    .course-section {
-      background: var(--navy);
-      color: white;
-    }
-
-    .course-section .section-heading h2 {
-      color: white;
-    }
-
-    .course-section .section-heading p {
-      color: #c3d1df;
-    }
-
-    .course-box {
-      background: #123456;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 10px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 35px;
-      align-items: center;
-    }
-
-    .course-box h3 {
-      font-size: 27px;
-      margin-bottom: 15px;
-    }
-
-    .course-box p {
-      color: #d0dce8;
-      margin-bottom: 18px;
-    }
-
-    .course-list {
-      list-style: none;
-      color: #e3edf6;
-      font-size: 14px;
-    }
-
-    .course-list li {
-      margin: 8px 0;
-    }
-
-    .course-list li::before {
-      content: "✓";
-      color: #65d6e5;
-      font-weight: 800;
-      margin-right: 10px;
-    }
-
-    .course-highlight {
-      background: white;
-      color: var(--navy);
-      padding: 28px;
-      border-radius: 8px;
-    }
-
-    .course-highlight h4 {
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .course-highlight p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* CONTACT */
-
-    .contact-section {
-      background: var(--light);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-
-    .contact-card {
-      background: white;
-      padding: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-card h3 {
-      color: var(--navy);
-      font-size: 21px;
-      margin-bottom: 15px;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      margin: 9px 0;
-      font-size: 14px;
-    }
-
-    .contact-card strong {
-      color: var(--navy);
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #071a30;
-      color: #c3d1df;
-      padding: 45px 0 20px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 35px;
-      margin-bottom: 35px;
-    }
-
-    footer h3,
-    footer h4 {
-      color: white;
-      margin-bottom: 14px;
-    }
-
-    footer p,
-    footer a {
-      color: #c3d1df;
-      font-size: 13px;
-    }
-
-    footer a:hover {
-      color: #65d6e5;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .copyright {
-      border-top: 1px solid rgba(255,255,255,.13);
-      padding-top: 18px;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    /* WHATSAPP */
-
-    .whatsapp-float {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 900;
-      background: #20b967;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 5px 20px rgba(0,0,0,.18);
-    }
-
-    .whatsapp-float:hover {
-      background: #159c54;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 850px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 82px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 22px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        box-shadow: 0 10px 20px rgba(0,0,0,.08);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .about-grid,
-      .course-box {
-        grid-template-columns: 1fr;
-      }
-
-      .card-grid,
-      .library-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .topbar-inner {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .hero {
-        padding: 80px 0;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-
-      .card-grid,
-      .library-grid,
-      .contact-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .course-box,
-      .about-panel {
-        padding: 25px;
-      }
-
-      .brand {
-        font-size: 23px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.T.S Consulting | Accounting, Taxation & Practical Accounting Courses in Nepal</title>
+    <meta name="description" content="A.T.S Consulting (atsadvisors.com.np) provides professional accounting, IRD tax compliance, audit advisory, OCR company registration, and practical courses in Tally, Excel, QuickBooks, and Xero across Nepal.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration: Corporate Dark Blue & Sky Blue Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        darkblue: {
+                            950: '#08182E',
+                            900: '#0F294A',
+                            800: '#163A66',
+                            700: '#1E3A8A',
+                        },
+                        skyblue: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 41, 74, 0.08)',
+                        'sky-glow': '0 10px 30px -5px rgba(2, 132, 199, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Subtle Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B;
+            background-color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #E0F2FE;
+        }
+        .hero-light-grid {
+            background-image: radial-gradient(rgba(2, 132, 199, 0.14) 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
 </head>
+<body class="antialiased selection:bg-skyblue-600 selection:text-white">
 
-<body>
+    <!-- ==================== NAVIGATION BAR (TYPOGRAPHY-ONLY BRANDING) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Clean Typography Brand Name (No Logo Icon/Graphic) -->
+                <a href="#" class="inline-flex flex-col group focus:outline-none">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-darkblue-900 group-hover:text-skyblue-600 transition-colors">A.T.S</span>
+                        <span class="font-display font-bold text-2xl tracking-tight text-skyblue-600">Consulting</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase">
+                        Accounting • Taxation • Professional Training
+                    </span>
+                </a>
 
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span>Accounting · Taxation · Business Advisory</span>
-      <span>Itahari, Sunsari, Nepal | +977 9841347915</span>
-    </div>
-  </div>
+                <!-- Desktop Navigation (Strict 4 Core Areas) -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-darkblue-900 transition-colors">Services</a>
+                    <a href="#courses" class="text-sm font-semibold text-slate-600 hover:text-darkblue-900 transition-colors">Course Library</a>
+                    <a href="#calendar" class="text-sm font-semibold text-slate-600 hover:text-darkblue-900 transition-colors">Tax Calendar</a>
+                    <a href="#tax-tools" class="text-sm font-semibold text-slate-600 hover:text-skyblue-600 transition-colors flex items-center gap-1.5">
+                        <span>Tax Calculator</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-skyblue-100 text-skyblue-700 rounded-full">Free</span>
+                    </a>
+                </nav>
 
-  <!-- HEADER -->
-  <header>
-    <div class="container navbar">
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-5">
+                    <a href="https://atsadvisors.com.np/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-skyblue-700 hover:text-darkblue-900 transition-colors">
+                        atsadvisors.com.np
+                    </a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white text-sm font-semibold shadow-sm hover:shadow-sky-glow transition-all flex items-center gap-2">
+                        <span>Book Consultation</span>
+                        <svg class="w-4 h-4 text-skyblue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
 
-      <a href="#home" class="brand">
-        A.T.S.<span> CONSULTING</span>
-        <small>ACCOUNTING · TAX · TECHNOLOGY</small>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#library">Library</a>
-        <a href="#course">Course</a>
-        <a href="#contact" class="contact-link">Contact Us</a>
-      </nav>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HOME -->
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-
-          <div class="eyebrow">Your Business. Our Expertise.</div>
-
-          <h1>Building Better Businesses Through Financial Intelligence.</h1>
-
-          <p>
-            Practical accounting, taxation, compliance and financial
-            advisory solutions to help businesses operate with confidence
-            and grow sustainably.
-          </p>
-
-          <a href="#services" class="button button-primary">
-            Explore Our Services
-          </a>
-
-          <a href="#contact" class="button button-outline">
-            Talk to Our Team
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="container about-grid">
-
-        <div class="about-copy">
-          <div class="eyebrow">About A.T.S. Consulting</div>
-
-          <h2>Supporting Businesses With Practical Financial Solutions</h2>
-
-          <p>
-            A.T.S. Consulting is a professional accounting, taxation
-            and business advisory firm based in Itahari, Nepal.
-          </p>
-
-          <p>
-            We support entrepreneurs, startups, small businesses and
-            established organizations through practical financial
-            services, regulatory compliance and professional guidance.
-          </p>
-
-          <p>
-            Our approach combines accounting knowledge, technology
-            and business understanding to make financial management
-            more efficient and accessible.
-          </p>
-
-          <a href="#contact" class="button button-primary">
-            Connect With Us
-          </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-darkblue-900 hover:bg-skyblue-50 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <div class="about-panel">
-          <h3>Our Commitment</h3>
-          <p>
-            To simplify accounting, taxation and business compliance
-            through reliable service, professional knowledge and
-            technology-driven solutions.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services" id="services">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">What We Do</div>
-          <h2>Our Professional Services</h2>
-          <p>
-            Integrated accounting, taxation and business support
-            services designed for organizations at every stage.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="service-card">
-            <div class="service-number">01</div>
-            <h3>Company Registration & Compliance</h3>
-            <p>
-              Company registration, amendments, share capital updates,
-              statutory documentation, renewals and company closure support.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">02</div>
-            <h3>Accounting & Bookkeeping</h3>
-            <p>
-              Daily accounting, ledger management, bank reconciliation,
-              financial records and accounting system support.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">03</div>
-            <h3>Taxation & VAT</h3>
-            <p>
-              PAN and VAT registration, tax returns, VAT reconciliation,
-              TDS/e-TDS support and tax compliance assistance.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">04</div>
-            <h3>Financial Reporting</h3>
-            <p>
-              Financial statements, management reports, financial
-              analysis and reporting support for informed decisions.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">05</div>
-            <h3>Financial Planning</h3>
-            <p>
-              Business projections, cash flow planning, budgeting,
-              feasibility studies and loan project reports.
-            </p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">06</div>
-            <h3>Professional Training</h3>
-            <p>
-              Practical accounting, taxation, Excel, Tally and
-              accounting software training for aspiring professionals.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- LIBRARY -->
-    <section id="library">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">Knowledge & Resources</div>
-          <h2>ATS Knowledge Library</h2>
-          <p>
-            Explore practical accounting knowledge, taxation updates
-            and useful resources for business owners and professionals.
-          </p>
-        </div>
-
-        <div class="library-grid">
-
-          <article class="library-card">
-            <div class="category">Taxation</div>
-            <h3>Tax & VAT Updates</h3>
-            <p>
-              Important tax information, VAT guidance, compliance
-              updates and practical taxation resources.
-            </p>
-          </article>
-
-          <article class="library-card">
-            <div class="category">Accounting</div>
-            <h3>Accounting Resources</h3>
-            <p>
-              Accounting concepts, financial reporting guidance,
-              practical examples and useful professional materials.
-            </p>
-          </article>
-
-          <article class="library-card">
-            <div class="category">Business</div>
-            <h3>Business Guides</h3>
-            <p>
-              Helpful information on company registration,
-              compliance, financial planning and business management.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- COURSE -->
-    <section class="course-section" id="course">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">ATS Professional Training</div>
-          <h2>Learn Practical Skills. Build Your Career.</h2>
-          <p>
-            Develop job-ready accounting and computer skills
-            through practical, industry-oriented training.
-          </p>
-        </div>
-
-        <div class="course-box">
-
-          <div>
-            <h3>Practical Accounting Training</h3>
-
-            <p>
-              Learn accounting from the fundamentals to practical
-              business applications with guided exercises and
-              real-world accounting scenarios.
-            </p>
-
-            <ul class="course-list">
-              <li>Manual Accounting & Bookkeeping</li>
-              <li>Tally Prime Accounting Software</li>
-              <li>Microsoft Excel for Accountants</li>
-              <li>VAT, TDS and Tax Filing</li>
-              <li>QuickBooks and Accounting Reports</li>
-              <li>Practical Accounting Exercises</li>
-            </ul>
-          </div>
-
-          <div class="course-highlight">
-            <h4>ATS Professional Training</h4>
-            <p>
-              Practical learning for students, fresh graduates
-              and aspiring accounting professionals.
-            </p>
-
-            <a
-              href="https://wa.me/9779841347915?text=Hello%20ATS%20Consulting%2C%20I%20want%20to%20know%20about%20your%20accounting%20courses."
-              class="button button-primary"
-              target="_blank"
-              rel="noopener noreferrer">
-              Enquire About Courses
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-white border-b border-skyblue-100 px-4 pt-3 pb-6 space-y-2.5 shadow-xl">
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-skyblue-50 hover:text-darkblue-900">Services</a>
+            <a href="#courses" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-skyblue-50 hover:text-darkblue-900">Course Library</a>
+            <a href="#calendar" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-skyblue-50 hover:text-darkblue-900">Tax Calendar</a>
+            <a href="#tax-tools" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-skyblue-700 bg-skyblue-50">
+                <span>Tax Calculator</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold bg-skyblue-600 text-white rounded-full">Free Tool</span>
             </a>
-          </div>
-
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-semibold shadow-md transition-colors">
+                    Book Consultation
+                </a>
+            </div>
         </div>
-      </div>
+    </header>
+
+    <!-- ==================== LIGHT-THEMED EXECUTIVE HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-skyblue-50 via-white to-slate-50 overflow-hidden border-b border-skyblue-100">
+        <!-- Subtle Background Grid & Sky Blue Orbs -->
+        <div class="absolute inset-0 hero-light-grid opacity-70 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-skyblue-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-darkblue-700/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- Location & Status Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-skyblue-200 shadow-sm text-xs font-semibold text-darkblue-900">
+                        <span class="w-2 h-2 rounded-full bg-skyblue-500 animate-pulse"></span>
+                        <span>Serving Kathmandu, Koshi Province (Itahari) & All 7 Provinces of Nepal</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.15] tracking-tight text-darkblue-900">
+                        Trusted <span class="text-transparent bg-clip-text bg-gradient-to-r from-darkblue-700 via-skyblue-600 to-skyblue-500">Accounting, Taxation & Practical Training</span> in Nepal
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Supporting Nepalese businesses with accurate bookkeeping, IRD tax compliance, audit advisory, and OCR registration—while training the next generation of accountants in Tally Prime, Excel, QuickBooks, and Xero.
+                    </p>
+
+                    <!-- Dual Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+                        <a href="#contact" class="px-7 py-4 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm sm:text-base shadow-sky-glow transition-all flex items-center justify-center gap-2.5">
+                            <span>Book a Free Consultation</span>
+                            <svg class="w-5 h-5 text-skyblue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#courses" class="px-7 py-4 rounded-xl bg-white hover:bg-skyblue-50 border-2 border-skyblue-200 hover:border-skyblue-400 text-darkblue-900 font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5 text-skyblue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            <span>Explore Course Library</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Strip -->
+                    <div class="pt-4 border-t border-skyblue-100 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs sm:text-sm font-medium text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-skyblue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span>IRD & OCR Compliant</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-skyblue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span>NFRS / NAS Reporting</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-skyblue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span>Hands-On Software Training</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Crisp Light-Themed Accounting & IRD Compliance Overview Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="bg-white border-2 border-skyblue-100 rounded-3xl p-6 sm:p-7 shadow-soft relative z-10">
+                        <!-- Card Top Bar -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-darkblue-900"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-skyblue-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-skyblue-200"></span>
+                                <span class="ml-1.5 text-xs font-mono font-semibold text-slate-500">atsadvisors.com.np</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-skyblue-50 border border-skyblue-200 text-skyblue-700 text-xs font-bold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-skyblue-500"></span>
+                                IRD Compliant
+                            </span>
+                        </div>
+
+                        <!-- KPI Summary Row -->
+                        <div class="grid grid-cols-2 gap-4 mb-5">
+                            <div class="bg-skyblue-50/70 border border-skyblue-100 rounded-2xl p-4">
+                                <p class="text-xs text-slate-500 font-semibold">Client Businesses Guided</p>
+                                <p class="text-lg sm:text-xl font-display font-extrabold text-darkblue-900 mt-1">500+ Firms</p>
+                                <div class="flex items-center gap-1 mt-1.5 text-xs font-bold text-skyblue-700">
+                                    <span>All 7 Provinces</span>
+                                </div>
+                            </div>
+                            <div class="bg-darkblue-900 text-white rounded-2xl p-4">
+                                <p class="text-xs text-skyblue-200 font-semibold">Statutory Filing Accuracy</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <p class="text-lg sm:text-xl font-display font-extrabold text-white">100%</p>
+                                    <span class="text-[11px] text-skyblue-300 font-semibold">On-Time</span>
+                                </div>
+                                <div class="w-full bg-darkblue-800 h-2 rounded-full mt-2.5 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-skyblue-400 to-skyblue-300 h-full w-full rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Advisory & Training Checklist -->
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 space-y-3 mb-5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-darkblue-900">Advisory & Practical Learning Pillars</span>
+                                <span class="text-skyblue-600 font-semibold">Nepal Standards</span>
+                            </div>
+                            
+                            <!-- Item 1 -->
+                            <div class="flex items-center justify-between py-2 border-b border-slate-200/70 text-xs">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-skyblue-100 text-darkblue-900 flex items-center justify-center font-extrabold">13%</div>
+                                    <div>
+                                        <p class="text-darkblue-900 font-bold">Monthly VAT & e-TDS Returns</p>
+                                        <p class="text-slate-500 text-[11px]">IRD Portal Filing & Tax Clearance</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-skyblue-100 text-skyblue-800 font-bold">Active ✓</span>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="flex items-center justify-between py-2 border-b border-slate-200/70 text-xs">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-darkblue-900 text-skyblue-300 flex items-center justify-center font-bold">NFRS</div>
+                                    <div>
+                                        <p class="text-darkblue-900 font-bold">Bookkeeping, Audit & OCR Filings</p>
+                                        <p class="text-slate-500 text-[11px]">Statutory Statements & Loan DPR</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-skyblue-100 text-skyblue-800 font-bold">Verified ✓</span>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="flex items-center justify-between pt-1 text-xs">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-skyblue-600 text-white flex items-center justify-center font-bold">EDU</div>
+                                    <div>
+                                        <p class="text-darkblue-900 font-bold">Tally, Excel, QuickBooks & Xero</p>
+                                        <p class="text-slate-500 text-[11px]">Practical Job-Ready Accounting Courses</p>
+                                    </div>
+                                </div>
+                                <a href="#courses" class="text-skyblue-700 font-bold hover:underline">View →</a>
+                            </div>
+                        </div>
+
+                        <!-- Clean Sky-Blue Bar Visual -->
+                        <div class="flex items-end justify-between gap-2 h-12 px-2 pt-1">
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-5 relative"><div class="absolute bottom-0 inset-x-0 bg-skyblue-300 h-3.5 rounded-t-lg"></div></div>
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-8 relative"><div class="absolute bottom-0 inset-x-0 bg-skyblue-400 h-6 rounded-t-lg"></div></div>
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-7 relative"><div class="absolute bottom-0 inset-x-0 bg-skyblue-400 h-5 rounded-t-lg"></div></div>
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-10 relative"><div class="absolute bottom-0 inset-x-0 bg-skyblue-500 h-8 rounded-t-lg"></div></div>
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-11 relative"><div class="absolute bottom-0 inset-x-0 bg-skyblue-600 h-9 rounded-t-lg"></div></div>
+                            <div class="w-full bg-skyblue-100 rounded-t-lg h-12 relative"><div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-darkblue-900 to-skyblue-500 h-12 rounded-t-lg"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Bottom-Left -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white text-darkblue-900 px-4 py-3 rounded-2xl shadow-lg border border-skyblue-200 absolute -bottom-5 -left-6 z-20 animate-float">
+                        <div class="w-10 h-10 rounded-xl bg-skyblue-100 text-skyblue-700 flex items-center justify-center font-bold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-extrabold text-darkblue-900">Tax Clearance & Audit Ready</p>
+                            <p class="text-[11px] text-slate-500">Complete IRD & OCR Support</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-      <div class="container">
+    <!-- ==================== 1. SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-skyblue-50 border border-skyblue-200 text-skyblue-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    Our Professional Services
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkblue-900 tracking-tight">
+                    Accounting, Taxation & Corporate Advisory in Nepal
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    We provide reliable, penalty-free compliance and financial management aligned with Nepal’s Inland Revenue Department (IRD) and Office of the Company Registrar (OCR).
+                </p>
+            </div>
 
-        <div class="section-heading">
-          <div class="eyebrow">Get In Touch</div>
-          <h2>Let's Discuss Your Business Needs</h2>
-          <p>
-            Contact our team for accounting, taxation,
-            compliance and professional training enquiries.
-          </p>
+            <!-- Interactive Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="service-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-darkblue-900 text-white shadow-sm transition-all">
+                    All Services
+                </button>
+                <button data-filter="tax-ird" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-skyblue-50 text-darkblue-900 hover:bg-skyblue-100 border border-skyblue-100 transition-all">
+                    Taxation & IRD
+                </button>
+                <button data-filter="accounting" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-skyblue-50 text-darkblue-900 hover:bg-skyblue-100 border border-skyblue-100 transition-all">
+                    Accounting & Bookkeeping
+                </button>
+                <button data-filter="audit-advisory" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-skyblue-50 text-darkblue-900 hover:bg-skyblue-100 border border-skyblue-100 transition-all">
+                    Audit & Advisory
+                </button>
+                <button data-filter="ocr-corporate" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-skyblue-50 text-darkblue-900 hover:bg-skyblue-100 border border-skyblue-100 transition-all">
+                    OCR Corporate
+                </button>
+            </div>
+
+            <!-- Services Grid (2x2 Balanced Layout) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="services-grid">
+                
+                <!-- Card 1: Taxation & IRD Compliance -->
+                <div data-category="tax-ird" class="service-card group bg-white rounded-2xl p-7 sm:p-8 border border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-darkblue-900 text-skyblue-300 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-darkblue-900 mb-3">Taxation & IRD Compliance</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            End-to-end tax planning, accurate filing, and proactive representation to keep your business 100% penalty-free under Nepal's Income Tax & VAT Acts.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Corporate & Personal Income Tax Filing (D-01 to D-04)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Monthly/Trimester 13% VAT Return Preparation & Filing</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>e-TDS Compliance, Verification & Tax Clearance Certificates</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Full IRD Tax Audit & Portal Representation</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="#contact" onclick="preselectService('Taxation & IRD Compliance')" class="inline-flex items-center gap-2 text-sm font-bold text-darkblue-900 group-hover:text-skyblue-600 transition-colors">
+                            <span>Consult Tax Specialist</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Accounting & Bookkeeping -->
+                <div data-category="accounting" class="service-card group bg-white rounded-2xl p-7 sm:p-8 border border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-skyblue-600 text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-darkblue-900 mb-3">Accounting & Bookkeeping</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Structured day-to-day bookkeeping, NFRS/NAS-compliant financial reporting, and accurate SSF/CIT payroll management for growing Nepalese companies.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>NFRS & NAS-Compliant Financial Statements</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Tally, QuickBooks & Xero Ledger Maintenance & Reconciliation</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Monthly Payroll with SSF, CIT & EPF Compliance</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Monthly Management Information System (MIS) Reports</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="#contact" onclick="preselectService('Accounting & Bookkeeping')" class="inline-flex items-center gap-2 text-sm font-bold text-darkblue-900 group-hover:text-skyblue-600 transition-colors">
+                            <span>Organize Your Accounting</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Audit & Financial Advisory -->
+                <div data-category="audit-advisory" class="service-card group bg-white rounded-2xl p-7 sm:p-8 border border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-darkblue-900 text-skyblue-300 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-darkblue-900 mb-3">Audit & Financial Advisory</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Independent statutory assurance, business valuation, and bank-ready Detailed Project Reports (DPR) to support your expansion and financing goals.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Statutory, Internal & Revenue Audits</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Bank Loan Project Reports (DPR & CMA Data)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Enterprise & Startup Business Valuation</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Financial Due Diligence & Internal Controls</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="#contact" onclick="preselectService('Audit & Financial Advisory')" class="inline-flex items-center gap-2 text-sm font-bold text-darkblue-900 group-hover:text-skyblue-600 transition-colors">
+                            <span>Request Audit or DPR Support</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Business Registration & Corporate Secretarial (OCR) -->
+                <div data-category="ocr-corporate" class="service-card group bg-white rounded-2xl p-7 sm:p-8 border border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-skyblue-600 text-white flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-darkblue-900 mb-3">Business Registration & Corporate Secretarial (OCR)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Launch and maintain your business legally in Nepal. From OCR incorporation and PAN/VAT setup to annual AGM filings, we manage every statutory step.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>OCR Company Registration (Pvt. Ltd., Public, Non-Profit)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>PAN, VAT & EXIM Code Registration</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Department of Industry (DoI) & FDI Approvals</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-skyblue-600 font-bold mt-0.5">✓</span>
+                                <span>Annual OCR Compliance (76/78/80/92 Filings)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <a href="#contact" onclick="preselectService('Business Registration & Corporate Secretarial')" class="inline-flex items-center gap-2 text-sm font-bold text-darkblue-900 group-hover:text-skyblue-600 transition-colors">
+                            <span>Register Your Company in Nepal</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
         </div>
-
-        <div class="contact-grid">
-
-          <div class="contact-card">
-            <h3>Contact Information</h3>
-            <p><strong>Company:</strong> A.T.S. Consulting</p>
-            <p><strong>Location:</strong> Itahari, Sunsari, Nepal</p>
-            <p><strong>Phone:</strong> +977 9841347915</p>
-            <p><strong>Email:</strong> ats.training@gmail.com</p>
-
-            <a href="https://wa.me/9779841347915"
-              class="button button-primary"
-              target="_blank"
-              rel="noopener noreferrer">
-              Chat on WhatsApp
-            </a>
-          </div>
-
-          <div class="contact-card">
-            <h3>How Can We Help?</h3>
-            <p>
-              Whether you are starting a business, managing accounting
-              records, handling tax compliance or developing professional
-              skills, ATS is here to help.
-            </p>
-            <p>
-              Send us your enquiry and our team will get in touch.
-            </p>
-
-            <a href="mailto:ats.training@gmail.com"
-              class="button button-primary">
-              Send an Email
-            </a>
-          </div>
-
-        </div>
-      </div>
     </section>
 
-  </main>
+    <!-- ==================== 2. COURSE LIBRARY SECTION (WITH COURSE BRAND LOGOS) ==================== -->
+    <section id="courses" class="py-20 lg:py-28 bg-skyblue-50/70 border-y border-skyblue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-skyblue-200 text-darkblue-900 font-bold text-xs uppercase tracking-wider mb-3">
+                    Practical Accounting & Software Training
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkblue-900 tracking-tight">
+                    A.T.S Consulting Course Library
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                    Master real-world Nepalese accounting, IRD tax filing, and global cloud accounting software with hands-on mentorship from practicing accountants and auditors.
+                </p>
+            </div>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
+            <!-- 5 Practical Courses Grid with Custom Brand Icons/Logos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-      <div class="footer-grid">
+                <!-- Course 1: Tally Prime -->
+                <div class="group bg-white rounded-3xl p-7 border-2 border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-6">
+                            <!-- Custom Tally Prime Brand Emblem -->
+                            <div class="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="48" height="48" rx="12" fill="#F59E0B"/>
+                                    <path d="M13 15H35V20.5H27V35H21V20.5H13V15Z" fill="#0F294A"/>
+                                    <circle cx="33" cy="31" r="4" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-skyblue-50 text-darkblue-900 text-xs font-bold border border-skyblue-200">4 Weeks</span>
+                                <p class="text-[11px] text-slate-500 font-semibold mt-1">Beginner to Pro</p>
+                            </div>
+                        </div>
 
-        <div>
-          <h3>A.T.S. Consulting</h3>
-          <p>
-            Accounting, taxation, financial reporting and
-            business advisory solutions in Nepal.
-          </p>
+                        <h3 class="font-display font-extrabold text-xl text-darkblue-900 mb-2">Tally Prime Complete</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Master Nepal’s most widely used business accounting & inventory ERP software from company setup to VAT-ready financial reports.
+                        </p>
+
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Company Creation, Ledger & Voucher Entry</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> 13% VAT, TDS & Inventory Godown Management</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Bank Reconciliation, Trial Balance & P&L</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="enrollCourse('Course: Tally Prime Complete')" class="w-full py-3.5 px-5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <span>Enroll / Request Syllabus</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Course 2: Practical Accounting Course -->
+                <div class="group bg-white rounded-3xl p-7 border-2 border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-6">
+                            <!-- Custom Practical Accounting & Nepal Tax Emblem -->
+                            <div class="w-16 h-16 rounded-2xl bg-skyblue-50 border border-skyblue-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="48" height="48" rx="12" fill="#0F294A"/>
+                                    <rect x="13" y="11" width="22" height="26" rx="3" stroke="#38BDF8" stroke-width="2.5"/>
+                                    <path d="M18 18H30M18 23H30M18 28H24" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="31" cy="31" r="6" fill="#0EA5E9"/>
+                                    <path d="M28.5 31L30.2 32.7L33.8 29.1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-darkblue-900 text-skyblue-300 text-xs font-bold">6 Weeks Flagship</span>
+                                <p class="text-[11px] text-slate-500 font-semibold mt-1">Job-Ready Track</p>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-xl text-darkblue-900 mb-2">Practical Accounting Course</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            End-to-end real office accounting training covering live Nepalese business bills, IRD portal tax filing, and statutory audit preparation.
+                        </p>
+
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Live Purchase/Sales Bills & Ledger Finalization</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Practical IRD VAT, e-TDS, D-01/D-03 & SSF Filing</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Balance Sheet & Audit File Documentation</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="enrollCourse('Course: Practical Accounting Course')" class="w-full py-3.5 px-5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <span>Enroll / Request Syllabus</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Course 3: Microsoft Excel for Accounting -->
+                <div class="group bg-white rounded-3xl p-7 border-2 border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-6">
+                            <!-- Custom Microsoft Excel Brand Emblem -->
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="48" height="48" rx="12" fill="#107C41"/>
+                                    <rect x="21" y="12" width="15" height="24" rx="2" fill="#33C481"/>
+                                    <path d="M21 18H36M21 24H36M21 30H36M28 12V36" stroke="#107C41" stroke-width="1.5"/>
+                                    <rect x="11" y="15" width="16" height="18" rx="3" fill="#185C37"/>
+                                    <path d="M15.5 19.5L22.5 28.5M22.5 19.5L15.5 28.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-skyblue-50 text-darkblue-900 text-xs font-bold border border-skyblue-200">3 Weeks</span>
+                                <p class="text-[11px] text-slate-500 font-semibold mt-1">All Levels</p>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-xl text-darkblue-900 mb-2">Excel for Accountants & Finance</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Build automated payroll sheets, bank reconciliation templates, MIS reports, and dynamic financial models in Microsoft Excel.
+                        </p>
+
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> XLOOKUP, SUMIFS, INDEX-MATCH & Logical Formulas</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Pivot Tables, Power Query & MIS Dashboards</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Nepal Salary Tax, SSF & Loan Amortization Sheets</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="enrollCourse('Course: Excel for Accountants & Finance')" class="w-full py-3.5 px-5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <span>Enroll / Request Syllabus</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Course 4: QuickBooks Online -->
+                <div class="group bg-white rounded-3xl p-7 border-2 border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-6">
+                            <!-- Custom QuickBooks Brand Emblem -->
+                            <div class="w-16 h-16 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="48" height="48" rx="12" fill="#2CA01C"/>
+                                    <circle cx="24" cy="24" r="14" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <path d="M21 18.5C18.5 18.5 16.5 20.5 16.5 23C16.5 25.5 18.5 27.5 21 27.5H22V32" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                                    <path d="M27 29.5C29.5 29.5 31.5 27.5 31.5 25C31.5 22.5 29.5 20.5 27 20.5H26V16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-skyblue-50 text-darkblue-900 text-xs font-bold border border-skyblue-200">3 Weeks</span>
+                                <p class="text-[11px] text-slate-500 font-semibold mt-1">Cloud Bookkeeping</p>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-xl text-darkblue-900 mb-2">QuickBooks Online</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Learn global cloud bookkeeping for Nepalese service exporters, IT companies, NGOs, and international remote accounting careers.
+                        </p>
+
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Chart of Accounts, Invoicing & Multi-Currency</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Bank Feed Rules & Automated Reconciliation</li>
+                            <li class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Expense Tracking & Financial Statement Reporting</li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="enrollCourse('Course: QuickBooks Online')" class="w-full py-3.5 px-5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <span>Enroll / Request Syllabus</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Course 5: Xero Cloud Accounting -->
+                <div class="group bg-white rounded-3xl p-7 border-2 border-skyblue-100 hover:border-skyblue-400 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="flex items-center gap-4 mb-5">
+                                <!-- Custom Xero Brand Emblem -->
+                                <div class="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="24" cy="24" r="22" fill="#13B5EA"/>
+                                        <path d="M16.5 18.5L22.5 24.5M22.5 18.5L16.5 24.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                                        <circle cx="29.5" cy="21.5" r="3.2" stroke="#FFFFFF" stroke-width="2.4"/>
+                                        <path d="M16 31.5H32" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-0.5 rounded-full bg-skyblue-100 text-darkblue-900 text-xs font-bold">3 Weeks</span>
+                                        <span class="text-xs text-slate-500 font-semibold">Global Cloud Standard</span>
+                                    </div>
+                                    <h3 class="font-display font-extrabold text-xl text-darkblue-900 mt-1">Xero Cloud Accounting</h3>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Gain hands-on proficiency in Xero—essential for working with Australian, UK, and international accounting firms or managing modern cloud-first businesses in Nepal.
+                            </p>
+
+                            <a href="#contact" onclick="enrollCourse('Course: Xero Cloud Accounting')" class="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-bold text-sm transition-all shadow-sm">
+                                <span>Enroll / Request Syllabus</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-skyblue-50/70 rounded-2xl p-5 border border-skyblue-100 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                            <p class="font-display font-bold text-darkblue-900 text-sm mb-1">Key Modules Covered:</p>
+                            <div class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Organization Setup & Chart of Accounts</div>
+                            <div class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Bills, Quotes, Sales Invoicing & Credit Notes</div>
+                            <div class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Bank Rules, Batch Payments & Reconciliation</div>
+                            <div class="flex items-center gap-2"><span class="text-skyblue-600 font-bold">✓</span> Fixed Assets Register & Management Reports</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
+    </section>
 
-        <div>
-          <h4>Quick Links</h4>
-          <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#library">Library</a>
-            <a href="#course">Course</a>
-            <a href="#contact">Contact</a>
-          </div>
+    <!-- ==================== 3. TAX CALENDAR SECTION ==================== -->
+    <section id="calendar" class="py-16 lg:py-24 bg-darkblue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-skyblue-300">Nepal Statutory Compliance Schedule</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">
+                        Nepal IRD, SSF & OCR Tax Calendar
+                    </h2>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-skyblue-500 hover:bg-skyblue-400 text-darkblue-950 text-sm font-bold transition-all self-start lg:self-auto shadow-md">
+                    <span>Get Compliance Filing Support</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-6 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-3 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Monthly • By 25th</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">VAT & e-TDS Returns</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-2 leading-relaxed">Submission of monthly 13% VAT return and deposit/verification of withholding TDS on the IRD portal by the 25th of the following Nepali month.</p>
+                </div>
+
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-6 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-3 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Monthly • By 15th</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">SSF Contribution Deposit</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-2 leading-relaxed">31% total Social Security Fund contribution (11% employee + 20% employer) deposited within 15 days of Nepali month-end.</p>
+                </div>
+
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-6 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-3 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Poush • Chaitra • Ashadh</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">Advance Tax Installments</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-2 leading-relaxed">Estimated corporate income tax installments due at 40% (Poush end), 70% (Chaitra end), and 100% (Ashadh end).</p>
+                </div>
+
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-6 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-3 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Annually • Ashwin / Poush</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">Annual Tax Return & OCR AGM</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-2 leading-relaxed">Final audited D-03 income tax filing within 3 months of fiscal year-end (extendable to Poush) & annual OCR AGM compliance.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div>
-          <h4>Contact</h4>
-          <div class="footer-links">
-            <a href="tel:+9779841347915">+977 9841347915</a>
-            <a href="mailto:ats.training@gmail.com">ats.training@gmail.com</a>
-            <p>Itahari, Sunsari, Nepal</p>
-          </div>
+    <!-- ==================== 4. TAX CALCULATOR SECTION ==================== -->
+    <section id="tax-tools" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skyblue-100 text-darkblue-900 font-bold text-xs uppercase tracking-wider mb-3">
+                    <span>Interactive Nepal Tax Tools</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkblue-900 tracking-tight">
+                    Nepal VAT, TDS & Personal Income Tax Calculator
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Instantly calculate 13% Nepal VAT (inclusive or exclusive), TDS withholding amounts, or annual salary tax liability in NPR (रू).
+                </p>
+            </div>
+
+            <!-- Calculator Widget Container -->
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-soft border-2 border-skyblue-100 overflow-hidden">
+                
+                <!-- Tabs Bar (No Numerical Labels) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 bg-darkblue-900 p-2.5 gap-2.5">
+                    <button id="tab-vat-btn" onclick="switchCalcTab('vat')" class="py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 bg-skyblue-500 text-white shadow-md transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span>Nepal VAT (13%) & TDS Calculator</span>
+                    </button>
+                    <button id="tab-pit-btn" onclick="switchCalcTab('pit')" class="py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 text-skyblue-200 hover:text-white hover:bg-darkblue-800 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Personal Income Tax & Salary TDS Estimator</span>
+                    </button>
+                </div>
+
+                <!-- ==================== TAB 1: NEPAL VAT & TDS CALCULATOR ==================== -->
+                <div id="panel-vat" class="p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Left Inputs -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <!-- VAT Mode: Exclusive vs Inclusive -->
+                            <div>
+                                <label class="block text-sm font-bold text-darkblue-900 mb-2">Invoice Amount Mode</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="vat-mode-excl" onclick="setVatMode('exclusive')" class="py-2.5 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-xs sm:text-sm transition-all">
+                                        Exclusive of VAT (+13%)
+                                    </button>
+                                    <button type="button" id="vat-mode-incl" onclick="setVatMode('inclusive')" class="py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-xs sm:text-sm hover:border-skyblue-300 transition-all">
+                                        Inclusive of VAT (Extract 13%)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="vat-base-amount" class="block text-sm font-bold text-darkblue-900 mb-2">
+                                    Entered Invoice Amount (NPR रू)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-skyblue-600">रू</span>
+                                    <input type="number" id="vat-base-amount" value="100000" min="0" step="100" oninput="calculateVatTds()"
+                                        class="w-full pl-11 pr-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 font-display font-bold text-lg text-darkblue-900 outline-none transition-all">
+                                </div>
+                                <!-- Quick Preset Buttons -->
+                                <div class="flex flex-wrap gap-2 mt-2.5">
+                                    <button type="button" onclick="setVatPreset(25000)" class="px-3 py-1 rounded-lg bg-skyblue-50 hover:bg-skyblue-100 text-xs font-bold text-darkblue-900 border border-skyblue-100">रू 25,000</button>
+                                    <button type="button" onclick="setVatPreset(100000)" class="px-3 py-1 rounded-lg bg-skyblue-50 hover:bg-skyblue-100 text-xs font-bold text-darkblue-900 border border-skyblue-100">रू 1,00,000</button>
+                                    <button type="button" onclick="setVatPreset(500000)" class="px-3 py-1 rounded-lg bg-skyblue-50 hover:bg-skyblue-100 text-xs font-bold text-darkblue-900 border border-skyblue-100">रू 5,00,000</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="vat-tx-type" class="block text-sm font-bold text-darkblue-900 mb-2">
+                                    Nepal IRD Transaction Category
+                                </label>
+                                <select id="vat-tx-type" onchange="calculateVatTds()"
+                                    class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 font-semibold text-sm text-darkblue-900 bg-white outline-none transition-all">
+                                    <option value="standard_vat">Standard Goods / Taxable Supply (13% VAT, 0% TDS)</option>
+                                    <option value="service_vat">Service Invoice by VAT-Registered Vendor (13% VAT + 1.5% TDS)</option>
+                                    <option value="service_non_vat">Service / Consultancy by Non-VAT Vendor (0% VAT + 15% TDS)</option>
+                                    <option value="rent_tds">Commercial / House Rent Payment (10% TDS, 0% VAT)</option>
+                                    <option value="freight_vat">Transport / Freight Service with VAT (13% VAT + 2.5% TDS)</option>
+                                </select>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-skyblue-50 border border-skyblue-200 text-xs text-darkblue-900 leading-relaxed">
+                                <strong>IRD Rule Note:</strong> Under Nepal's Income Tax Act 2058 (Sec. 88), service payments to VAT-registered entities attract <strong>1.5% TDS</strong> on the taxable base amount (excluding VAT), whereas non-VAT service invoices attract <strong>15% TDS</strong>.
+                            </div>
+                        </div>
+
+                        <!-- Right Live Breakdown (Crisp Sky Blue & Dark Blue Card) -->
+                        <div class="lg:col-span-6 bg-gradient-to-br from-skyblue-50 to-white border-2 border-skyblue-200 rounded-2xl p-6 sm:p-7 space-y-5 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-skyblue-200/80 pb-4">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-skyblue-700 font-extrabold">Live IRD Breakdown</span>
+                                    <h3 id="vat-summary-title" class="font-display font-bold text-base text-darkblue-900 mt-0.5">Standard Goods Supply</h3>
+                                </div>
+                                <button type="button" onclick="copyVatSummary()" id="copy-vat-btn" class="px-3.5 py-1.5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-xs font-bold text-white transition-all shadow-sm">
+                                    Copy Result
+                                </button>
+                            </div>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between items-center text-slate-600">
+                                    <span>Taxable Base Amount (Excl. VAT)</span>
+                                    <span id="res-vat-base" class="font-mono font-bold text-darkblue-900">रू 1,00,000.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-600">
+                                    <span>(+) Nepal VAT (<span id="res-vat-rate">13%</span>)</span>
+                                    <span id="res-vat-amount" class="font-mono font-bold text-skyblue-700">+ रू 13,000.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-darkblue-900 pt-2.5 border-t border-skyblue-200/80 font-bold">
+                                    <span>Gross Invoice Value</span>
+                                    <span id="res-vat-gross" class="font-mono">रू 1,13,000.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-600">
+                                    <span>(-) Withholding TDS (<span id="res-tds-rate">0%</span>)</span>
+                                    <span id="res-tds-amount" class="font-mono font-bold text-darkblue-700">- रू 0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-darkblue-900 text-white flex items-center justify-between shadow-md">
+                                <div>
+                                    <p class="text-xs text-skyblue-200 font-semibold">Net Cash Payable to Vendor</p>
+                                    <p class="text-[11px] text-skyblue-300 mt-0.5">TDS deposited directly to IRD portal</p>
+                                </div>
+                                <p id="res-vat-net" class="font-display font-extrabold text-xl sm:text-2xl text-white">रू 1,13,000.00</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 2: NEPAL PERSONAL INCOME TAX ESTIMATOR ==================== -->
+                <div id="panel-pit" class="hidden p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Left Inputs -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <!-- Filing Status Toggle -->
+                            <div>
+                                <label class="block text-sm font-bold text-darkblue-900 mb-2">Taxpayer Assessment Status</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" id="status-single" onclick="setTaxStatus('single')" class="py-3 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-sm transition-all">
+                                        Individual (Single)
+                                    </button>
+                                    <button type="button" id="status-couple" onclick="setTaxStatus('couple')" class="py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm hover:border-skyblue-300 transition-all">
+                                        Couple (Joint)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Annual Gross Income -->
+                            <div>
+                                <label for="pit-gross-income" class="block text-sm font-bold text-darkblue-900 mb-1.5">
+                                    Annual Gross Remuneration / Income (NPR रू)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-skyblue-600">रू</span>
+                                    <input type="number" id="pit-gross-income" value="1200000" min="0" step="10000" oninput="calculateIncomeTax()"
+                                        class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 font-display font-bold text-lg text-darkblue-900 outline-none">
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">Example: रू 1,00,000/month = रू 12,00,000/year</p>
+                            </div>
+
+                            <!-- Approved Retirement Contributions (SSF / CIT / EPF) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="pit-retirement" class="block text-xs font-bold text-darkblue-900 mb-1.5">
+                                        Annual SSF / CIT / EPF (रू)
+                                    </label>
+                                    <input type="number" id="pit-retirement" value="120000" min="0" step="5000" oninput="calculateIncomeTax()"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-skyblue-500 font-bold text-sm text-darkblue-900 outline-none">
+                                    <span class="text-[11px] text-slate-500">Capped at 1/3rd or रू 5L (SSF)</span>
+                                </div>
+                                <div>
+                                    <label for="pit-insurance" class="block text-xs font-bold text-darkblue-900 mb-1.5">
+                                        Life / Health Insurance (रू)
+                                    </label>
+                                    <input type="number" id="pit-insurance" value="40000" min="0" step="5000" oninput="calculateIncomeTax()"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-skyblue-500 font-bold text-sm text-darkblue-900 outline-none">
+                                    <span class="text-[11px] text-slate-500">Max deduction up to रू 40,000</span>
+                                </div>
+                            </div>
+
+                            <!-- SSF Contributor Checkbox -->
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-skyblue-50 border border-skyblue-200 cursor-pointer">
+                                <input type="checkbox" id="pit-ssf-enrolled" checked onchange="calculateIncomeTax()" class="w-4 h-4 accent-skyblue-600 rounded">
+                                <span class="text-xs sm:text-sm text-darkblue-900 font-medium">
+                                    Enrolled in Social Security Fund (SSF) — <em>Exempts 1% SST on first slab</em>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Right Live Tax Summary (Crisp Light Sky & Dark Blue Theme) -->
+                        <div class="lg:col-span-6 bg-gradient-to-br from-skyblue-50 to-white border-2 border-skyblue-200 rounded-2xl p-6 sm:p-7 space-y-5 shadow-sm">
+                            <div class="border-b border-skyblue-200/80 pb-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-skyblue-700 font-extrabold">Nepal Income Tax Breakdown</span>
+                                    <h3 class="font-display font-bold text-base text-darkblue-900 mt-0.5">Annual & Monthly Liability</h3>
+                                </div>
+                                <span id="pit-effective-rate" class="px-3 py-1 rounded-full bg-darkblue-900 text-skyblue-300 text-xs font-bold">
+                                    Eff. Rate: 5.2%
+                                </span>
+                            </div>
+
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Annual Gross Income</span>
+                                    <span id="res-pit-gross" class="font-mono font-bold text-darkblue-900">रू 12,00,000</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>(-) Eligible Tax Deductions</span>
+                                    <span id="res-pit-deductions" class="font-mono font-bold text-skyblue-700">- रू 1,60,000</span>
+                                </div>
+                                <div class="flex justify-between text-darkblue-900 pt-2 border-t border-skyblue-200/80 font-bold">
+                                    <span>Net Assessable Income</span>
+                                    <span id="res-pit-taxable" class="font-mono">रू 10,40,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Slab Breakdown Box -->
+                            <div id="pit-slab-details" class="bg-white rounded-xl p-4 border border-skyblue-100 space-y-2 text-xs text-slate-700">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+
+                            <!-- Totals -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-4 rounded-2xl bg-darkblue-900 text-white shadow-sm">
+                                    <p class="text-[11px] text-skyblue-200 font-semibold">Estimated Annual Tax</p>
+                                    <p id="res-pit-annual" class="font-display font-extrabold text-lg sm:text-xl text-white mt-0.5">रू 62,000</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-skyblue-600 text-white shadow-sm">
+                                    <p class="text-[11px] text-skyblue-100 font-semibold">Monthly Salary TDS</p>
+                                    <p id="res-pit-monthly" class="font-display font-extrabold text-lg sm:text-xl text-white mt-0.5">रू 5,167</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
+    </section>
 
-      </div>
+    <!-- ==================== NEPAL STATUTORY COMPLIANCE CALENDAR ==================== -->
+    <section id="calendar" class="py-16 lg:py-20 bg-darkblue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-skyblue-300">Never Miss a Statutory Deadline</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">
+                        Nepal IRD & OCR Statutory Compliance Calendar
+                    </h2>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-skyblue-500 hover:bg-skyblue-400 text-darkblue-950 text-sm font-bold transition-all self-start lg:self-auto shadow-md">
+                    <span>Get Automated Compliance Reminders</span>
+                    <span>→</span>
+                </a>
+            </div>
 
-      <div class="copyright">
-        © <span id="year"></span> A.T.S. Consulting. All Rights Reserved.
-      </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-5 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-2.5 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Monthly • By 25th</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">VAT & e-TDS Returns</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-1.5 leading-relaxed">Submission of monthly 13% VAT return and deposit/verification of withholding TDS by the 25th of the following Nepali month.</p>
+                </div>
 
-    </div>
-  </footer>
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-5 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-2.5 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Monthly • By 15th</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">SSF Contribution Deposit</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-1.5 leading-relaxed">31% total Social Security Fund contribution (11% employee + 20% employer) deposited within 15 days of Nepali month-end.</p>
+                </div>
 
-  <!-- WHATSAPP FLOATING BUTTON -->
-  <a class="whatsapp-float"
-    href="https://wa.me/9779841347915"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contact ATS on WhatsApp">
-    WhatsApp
-  </a>
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-5 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-2.5 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Poush • Chaitra • Ashadh</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">Advance Tax Installments</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-1.5 leading-relaxed">Estimated corporate income tax installments due at 40% (Poush end), 70% (Chaitra end), and 100% (Ashadh end).</p>
+                </div>
 
-  <!-- JAVASCRIPT -->
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+                <div class="bg-darkblue-800/90 border border-skyblue-400/20 rounded-2xl p-5 hover:border-skyblue-400/50 transition-all">
+                    <span class="px-2.5 py-1 rounded-md bg-skyblue-500/20 text-skyblue-300 text-xs font-bold">Annually • Ashwin / Poush</span>
+                    <h3 class="font-display font-bold text-base text-white mt-3">Annual Tax Return & OCR AGM</h3>
+                    <p class="text-xs text-skyblue-100/80 mt-1.5 leading-relaxed">Final audited D-03 income tax filing within 3 months of fiscal year-end (extendable to Poush) & OCR AGM compliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
+    <!-- ==================== CONSULTATION BOOKING & CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-skyblue-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Column: Direct Contact & Office Details -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-skyblue-200 text-skyblue-700 font-bold text-xs uppercase tracking-wider mb-3">
+                            Start a Conversation
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-darkblue-900 leading-tight">
+                            Schedule Your Free Financial & Tax Consultation
+                        </h2>
+                        <p class="mt-4 text-slate-600 text-base leading-relaxed">
+                            Whether you are incorporating a new venture, optimizing your tax structure, or automating your accounting stack, our advisors at <strong>A.T.S Consulting</strong> are ready to help.
+                        </p>
+                    </div>
 
-    document.querySelectorAll("#navLinks a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
-    });
+                    <!-- Contact Cards -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-skyblue-100 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-darkblue-900 text-skyblue-300 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-darkblue-900">Service Coverage & Locations</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Kathmandu & Koshi Province (Itahari), Nepal</p>
+                                <p class="text-xs text-skyblue-700 font-semibold mt-0.5">Nationwide Cloud & On-Site Advisory</p>
+                            </div>
+                        </div>
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-skyblue-100 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-skyblue-600 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-darkblue-900">Digital & Direct Channels</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Email: <a href="mailto:info@atsadvisors.com.np" class="text-darkblue-900 font-bold hover:text-skyblue-600">info@atsadvisors.com.np</a></p>
+                                <p class="text-sm text-slate-600">Web: <a href="https://atsadvisors.com.np/" target="_blank" rel="noopener noreferrer" class="text-skyblue-700 font-bold hover:underline">atsadvisors.com.np</a></p>
+                            </div>
+                        </div>
 
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-skyblue-100 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-darkblue-900 text-skyblue-300 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-darkblue-900">Advisory Hours (Nepal Standard Time)</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Sunday – Friday: 10:00 AM – 6:00 PM NST</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Saturday Closed (Urgent IRD deadline support available)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Consultation Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-skyblue-100 shadow-soft">
+                        
+                        <!-- Form Element -->
+                        <form id="consultation-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Full Name *</label>
+                                    <input type="text" id="lead-name" required placeholder="e.g., Aarav Sharma"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-300 focus:bg-white focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 text-sm text-darkblue-900 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Phone / WhatsApp (+977) *</label>
+                                    <input type="tel" id="lead-phone" required placeholder="+977 98XXXXXXXX"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-300 focus:bg-white focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 text-sm text-darkblue-900 outline-none transition-all">
+                                </div>
+                            </div>
+                                    <label for="lead-service" class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Service or Course Needed *</label>
+                                    <select id="lead-service" required
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-300 focus:bg-white focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 text-sm text-darkblue-900 outline-none transition-all">
+                                        <optgroup label="Accounting & Tax Services">
+                                            <option value="Taxation & IRD Compliance">Taxation & IRD Compliance (VAT/TDS/Income Tax)</option>
+                                            <option value="Accounting & Bookkeeping">Accounting & NFRS Bookkeeping</option>
+                                            <option value="Audit & Financial Advisory">Audit, Valuation & Bank Loan DPR</option>
+                                            <option value="Business Registration & Corporate Secretarial">Company Registration & OCR Secretarial</option>
+                                        </optgroup>
+                                        <optgroup label="Course Library Enrollment">
+                                            <option value="Course: Tally Prime Complete">Course: Tally Prime Complete</option>
+                                            <option value="Course: Practical Accounting Course">Course: Practical Accounting Course</option>
+                                            <option value="Course: Excel for Accountants & Finance">Course: Excel for Accountants & Finance</option>
+                                            <option value="Course: QuickBooks Online">Course: QuickBooks Online</option>
+                                            <option value="Course: Xero Cloud Accounting">Course: Xero Cloud Accounting</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="lead-service" class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Primary Service Needed *</label>
+                                    <select id="lead-service" required
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-300 focus:bg-white focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 text-sm text-darkblue-900 outline-none transition-all">
+                                        <option value="Taxation & IRD Compliance">Taxation & IRD Compliance (VAT/TDS/Income Tax)</option>
+                                        <option value="Cloud Accounting & Bookkeeping">Cloud Accounting & NFRS Bookkeeping</option>
+                                        <option value="Audit & Financial Advisory">Audit, Valuation & Bank Loan DPR</option>
+                                        <option value="FinTech & Automation Solutions">FinTech & Accounting Automation</option>
+                                        <option value="Business Registration & Corporate Secretarial">Company Registration & OCR Secretarial</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Consultation Mode</label>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="consult-mode" value="Online (Google Meet / Zoom)" checked class="peer sr-only">
+                                            <div class="py-3 px-3 rounded-xl bg-slate-50 border border-slate-300 peer-checked:border-skyblue-600 peer-checked:bg-skyblue-50 text-center text-xs font-bold text-darkblue-900 transition-all">
+                                                Online Video
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="consult-mode" value="In-Person (Kathmandu / Itahari)" class="peer sr-only">
+                                            <div class="py-3 px-3 rounded-xl bg-slate-50 border border-slate-300 peer-checked:border-skyblue-600 peer-checked:bg-skyblue-50 text-center text-xs font-bold text-darkblue-900 transition-all">
+                                                In-Person
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="lead-notes" class="block text-xs font-bold uppercase tracking-wider text-darkblue-900 mb-2">Brief Message or Requirement (Optional)</label>
+                                <textarea id="lead-notes" rows="3" placeholder="Tell us about your company size, current accounting software, or upcoming IRD deadline..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-300 focus:bg-white focus:border-skyblue-500 focus:ring-4 focus:ring-skyblue-500/15 text-sm text-darkblue-900 outline-none transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white font-display font-bold text-base shadow-lg hover:shadow-sky-glow transition-all flex items-center justify-center gap-2.5">
+                                <span>Confirm Free Consultation Request</span>
+                                <svg class="w-5 h-5 text-skyblue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation Feedback Panel (Hidden by default) -->
+                        <div id="booking-confirmation" class="hidden text-center py-8 space-y-5">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-skyblue-100 text-skyblue-700 flex items-center justify-center">
+                                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <span class="px-3.5 py-1 rounded-full bg-skyblue-100 text-darkblue-900 text-xs font-bold uppercase">Request Confirmed</span>
+                                <h3 class="font-display font-extrabold text-2xl text-darkblue-900 mt-3">Thank You, <span id="conf-name">Valued Partner</span>!</h3>
+                                <p class="text-slate-600 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+                                    Your request for <strong id="conf-service" class="text-darkblue-900">Taxation & IRD Compliance</strong> (<span id="conf-mode">Online</span>) has been logged with Reference ID <span id="conf-ref" class="font-mono font-bold text-skyblue-700">#ATS-8291</span>.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-skyblue-50 border border-skyblue-200 max-w-md mx-auto text-xs text-darkblue-900">
+                                An A.T.S Consulting coordinator will reach out to <strong id="conf-contact">your phone/email</strong> within 2 business hours (Sun–Fri, 10 AM – 6 PM NST).
+                            </div>
+                            <button type="button" onclick="resetBookingForm()" class="px-6 py-2.5 rounded-xl bg-darkblue-900 hover:bg-skyblue-600 text-white text-xs font-bold transition-all">
+                                Submit Another Inquiry
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DARK BLUE FOOTER (TYPOGRAPHY-ONLY BRANDING) ==================== -->
+    <footer class="bg-darkblue-900 text-skyblue-100/80 border-t border-darkblue-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-darkblue-800">
+                
+                <!-- Typography-Only Brand Info (No Logo Graphic) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="#" class="inline-block">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-white">A.T.S <span class="text-skyblue-400">Consulting</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed text-skyblue-100/80">
+                        Accounting, Taxation & Practical Accounting Training (<span class="text-white font-semibold">atsadvisors.com.np</span>). Supporting businesses and aspiring accountants across Nepal.
+                    </p>
+                    <div class="pt-1 text-xs text-skyblue-200/70">
+                        Kathmandu & Koshi Province (Itahari) • Serving All 7 Provinces of Nepal
+                    </div>
+                </div>
+
+                <!-- Quick Links: Services -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Services</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-skyblue-300 transition-colors">IRD Taxation & VAT Filing</a></li>
+                        <li><a href="#services" class="hover:text-skyblue-300 transition-colors">Accounting & NFRS Bookkeeping</a></li>
+                        <li><a href="#services" class="hover:text-skyblue-300 transition-colors">Audit & Bank Loan DPR</a></li>
+                        <li><a href="#services" class="hover:text-skyblue-300 transition-colors">OCR Company Registration</a></li>
+                    </ul>
+                </div>
+
+                <!-- Course Library & Tax Tools -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Courses & Tax Tools</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#courses" class="hover:text-skyblue-300 transition-colors">Tally Prime & Practical Accounting</a></li>
+                        <li><a href="#courses" class="hover:text-skyblue-300 transition-colors">Excel, QuickBooks & Xero Courses</a></li>
+                        <li><a href="#calendar" class="hover:text-skyblue-300 transition-colors">Nepal IRD & SSF Tax Calendar</a></li>
+                        <li><a href="#tax-tools" class="hover:text-skyblue-300 transition-colors">Nepal VAT & Income Tax Calculator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Connect</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="https://atsadvisors.com.np/" target="_blank" rel="noopener noreferrer" class="text-skyblue-300 font-semibold hover:underline">atsadvisors.com.np</a></li>
+                        <li><a href="mailto:info@atsadvisors.com.np" class="hover:text-white transition-colors">info@atsadvisors.com.np</a></li>
+                        <li class="text-xs text-skyblue-200/70 pt-1">Sun–Fri: 10 AM – 6 PM NST</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-skyblue-200/70">
+                <p>© <span id="current-year">2026</span> A.T.S Consulting (atsadvisors.com.np). All rights reserved.</p>
+                <p>Note: Interactive tax calculators provide indicative estimates under prevailing Nepal Income Tax & VAT provisions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Set dynamic footer year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ---------------- MOBILE NAVIGATION DRAWER ----------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileDrawer.classList.contains('hidden');
+            mobileDrawer.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // ---------------- SERVICE FILTERING & PRESELECTION ----------------
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-darkblue-900', 'text-white', 'shadow-sm', 'font-bold');
+                    b.classList.add('bg-skyblue-50', 'text-darkblue-900', 'font-semibold');
+                });
+                btn.classList.remove('bg-skyblue-50', 'text-darkblue-900', 'font-semibold');
+                btn.classList.add('bg-darkblue-900', 'text-white', 'shadow-sm', 'font-bold');
+
+                serviceCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        function preselectService(serviceName) {
+            const selectEl = document.getElementById('lead-service');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+        }
+
+        function enrollCourse(courseOptionValue) {
+            const selectEl = document.getElementById('lead-service');
+            if (selectEl) {
+                selectEl.value = courseOptionValue;
+            }
+        }
+
+        // ---------------- 3. NEPAL NPR CURRENCY FORMATTER ----------------
+        function formatNPR(amount, includeDecimals = true) {
+            const num = Number(amount) || 0;
+            const formatted = num.toLocaleString('en-IN', {
+                minimumFractionDigits: includeDecimals ? 2 : 0,
+                maximumFractionDigits: includeDecimals ? 2 : 0
+            });
+            return 'रू ' + formatted;
+        }
+
+        // ---------------- 4. CALCULATOR TAB SWITCHER ----------------
+        function switchCalcTab(tab) {
+            const vatTabBtn = document.getElementById('tab-vat-btn');
+            const pitTabBtn = document.getElementById('tab-pit-btn');
+            const vatPanel = document.getElementById('panel-vat');
+            const pitPanel = document.getElementById('panel-pit');
+
+            if (tab === 'vat') {
+                vatTabBtn.className = 'py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 bg-skyblue-500 text-white shadow-md transition-all';
+                pitTabBtn.className = 'py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 text-skyblue-200 hover:text-white hover:bg-darkblue-800 transition-all';
+                vatPanel.classList.remove('hidden');
+                pitPanel.classList.add('hidden');
+            } else {
+                pitTabBtn.className = 'py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 bg-skyblue-500 text-white shadow-md transition-all';
+                vatTabBtn.className = 'py-3.5 px-5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 text-skyblue-200 hover:text-white hover:bg-darkblue-800 transition-all';
+                pitPanel.classList.remove('hidden');
+                vatPanel.classList.add('hidden');
+            }
+        }
+
+        // ---------------- 5. TAB 1: NEPAL VAT & TDS CALCULATOR (INCLUSIVE/EXCLUSIVE) ----------------
+        let vatMode = 'exclusive';
+
+        function setVatMode(mode) {
+            vatMode = mode;
+            const exclBtn = document.getElementById('vat-mode-excl');
+            const inclBtn = document.getElementById('vat-mode-incl');
+
+            if (mode === 'exclusive') {
+                exclBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-xs sm:text-sm transition-all';
+                inclBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-xs sm:text-sm hover:border-skyblue-300 transition-all';
+            } else {
+                inclBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-xs sm:text-sm transition-all';
+                exclBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-xs sm:text-sm hover:border-skyblue-300 transition-all';
+            }
+            calculateVatTds();
+        }
+
+        function setVatPreset(val) {
+            document.getElementById('vat-base-amount').value = val;
+            calculateVatTds();
+        }
+
+        function calculateVatTds() {
+            const enteredAmount = Math.max(0, parseFloat(document.getElementById('vat-base-amount').value) || 0);
+            const txType = document.getElementById('vat-tx-type').value;
+
+            let vatRate = 0;
+            let tdsRate = 0;
+            let title = '';
+
+            switch (txType) {
+                case 'standard_vat':
+                    vatRate = 0.13;
+                    tdsRate = 0.00;
+                    title = 'Standard Goods / Taxable Supply';
+                    break;
+                case 'service_vat':
+                    vatRate = 0.13;
+                    tdsRate = 0.015;
+                    title = 'Service Invoice (VAT Registered)';
+                    break;
+                case 'service_non_vat':
+                    vatRate = 0.00;
+                    tdsRate = 0.15;
+                    title = 'Service / Consultancy (Non-VAT)';
+                    break;
+                case 'rent_tds':
+                    vatRate = 0.00;
+                    tdsRate = 0.10;
+                    title = 'Commercial / House Rent';
+                    break;
+                case 'freight_vat':
+                    vatRate = 0.13;
+                    tdsRate = 0.025;
+                    title = 'Freight / Transport (VAT Registered)';
+                    break;
+            }
+
+            let baseAmount = enteredAmount;
+            let vatAmount = 0;
+            let grossAmount = enteredAmount;
+
+            if (vatRate > 0) {
+                if (vatMode === 'exclusive') {
+                    baseAmount = enteredAmount;
+                    vatAmount = baseAmount * vatRate;
+                    grossAmount = baseAmount + vatAmount;
+                } else {
+                    grossAmount = enteredAmount;
+                    baseAmount = grossAmount / (1 + vatRate);
+                    vatAmount = grossAmount - baseAmount;
+                }
+            }
+
+            // Under Nepal Income Tax Act, TDS is computed on the base amount excluding VAT
+            const tdsAmount = baseAmount * tdsRate;
+            const netPayable = grossAmount - tdsAmount;
+
+            document.getElementById('vat-summary-title').textContent = title;
+            document.getElementById('res-vat-base').textContent = formatNPR(baseAmount);
+            document.getElementById('res-vat-rate').textContent = (vatRate * 100).toFixed(0) + '%';
+            document.getElementById('res-vat-amount').textContent = '+ ' + formatNPR(vatAmount);
+            document.getElementById('res-vat-gross').textContent = formatNPR(grossAmount);
+            document.getElementById('res-tds-rate').textContent = (tdsRate * 100).toFixed(1).replace('.0', '') + '%';
+            document.getElementById('res-tds-amount').textContent = '- ' + formatNPR(tdsAmount);
+            document.getElementById('res-vat-net').textContent = formatNPR(netPayable);
+        }
+
+        function copyVatSummary() {
+            const title = document.getElementById('vat-summary-title').textContent;
+            const base = document.getElementById('res-vat-base').textContent;
+            const vat = document.getElementById('res-vat-amount').textContent;
+            const tds = document.getElementById('res-tds-amount').textContent;
+            const net = document.getElementById('res-vat-net').textContent;
+
+            const summaryText = `A.T.S Consulting Nepal Tax Summary (${title}):\nBase: ${base} | VAT: ${vat} | TDS: ${tds} | Net Payable: ${net}`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = summaryText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('copy-vat-btn');
+                btn.textContent = 'Copied ✓';
+                setTimeout(() => { btn.textContent = 'Copy Result'; }, 2000);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // ---------------- 6. TAB 2: NEPAL PERSONAL INCOME TAX ESTIMATOR ----------------
+        let taxStatus = 'single';
+
+        function setTaxStatus(status) {
+            taxStatus = status;
+            const singleBtn = document.getElementById('status-single');
+            const coupleBtn = document.getElementById('status-couple');
+
+            if (status === 'single') {
+                singleBtn.className = 'py-3 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-sm transition-all';
+                coupleBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm hover:border-skyblue-300 transition-all';
+            } else {
+                coupleBtn.className = 'py-3 px-4 rounded-xl border-2 border-skyblue-600 bg-skyblue-50 text-darkblue-900 font-bold text-sm transition-all';
+                singleBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm hover:border-skyblue-300 transition-all';
+            }
+            calculateIncomeTax();
+        }
+
+        function calculateIncomeTax() {
+            const grossIncome = Math.max(0, parseFloat(document.getElementById('pit-gross-income').value) || 0);
+            const rawRetirement = Math.max(0, parseFloat(document.getElementById('pit-retirement').value) || 0);
+            const rawInsurance = Math.max(0, parseFloat(document.getElementById('pit-insurance').value) || 0);
+            const isSsfEnrolled = document.getElementById('pit-ssf-enrolled').checked;
+
+            const maxRetirementCap = isSsfEnrolled ? 500000 : 300000;
+            const eligibleRetirement = Math.min(rawRetirement, grossIncome / 3, maxRetirementCap);
+            const eligibleInsurance = Math.min(rawInsurance, 40000);
+            const totalDeductions = eligibleRetirement + eligibleInsurance;
+
+            const taxableIncome = Math.max(0, grossIncome - totalDeductions);
+
+            const firstSlabLimit = taxStatus === 'single' ? 500000 : 600000;
+            const firstSlabRate = isSsfEnrolled ? 0.00 : 0.01;
+            const fourthSlabLimit = taxStatus === 'single' ? 1000000 : 900000;
+
+            const slabs = [
+                { label: `First ${formatNPR(firstSlabLimit, false)} (${isSsfEnrolled ? '0% SSF' : '1% SST'})`, limit: firstSlabLimit, rate: firstSlabRate },
+                { label: 'Next रू 2,00,000 (10%)', limit: 200000, rate: 0.10 },
+                { label: 'Next रू 3,00,000 (20%)', limit: 300000, rate: 0.20 },
+                { label: `Next ${formatNPR(fourthSlabLimit, false)} (30%)`, limit: fourthSlabLimit, rate: 0.30 },
+                { label: 'Next रू 30,00,000 (36%)', limit: 3000000, rate: 0.36 },
+                { label: 'Above रू 50,00,000 (39%)', limit: Infinity, rate: 0.39 }
+            ];
+
+            let remaining = taxableIncome;
+            let totalTax = 0;
+            let slabHtml = '';
+
+            for (const slab of slabs) {
+                if (remaining <= 0) break;
+                const taxableInSlab = Math.min(remaining, slab.limit);
+                const taxInSlab = taxableInSlab * slab.rate;
+                totalTax += taxInSlab;
+                remaining -= taxableInSlab;
+
+                slabHtml += `
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">${slab.label}</span>
+                        <span class="font-mono font-bold text-darkblue-900">${formatNPR(taxInSlab, false)}</span>
+                    </div>
+                `;
+            }
+
+            if (taxableIncome === 0) {
+                slabHtml = '<p class="text-slate-500 text-center py-1">No taxable income above deductions.</p>';
+            }
+
+            const monthlyTax = totalTax / 12;
+            const effectiveRate = grossIncome > 0 ? ((totalTax / grossIncome) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('res-pit-gross').textContent = formatNPR(grossIncome, false);
+            document.getElementById('res-pit-deductions').textContent = '- ' + formatNPR(totalDeductions, false);
+            document.getElementById('res-pit-taxable').textContent = formatNPR(taxableIncome, false);
+            document.getElementById('pit-slab-details').innerHTML = slabHtml;
+            document.getElementById('res-pit-annual').textContent = formatNPR(Math.round(totalTax), false);
+            document.getElementById('res-pit-monthly').textContent = formatNPR(Math.round(monthlyTax), false);
+            document.getElementById('pit-effective-rate').textContent = `Eff. Rate: ${effectiveRate}%`;
+        }
+
+        // ---------------- 7. CONSULTATION BOOKING SUBMISSION ----------------
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const email = document.getElementById('lead-email').value.trim();
+            const service = document.getElementById('lead-service').value;
+            const modeEl = document.querySelector('input[name="consult-mode"]:checked');
+            const mode = modeEl ? modeEl.value : 'Online';
+
+            const randomRef = '#ATS-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('conf-name').textContent = name;
+            document.getElementById('conf-service').textContent = service;
+            document.getElementById('conf-mode').textContent = mode;
+            document.getElementById('conf-ref').textContent = randomRef;
+            document.getElementById('conf-contact').textContent = `${phone} / ${email}`;
+
+            document.getElementById('consultation-form').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+        }
+
+        function resetBookingForm() {
+            document.getElementById('consultation-form').reset();
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            document.getElementById('consultation-form').classList.remove('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateVatTds();
+            calculateIncomeTax();
+        });
+    </script>
 </body>
 </html>
