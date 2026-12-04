@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.T.S. Consulting | Accounting • Taxation • Business Registration in Nepal</title>
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari for crisp Nepali rendering -->
+  <title>A.T.S. Consulting | Accounting, Taxation, Business Registration & Practical Academy in Nepal</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -21,20 +21,17 @@
           },
           colors: {
             brand: {
-              navy: '#0B3558',
-              heroStart: '#0B3558',
-              heroEnd: '#185A94',
-              sky: '#5BC0EB',
-              skyHover: '#45b0de',
-              slateText: '#0F172A',
-              mutedText: '#475569',
-              softBg: '#F8FAFC',
+              navy: '#0c2d48',
+              royal: '#144272',
+              blue: '#2c74b3',
+              sky: '#38bdf8',
+              surface: '#f8fafc',
             }
           },
           boxShadow: {
-            'card': '0 10px 30px -5px rgba(11, 53, 88, 0.06)',
-            'card-hover': '0 20px 40px -10px rgba(11, 53, 88, 0.12)',
-            'pricing': '0 25px 50px -12px rgba(11, 53, 88, 0.15)',
+            'card': '0 4px 20px -2px rgba(12, 45, 72, 0.06), 0 2px 6px -1px rgba(12, 45, 72, 0.04)',
+            'card-hover': '0 18px 36px -8px rgba(12, 45, 72, 0.14)',
+            'pricing': '0 25px 50px -12px rgba(12, 45, 72, 0.16)',
           }
         }
       }
@@ -42,16 +39,27 @@
   </script>
   <style>
     .hero-gradient {
-      background: linear-gradient(125deg, #0B3558 0%, #104574 52%, #185A94 100%);
+      background: linear-gradient(125deg, #0c2d48 0%, #144272 58%, #2c74b3 100%);
     }
-    .glass-pill {
-      background: rgba(91, 192, 235, 0.14);
-      border: 1px solid rgba(168, 224, 249, 0.3);
+    .course-thumb-1 {
+      background: linear-gradient(135deg, #0c2d48 0%, #1e4e79 100%);
+    }
+    .course-thumb-2 {
+      background: linear-gradient(135deg, #0f3d3e 0%, #14532d 100%);
+    }
+    .course-thumb-3 {
+      background: linear-gradient(135deg, #144272 0%, #2c74b3 100%);
+    }
+    .course-thumb-4 {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+    .course-thumb-5 {
+      background: linear-gradient(135deg, #0c2d48 0%, #0369a1 100%);
     }
     .view-panel {
-      animation: fadeSlideIn 0.25s ease-out;
+      animation: panelReveal 0.22s ease-out;
     }
-    @keyframes fadeSlideIn {
+    @keyframes panelReveal {
       from {
         opacity: 0;
         transform: translateY(6px);
@@ -63,84 +71,59 @@
     }
   </style>
 </head>
-<body class="bg-white text-[#0F172A] antialiased selection:bg-[#5BC0EB]/25 selection:text-[#0B3558] flex flex-col min-h-screen">
+<body class="bg-white text-slate-900 antialiased selection:bg-[#38bdf8]/25 selection:text-[#0c2d48] flex flex-col min-h-screen">
 
   <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Left: Brand Logo -->
+        <!-- Brand Logo -->
         <button onclick="switchView('home')" class="flex flex-col text-left group focus:outline-none cursor-pointer">
           <div class="flex items-baseline gap-1.5">
-            <span class="font-display font-extrabold text-2xl tracking-tight text-[#0B3558]">A.T.S.</span>
-            <span class="font-display font-extrabold text-2xl tracking-tight text-[#185A94] group-hover:text-[#5BC0EB] transition-colors">Consulting</span>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-[#0c2d48]">A.T.S.</span>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-[#2c74b3] group-hover:text-[#38bdf8] transition-colors">Consulting</span>
           </div>
           <span class="text-[10px] font-semibold tracking-[0.22em] text-slate-500 uppercase mt-0.5">
             ACCOUNTING • TAXATION • BUSINESS
           </span>
         </button>
 
-        <!-- Center: Nav Links (Dynamic View Switcher) -->
-        <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-slate-600" aria-label="Primary Navigation">
-          <button
-            data-nav="home"
-            onclick="switchView('home')"
-            class="nav-item py-2 border-b-2 border-[#185A94] text-[#0B3558] font-bold transition-all cursor-pointer"
-          >
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-slate-600" aria-label="Main Navigation">
+          <button data-nav="home" onclick="switchView('home')" class="nav-item py-2 border-b-2 border-[#2c74b3] text-[#0c2d48] font-bold transition-all cursor-pointer">
             Home
           </button>
-          <button
-            data-nav="services"
-            onclick="switchView('services')"
-            class="nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer"
-          >
+          <button data-nav="services" onclick="switchView('services')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Services
           </button>
-          <button
-            data-nav="courses"
-            onclick="switchView('courses')"
-            class="nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer"
-          >
+          <button data-nav="courses" onclick="switchView('courses')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Courses
           </button>
-          <button
-            data-nav="templates"
-            onclick="switchView('templates')"
-            class="nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer"
-          >
+          <button data-nav="templates" onclick="switchView('templates')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Buy Templates
           </button>
-          <button
-            data-nav="library"
-            onclick="switchView('library')"
-            class="nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer"
-          >
+          <button data-nav="library" onclick="switchView('library')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Library
           </button>
-          <button
-            data-nav="calculator"
-            onclick="switchView('calculator')"
-            class="nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer"
-          >
+          <button data-nav="calculator" onclick="switchView('calculator')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Tax Calculator
           </button>
         </nav>
 
-        <!-- Right: CTA Button & Mobile Menu Toggle -->
+        <!-- Primary CTA + Mobile Toggle -->
         <div class="flex items-center gap-3">
           <button
             onclick="openConsultModal('Pvt. Ltd. Company Registration (Rs. 7,999)')"
-            class="hidden sm:inline-flex items-center gap-2 bg-[#0B3558] hover:bg-[#185A94] text-white text-sm font-semibold px-5 py-3 rounded-lg shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            class="hidden sm:inline-flex items-center gap-2 bg-[#0c2d48] hover:bg-[#144272] text-white text-sm font-semibold px-5 py-3 rounded-lg shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
           >
             <span>Start Registration</span>
             <span aria-hidden="true">→</span>
           </button>
 
-          <!-- Mobile Hamburger Button -->
           <button
             id="mobile-menu-btn"
             aria-label="Toggle Menu"
-            class="lg:hidden p-2.5 rounded-lg text-[#0B3558] hover:bg-slate-100 focus:outline-none cursor-pointer"
+            class="lg:hidden p-2.5 rounded-lg text-[#0c2d48] hover:bg-slate-100 focus:outline-none cursor-pointer"
           >
             <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -155,7 +138,7 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-      <button data-mobile-nav="home" onclick="switchView('home')" class="mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-bold text-[#0B3558] bg-sky-50">Home</button>
+      <button data-mobile-nav="home" onclick="switchView('home')" class="mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-bold text-[#0c2d48] bg-sky-50">Home</button>
       <button data-mobile-nav="services" onclick="switchView('services')" class="mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Services</button>
       <button data-mobile-nav="courses" onclick="switchView('courses')" class="mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Courses</button>
       <button data-mobile-nav="templates" onclick="switchView('templates')" class="mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Buy Templates</button>
@@ -164,7 +147,7 @@
       <div class="pt-3">
         <button
           onclick="openConsultModal('Pvt. Ltd. Company Registration (Rs. 7,999)')"
-          class="w-full flex items-center justify-center gap-2 bg-[#0B3558] text-white text-sm font-semibold px-5 py-3.5 rounded-lg cursor-pointer"
+          class="w-full flex items-center justify-center gap-2 bg-[#0c2d48] text-white text-sm font-semibold px-5 py-3.5 rounded-lg cursor-pointer"
         >
           <span>Start Registration</span>
           <span>→</span>
@@ -177,95 +160,104 @@
   <main class="flex-grow">
 
     <!-- =========================================================================
-         VIEW 1: HOME (Hero + 6-Step Registration Process + Name Availability + Ready to Register Rs. 7,999)
+         VIEW 1: HOME (Focused Company Registration Flow)
          ========================================================================= -->
     <div id="view-home" class="view-panel">
-      
-      <!-- HERO SECTION -->
+
+      <!-- 1. HERO SECTION -->
       <section class="hero-gradient text-white relative overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#5BC0EB]/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#38bdf8]/15 blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-1/4 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-26 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-22 lg:py-24 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            
+
             <!-- Left Column -->
             <div class="lg:col-span-6 space-y-6">
-              <div class="inline-flex items-center px-4 py-1.5 rounded-full glass-pill">
+              <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35">
                 <span class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#a8e0f9]">
                   BUSINESS REGISTRATION & ADVISORY IN NEPAL
                 </span>
               </div>
 
-              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white">
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight text-white">
                 Start Your Company in Nepal. The Right Way.
               </h1>
 
               <p class="text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-xl">
-                Company registration, documentation and post-registration support—handled professionally by A.T.S. Consulting.
+                Company registration, documentation and post-registration support — handled professionally by A.T.S. Consulting.
               </p>
 
-              <div class="pt-1">
+              <div class="pt-1 flex flex-wrap items-center gap-3.5">
                 <button
-                  onclick="openConsultModal('Start Company Registration (Pvt. Ltd.)')"
-                  class="inline-flex items-center gap-2.5 bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm sm:text-base px-7 py-4 rounded-lg shadow-lg shadow-sky-950/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                  onclick="openConsultModal('Start Company Registration — Pvt. Ltd.')"
+                  class="inline-flex items-center gap-2.5 bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg shadow-sky-950/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span>Start Company Registration</span>
                   <span aria-hidden="true">→</span>
                 </button>
+                <a
+                  href="#name-check"
+                  class="inline-flex items-center gap-2 px-5 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all"
+                >
+                  <span>Check Name Availability</span>
+                </a>
               </div>
 
-              <p class="text-xs sm:text-sm text-blue-200/85 font-medium pt-0.5">
-                Practical guidance &nbsp;•&nbsp; Clear documentation &nbsp;•&nbsp; Reliable support
-              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-blue-200/90 font-medium">
+                <span>Practical guidance</span>
+                <span class="text-[#38bdf8]">•</span>
+                <span>Clear documentation</span>
+                <span class="text-[#38bdf8]">•</span>
+                <span>Reliable support</span>
+              </div>
             </div>
 
-            <!-- Right Column: Professional Nepali Corporate Consultant Card -->
+            <!-- Right Column: Corporate Visual Card -->
             <div class="lg:col-span-6">
               <div class="relative rounded-2xl p-2.5 sm:p-3.5 bg-white/10 border border-white/20 shadow-2xl backdrop-blur-sm">
                 <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-[16/11]">
                   <img
                     src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1100&q=80"
-                    alt="Nepali corporate consultant reviewing company registration and financial documents"
+                    alt="A.T.S. Consulting corporate specialist reviewing registration documents in Nepal"
                     class="w-full h-full object-cover object-center"
                     onerror="this.style.display='none'; document.getElementById('hero-fallback-visual').classList.remove('hidden');"
                   />
-                  <!-- Clean SVG/HTML Fallback -->
-                  <div id="hero-fallback-visual" class="hidden w-full h-full bg-gradient-to-br from-slate-100 to-sky-50 flex flex-col justify-between p-6 text-[#0B3558]">
+                  <div id="hero-fallback-visual" class="hidden w-full h-full bg-gradient-to-br from-slate-100 to-sky-50 flex flex-col justify-between p-6 text-[#0c2d48]">
                     <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold uppercase tracking-wider text-[#185A94] bg-sky-100 px-3 py-1 rounded-full">OCR & IRD Compliance Desk</span>
-                      <span class="text-xs font-semibold text-slate-500">Nepal Corporate Filing</span>
+                      <span class="text-xs font-bold uppercase tracking-wider text-[#2c74b3] bg-sky-100 px-3 py-1 rounded-full">A.T.S. Corporate Desk</span>
+                      <span class="text-xs font-semibold text-slate-500">OCR & IRD Specialists</span>
                     </div>
                     <div class="grid grid-cols-2 gap-4 my-auto">
                       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                         <div class="text-xs text-slate-500">प्रा.लि. दर्ता (OCR)</div>
-                        <div class="text-lg font-extrabold text-[#0B3558] mt-1">100% Online ✓</div>
+                        <div class="text-lg font-extrabold text-[#0c2d48] mt-1">Paperless & Fast ✓</div>
                       </div>
                       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                         <div class="text-xs text-slate-500">MOA, AOA & PAN/VAT</div>
-                        <div class="text-lg font-extrabold text-emerald-600 mt-1">Expert Handled</div>
+                        <div class="text-lg font-extrabold text-emerald-600 mt-1">Chartered Precision</div>
                       </div>
                     </div>
-                    <div class="text-xs text-slate-500">A.T.S. Consulting • Kathmandu & Nationwide Nepal</div>
+                    <div class="text-xs text-slate-500">A.T.S. Consulting • Kathmandu, Itahari & Nationwide</div>
                   </div>
 
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0B3558]/75 via-transparent to-transparent"></div>
-                  
-                  <!-- Floating Executive Status Card -->
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0c2d48]/75 via-transparent to-transparent"></div>
+
+                  <!-- Floating Executive Summary Bar -->
                   <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-lg border border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 rounded-lg bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center shrink-0">
+                      <div class="w-10 h-10 rounded-lg bg-[#0c2d48] text-[#38bdf8] flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                       </div>
                       <div>
-                        <div class="text-xs sm:text-sm font-bold text-[#0B3558]">Fully Online OCR & PAN/VAT Filing</div>
-                        <div class="text-[11px] sm:text-xs text-slate-500">MOA • AOA • Company Registration • Bank Templates</div>
+                        <div class="text-xs sm:text-sm font-bold text-[#0c2d48]">Turnkey OCR & IRD Launchpad</div>
+                        <div class="text-[11px] sm:text-xs text-slate-500">MOA • AOA • Certificate • PAN/VAT • Bank Kit</div>
                       </div>
                     </div>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200">
-                      Starts Rs. 7,999
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-sky-50 text-[#2c74b3] border border-sky-200">
+                      From Rs. 7,999
                     </span>
                   </div>
                 </div>
@@ -276,209 +268,198 @@
         </div>
       </section>
 
-      <!-- SECTION 1: 6-STEP COMPANY REGISTRATION PROCESS -->
-      <section id="registration-process" class="py-20 lg:py-24 bg-white">
+      <!-- 2. COMPANY REGISTRATION PROCESS (ALL 6 STEPS IN ONE SINGLE HORIZONTAL ROW) -->
+      <section id="registration-process" class="py-18 lg:py-22 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <!-- Section Header -->
-          <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#185A94] block mb-2.5">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#2c74b3] block mb-2">
               SIMPLE & GUIDED PROCESS
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0B3558] tracking-tight">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0c2d48] tracking-tight">
               Company Registration Process
             </h2>
-            <p class="mt-3 text-base sm:text-lg text-[#475569]">
+            <p class="mt-2.5 text-base sm:text-lg text-slate-600">
               From choosing a company name to completing your registration documentation.
             </p>
           </div>
 
-          <!-- 6-Step Clean Grid (3 columns on desktop, 2 on tablet, 1 on mobile) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            
+          <!-- Single Horizontal Row on Desktop (6 columns) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+
             <!-- Step 01 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     01
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200/80">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#2c74b3] border border-sky-200/80 whitespace-nowrap">
                     Day 1
                   </span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">
+                <h3 class="font-display font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   Understand Business
                 </h3>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   We understand your business need and collect your proposed names.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 1 of 6</span>
-                <span class="text-[#185A94]">Initial Consultation</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>01 / 06</span>
+                <span class="text-[#2c74b3]">Intake</span>
               </div>
             </div>
 
             <!-- Step 02 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     02
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200/80">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#2c74b3] border border-sky-200/80 whitespace-nowrap">
                     1 day–1 week*
                   </span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">
+                <h3 class="font-display font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   Name Reservation
                 </h3>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   Name application and approval, subject to OCR verification.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 2 of 6</span>
-                <span class="text-[#185A94]">OCR Portal Approval</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>02 / 06</span>
+                <span class="text-[#2c74b3]">OCR Portal</span>
               </div>
             </div>
 
             <!-- Step 03 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     03
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200/80">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#2c74b3] border border-sky-200/80 whitespace-nowrap">
                     1 day
                   </span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">
+                <h3 class="font-display font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   Collect details
                 </h3>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   After approval, you send shareholder documents and information.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 3 of 6</span>
-                <span class="text-[#185A94]">KYC & Share Structure</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>03 / 06</span>
+                <span class="text-[#2c74b3]">KYC Docs</span>
               </div>
             </div>
 
             <!-- Step 04 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     04
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200/80">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#2c74b3] border border-sky-200/80 whitespace-nowrap">
                     1–2 days
                   </span>
                 </div>
-                <h3 class="font-nepali font-bold text-xl text-[#0B3558] mb-0.5">
+                <h3 class="font-nepali font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   प्रबन्धपत्र र नियमावली
                 </h3>
-                <span class="block text-xs font-semibold text-[#185A94] mb-2.5">
-                  Memorandum & Articles of Association
-                </span>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   We prepare application documents; complex cases may need longer.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 4 of 6</span>
-                <span class="text-[#185A94]">MOA & AOA Drafting</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>04 / 06</span>
+                <span class="text-[#2c74b3]">MOA & AOA</span>
               </div>
             </div>
 
             <!-- Step 05 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     05
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200/80">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#2c74b3] border border-sky-200/80 whitespace-nowrap">
                     1 day
                   </span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">
+                <h3 class="font-display font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   Sign & submit
                 </h3>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   You sign; we notarize and submit the complete file to OCR.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 5 of 6</span>
-                <span class="text-[#185A94]">Notarization & Filing</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>05 / 06</span>
+                <span class="text-[#2c74b3]">Filing</span>
               </div>
             </div>
 
             <!-- Step 06 -->
-            <div class="group bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#5BC0EB] transition-all duration-200 flex flex-col justify-between">
+            <div class="group bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <span class="w-11 h-11 rounded-xl bg-[#0B3558] text-white font-display font-extrabold text-base flex items-center justify-center group-hover:bg-[#185A94] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-[#0c2d48] text-white font-display font-extrabold text-xs flex items-center justify-center group-hover:bg-[#2c74b3] transition-colors shrink-0">
                     06
                   </span>
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                     2 days–1 week*
                   </span>
                 </div>
-                <h3 class="font-nepali font-bold text-xl text-[#0B3558] mb-0.5">
+                <h3 class="font-nepali font-bold text-base text-[#0c2d48] leading-snug mb-2">
                   प्रा.लि. दर्ता
                 </h3>
-                <span class="block text-xs font-semibold text-[#185A94] mb-2.5">
-                  Pvt. Ltd. Registration
-                </span>
-                <p class="text-sm text-[#475569] leading-relaxed">
+                <p class="text-xs xl:text-[13px] text-slate-600 leading-relaxed">
                   OCR verifies and completes the company registration.
                 </p>
               </div>
-              <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                <span>Step 6 of 6</span>
-                <span class="text-emerald-600">Certificate Issued ✓</span>
+              <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                <span>06 / 06</span>
+                <span class="text-emerald-600">Registered ✓</span>
               </div>
             </div>
 
           </div>
 
-          <!-- Footnote below steps -->
-          <p class="mt-8 text-center text-xs sm:text-sm text-slate-500">
-            *Timelines marked with an asterisk depend on Office of the Company Registrar (OCR) review queues.
+          <p class="mt-5 text-center text-xs text-slate-500">
+            *Estimated timelines depend on official Office of the Company Registrar (OCR) verification queues.
           </p>
         </div>
       </section>
 
-      <!-- SECTION 2: COMPANY NAME AVAILABILITY CHECK CARD (BILINGUAL NEPALI & ENGLISH) -->
-      <section id="name-check" class="py-16 lg:py-20 bg-[#F8FAFC] border-y border-slate-200/80">
+      <!-- 3. COMPANY NAME AVAILABILITY CHECKER -->
+      <section id="name-check" class="py-16 lg:py-20 bg-[#f8fafc] border-y border-slate-200/80">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="bg-white rounded-3xl border-2 border-[#0B3558]/15 shadow-card p-7 sm:p-10 lg:p-12 relative overflow-hidden">
-            <!-- Top Subtle Accent Bar -->
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0B3558] via-[#185A94] to-[#5BC0EB]"></div>
+          <div class="bg-white rounded-3xl border-2 border-[#0c2d48]/15 shadow-card p-7 sm:p-10 lg:p-12 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0c2d48] via-[#2c74b3] to-[#38bdf8]"></div>
 
             <div class="max-w-2xl mx-auto text-center mb-8">
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-50 text-[#185A94] border border-sky-200 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-50 text-[#2c74b3] border border-sky-200 mb-3">
                 FREE OCR NAME AVAILABILITY CHECK
               </span>
-              <h2 class="font-nepali font-extrabold text-2xl sm:text-3xl lg:text-[34px] text-[#0B3558] leading-snug">
+              <h2 class="font-nepali font-extrabold text-2xl sm:text-3xl lg:text-[34px] text-[#0c2d48] leading-snug">
                 के मैले सोचेको कम्पनीको नाम उपलब्ध छ?
               </h2>
-              <p class="font-nepali mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p class="font-nepali mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
                 आफ्नो कम्पनी नाम जाँच गर्न तलको विवरण भर्नुहोस्। हाम्रो टिमले तपाईंलाई छिट्टै सम्पर्क गर्नेछ।
               </p>
             </div>
 
-            <!-- Name Availability Form -->
             <form id="name-check-form" onsubmit="handleNameCheckSubmit(event)" class="space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                <!-- Field 1: Proposed Company Name -->
                 <div class="md:col-span-5">
-                  <label for="proposed-company-name" class="block text-sm font-bold text-[#0B3558] mb-2">
+                  <label for="proposed-company-name" class="block text-sm font-bold text-[#0c2d48] mb-2">
                     Proposed Company Name
                   </label>
                   <input
@@ -486,25 +467,23 @@
                     type="text"
                     required
                     placeholder="e.g. Everest Digital Solutions"
-                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-[#F8FAFC] focus:bg-white text-[#0F172A] text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5BC0EB] focus:border-[#185A94] transition-all"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-[#f8fafc] focus:bg-white text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38bdf8] focus:border-[#2c74b3] transition-all"
                   />
                 </div>
 
-                <!-- Field 2: I am... -->
                 <div class="md:col-span-3">
-                  <label for="applicant-role" class="block text-sm font-bold text-[#0B3558] mb-2">
+                  <label for="applicant-role" class="block text-sm font-bold text-[#0c2d48] mb-2">
                     I am...
                   </label>
                   <div class="relative">
                     <select
                       id="applicant-role"
-                      class="w-full appearance-none px-4 py-3.5 pr-10 rounded-xl border border-slate-300 bg-[#F8FAFC] focus:bg-white text-[#0F172A] text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#5BC0EB] focus:border-[#185A94] transition-all cursor-pointer"
+                      class="w-full appearance-none px-4 py-3.5 pr-10 rounded-xl border border-slate-300 bg-[#f8fafc] focus:bg-white text-slate-900 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#38bdf8] focus:border-[#2c74b3] transition-all cursor-pointer"
                     >
                       <option value="Founder / Director / Partner">Founder / Director / Partner</option>
                       <option value="Founder">Founder</option>
                       <option value="Director">Director</option>
                       <option value="Partner">Partner</option>
-                      <option value="Authorized Representative">Authorized Representative</option>
                     </select>
                     <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -514,9 +493,8 @@
                   </div>
                 </div>
 
-                <!-- Field 3: Call me at... -->
                 <div class="md:col-span-4">
-                  <label for="applicant-phone" class="block text-sm font-bold text-[#0B3558] mb-2">
+                  <label for="applicant-phone" class="block text-sm font-bold text-[#0c2d48] mb-2">
                     Call me at...
                   </label>
                   <input
@@ -524,29 +502,29 @@
                     type="tel"
                     required
                     placeholder="98XXXXXXXX"
-                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-[#F8FAFC] focus:bg-white text-[#0F172A] text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5BC0EB] focus:border-[#185A94] transition-all"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-[#f8fafc] focus:bg-white text-slate-900 text-sm sm:text-base font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38bdf8] focus:border-[#2c74b3] transition-all"
                   />
                 </div>
               </div>
 
-              <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div class="pt-2 flex justify-center">
                 <button
                   type="submit"
-                  class="w-full sm:w-auto min-w-[220px] bg-[#0B3558] hover:bg-[#185A94] text-white font-bold text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                  class="w-full sm:w-auto min-w-[220px] bg-[#0c2d48] hover:bg-[#144272] text-white font-bold text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                 >
                   Submit
                 </button>
               </div>
             </form>
 
-            <!-- Instant Bilingual Confirmation State -->
+            <!-- Confirmation State -->
             <div id="name-check-result" class="hidden mt-6 rounded-2xl bg-emerald-50/90 border border-emerald-200 p-6 text-center space-y-3">
               <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-600 text-white mx-auto">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 class="font-nepali font-bold text-lg sm:text-xl text-[#0B3558]">
+              <h3 class="font-nepali font-bold text-lg sm:text-xl text-[#0c2d48]">
                 धन्यवाद! तपाईंको कम्पनी नाम जाँच अनुरोध प्राप्त भयो।
               </h3>
               <p id="name-check-summary" class="text-sm text-slate-700 max-w-xl mx-auto leading-relaxed"></p>
@@ -558,12 +536,12 @@
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-lg transition-colors"
                 >
-                  <span>Send Directly via WhatsApp ↗</span>
+                  <span>Verify Faster on WhatsApp ↗</span>
                 </a>
                 <button
                   type="button"
                   onclick="resetNameCheckForm()"
-                  class="text-xs sm:text-sm font-semibold text-[#185A94] hover:underline px-3 py-2 cursor-pointer"
+                  class="text-xs sm:text-sm font-semibold text-[#2c74b3] hover:underline px-3 py-2 cursor-pointer"
                 >
                   Check Another Name
                 </button>
@@ -573,28 +551,193 @@
         </div>
       </section>
 
-      <!-- SECTION 3: "READY TO REGISTER?" & PRICING PACKAGE SECTION -->
-      <section id="pricing-package" class="py-20 lg:py-24 bg-white">
+      <!-- 4. CLIENT FEEDBACK & REVIEWS SECTION (IN THE MIDDLE OF COMPANY RESERVE AND PRICE OFFER) -->
+      <section id="client-feedback" class="py-16 lg:py-20 bg-white border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-            
-            <!-- Left Column: CTA & Value Pitch + Sample Certificate Card -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-50 text-[#2c74b3] border border-sky-200 mb-3">
+                TRUSTED BY FOUNDERS & ACCOUNTANTS
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#0c2d48] tracking-tight">
+                What Our Clients & Trainees Say
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+                Real experiences from Nepali entrepreneurs who registered their companies and professionals trained at A.T.S. Consulting.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                <span class="text-amber-400 text-base font-bold">★★★★★</span>
+                <span class="text-sm font-extrabold text-[#0c2d48]">4.9 / 5</span>
+                <span class="text-xs text-slate-500">(150+ Reviews)</span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleFeedbackForm()"
+                class="inline-flex items-center gap-2 bg-[#0c2d48] hover:bg-[#144272] text-white text-sm font-bold px-5 py-3 rounded-xl shadow-sm transition-all cursor-pointer"
+              >
+                <span>Leave Feedback</span>
+                <span id="feedback-toggle-icon">+</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Leave Feedback Form -->
+          <div id="feedback-form-wrapper" class="hidden mb-10 bg-[#f8fafc] rounded-2xl border-2 border-[#0c2d48]/15 p-6 sm:p-8 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-[#0c2d48]">
+                Share Your Experience with A.T.S. Consulting
+              </h3>
+              <button type="button" onclick="toggleFeedbackForm()" class="text-xs font-semibold text-slate-500 hover:text-[#0c2d48] cursor-pointer">
+                Close ✕
+              </button>
+            </div>
+            <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-4">
+                <label for="fb-name" class="block text-xs font-bold uppercase tracking-wider text-[#0c2d48] mb-1.5">Your Name *</label>
+                <input
+                  id="fb-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Nabin Khadka"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                />
+              </div>
+
+              <div class="md:col-span-5">
+                <label for="fb-role" class="block text-xs font-bold uppercase tracking-wider text-[#0c2d48] mb-1.5">Company / Role *</label>
+                <input
+                  id="fb-role"
+                  type="text"
+                  required
+                  placeholder="e.g. Founder, Lumbini Logistics Pvt. Ltd."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                />
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="fb-rating" class="block text-xs font-bold uppercase tracking-wider text-[#0c2d48] mb-1.5">Rating *</label>
+                <select
+                  id="fb-rating"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-[#0c2d48] focus:outline-none focus:ring-2 focus:ring-[#38bdf8] cursor-pointer"
+                >
+                  <option value="5">★★★★★ (5.0 - Excellent)</option>
+                  <option value="4">★★★★☆ (4.0 - Very Good)</option>
+                  <option value="3">★★★☆☆ (3.0 - Good)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-12">
+                <label for="fb-message" class="block text-xs font-bold uppercase tracking-wider text-[#0c2d48] mb-1.5">Your Feedback *</label>
+                <textarea
+                  id="fb-message"
+                  rows="2"
+                  required
+                  placeholder="Tell us about your company registration, tax filing, or practical training experience..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                ></textarea>
+              </div>
+
+              <div class="md:col-span-12 flex items-center justify-between pt-1">
+                <span id="fb-status-msg" class="text-xs font-semibold text-emerald-700"></span>
+                <button
+                  type="submit"
+                  class="bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-extrabold text-sm px-6 py-3 rounded-xl shadow-sm transition-all cursor-pointer"
+                >
+                  Post Feedback →
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Feedback Cards Grid -->
+          <div id="feedback-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/90 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-400 text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-[11px] font-bold text-[#2c74b3] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Pvt. Ltd. Registration</span>
+                </div>
+                <p class="font-nepali text-sm text-slate-800 leading-relaxed mb-5">
+                  “कम्पनीको नाम स्वीकृतिदेखि प्रबन्धपत्र, नियमावली र प्रा.लि. दर्ता प्रमाणपत्रसम्म A.T.S. Consulting ले बिना झन्झट समयमै सम्पन्न गरिदियो। बैंक खाता खोल्न दिइएको रेजोलुसन टेम्प्लेटले काम झन् सहज बनायो।”
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-[#0c2d48]">Sujan Adhikari</div>
+                  <div class="text-xs text-slate-500">Founder, Himalayan Agro & Trade Pvt. Ltd.</div>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified</span>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/90 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-400 text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-[11px] font-bold text-[#2c74b3] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Practical Accounting</span>
+                </div>
+                <p class="text-sm text-slate-800 leading-relaxed mb-5">
+                  “A.T.S. Consulting's Practical Accounting & VAT Master Class bridged the gap between college theory and real IRD filing. Practicing on live Tally vouchers and Excel payroll sheets helped me land my accounts job.”
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-[#0c2d48]">Pratiksha Rai</div>
+                  <div class="text-xs text-slate-500">Accounts Executive, Itahari</div>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified</span>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/90 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-400 text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-[11px] font-bold text-[#2c74b3] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">OCR & PAN/VAT</span>
+                </div>
+                <p class="text-sm text-slate-800 leading-relaxed mb-5">
+                  “Clear Rs. 7,999 pricing with zero hidden charges, responsive WhatsApp support, and accurate legal drafting. Our IT company was registered and VAT-ready within a week.”
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-[#0c2d48]">Roshan Dahal</div>
+                  <div class="text-xs text-slate-500">Director, Dahal Digital Media Pvt. Ltd.</div>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. READY TO REGISTER? / PRICE OFFER SECTION -->
+      <section id="pricing-package" class="py-18 lg:py-24 bg-[#f8fafc]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Left Column -->
             <div class="lg:col-span-6 space-y-6">
-              <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200">
-                <span class="text-xs font-bold tracking-wider uppercase text-[#185A94]">
+              <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-100/80 border border-sky-200">
+                <span class="text-xs font-bold tracking-wider uppercase text-[#2c74b3]">
                   Ready to Register?
                 </span>
               </div>
 
-              <h2 class="font-nepali font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0B3558] leading-[1.2] tracking-tight">
+              <h2 class="font-nepali font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#0c2d48] leading-[1.2] tracking-tight">
                 प्रा. लि. कम्पनी दर्ता अब झन् सजिलो
               </h2>
 
-              <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl">
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                 Everything essential to move from an approved name to a registered company—without confusing bundles.
               </p>
 
-              <!-- WhatsApp Action Button -->
               <div class="pt-1 flex flex-wrap items-center gap-4">
                 <a
                   href="https://wa.me/9779800000000?text=Namaste%20A.T.S.%20Consulting%2C%20I%20want%20to%20register%20a%20Pvt.%20Ltd.%20company%20in%20Nepal."
@@ -602,7 +745,6 @@
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-3 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm sm:text-base px-6 py-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <!-- WhatsApp SVG Icon -->
                   <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 22l4.955-1.301A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
                   </svg>
@@ -610,66 +752,65 @@
                 </a>
               </div>
 
-              <!-- Interactive Visual Preview Card for Company Registration Certificate Sample -->
+              <!-- Interactive Certificate Sample Card -->
               <div class="pt-4">
                 <button
                   type="button"
                   onclick="openCertificateModal()"
-                  class="w-full sm:w-auto group flex items-center gap-4 p-4 rounded-2xl bg-[#F8FAFC] hover:bg-sky-50/70 border border-slate-200 hover:border-[#5BC0EB] transition-all text-left cursor-pointer"
+                  class="w-full sm:w-auto group flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-sky-50/70 border border-slate-200 hover:border-[#38bdf8] shadow-xs transition-all text-left cursor-pointer"
                 >
-                  <div class="w-12 h-14 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <div class="w-6 h-1 bg-[#0B3558] rounded-full mb-1"></div>
+                  <div class="w-12 h-14 rounded-lg bg-[#f8fafc] border border-slate-200 flex flex-col items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="w-6 h-1 bg-[#0c2d48] rounded-full mb-1"></div>
                     <div class="w-8 h-0.5 bg-slate-300 mb-1"></div>
                     <div class="w-7 h-0.5 bg-slate-300 mb-1.5"></div>
-                    <span class="text-[8px] font-extrabold text-[#185A94] uppercase">OCR</span>
+                    <span class="text-[8px] font-extrabold text-[#2c74b3] uppercase">OCR</span>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-[#0B3558] group-hover:text-[#185A94] flex items-center gap-1.5">
+                    <div class="text-sm font-bold text-[#0c2d48] group-hover:text-[#2c74b3] flex items-center gap-1.5">
                       <span>Company registration certificate sample</span>
                       <span class="text-xs">↗</span>
                     </div>
-                    <p class="text-xs text-[#475569] mt-0.5">
-                      Click to inspect a specimen of the official OCR Certificate of Incorporation (कम्पनी दर्ता प्रमाणपत्र).
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Click to preview a specimen of the official OCR Certificate of Incorporation (कम्पनी दर्ता प्रमाणपत्र).
                     </p>
                   </div>
                 </button>
               </div>
             </div>
 
-            <!-- Right Column: Featured Pricing Card (Rs. 7,999) -->
+            <!-- Right Column: Featured Pricing Card -->
             <div class="lg:col-span-6">
-              <div class="bg-white rounded-3xl border-2 border-[#0B3558] shadow-pricing p-7 sm:p-10 relative overflow-hidden">
-                <!-- Top Badge -->
+              <div class="bg-white rounded-3xl border-2 border-[#0c2d48] shadow-pricing p-7 sm:p-10 relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#0B3558] text-white">
-                    ALL-IN-ONE PACKAGE
+                  <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#0c2d48] text-white">
+                    ALL-IN-ONE STARTER PACKAGE
                   </span>
                   <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                     100% Online Process
                   </span>
                 </div>
 
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0B3558]">
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0c2d48]">
                   Ready to register?
                 </h3>
-                <p class="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">
+                <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
                   Get your Private Limited Company registered in Nepal — fully online, expert-handled.
                 </p>
 
                 <!-- Price Display -->
-                <div class="my-7 p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+                <div class="my-7 p-5 rounded-2xl bg-[#f8fafc] border border-slate-200/80">
                   <div class="flex items-baseline gap-2">
-                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-[#0B3558] tracking-tight">
+                    <span class="font-display font-extrabold text-4xl sm:text-5xl text-[#0c2d48] tracking-tight">
                       Rs. 7,999
                     </span>
                   </div>
-                  <p class="text-xs sm:text-sm font-semibold text-[#185A94] mt-1.5">
+                  <p class="text-xs sm:text-sm font-semibold text-[#2c74b3] mt-1.5">
                     Starting price · No hidden charges
                   </p>
                 </div>
 
                 <!-- Checklist -->
-                <ul class="space-y-3.5 text-sm sm:text-base text-[#0F172A] mb-7">
+                <ul class="space-y-3.5 text-sm sm:text-base text-slate-900 mb-7">
                   <li class="flex items-start gap-3">
                     <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
                     <span class="font-medium">Memorandum of Association (MOA)</span>
@@ -692,23 +833,21 @@
                   </li>
                 </ul>
 
-                <!-- Link to Certificate Sample -->
                 <div class="mb-6">
                   <button
                     type="button"
                     onclick="openCertificateModal()"
-                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#185A94] hover:text-[#0B3558] underline underline-offset-4 cursor-pointer"
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2c74b3] hover:text-[#0c2d48] underline underline-offset-4 cursor-pointer"
                   >
                     <span>Company registration certificate sample</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>
 
-                <!-- Full-Width Primary CTA -->
                 <button
                   type="button"
-                  onclick="openConsultModal('Pvt. Ltd. Registration Package (Rs. 7,999)')"
-                  class="w-full flex items-center justify-center gap-2 bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-extrabold text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                  onclick="openConsultModal('Pvt. Ltd. Company Registration Package (Rs. 7,999)')"
+                  class="w-full flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-extrabold text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                 >
                   <span>Start Registration</span>
                   <span aria-hidden="true">↗</span>
@@ -722,353 +861,382 @@
     </div>
 
     <!-- =========================================================================
-         VIEW 2: SERVICES (Shown ONLY when "Services" is clicked in Navbar)
-         ========================================================================= -->
-    <div id="view-services" class="view-panel hidden">
-      <section class="hero-gradient text-white py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
-            ACCOUNTING, TAX & ADVISORY
-          </span>
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Professional Accounting & Taxation Services in Nepal
-          </h1>
-          <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-2xl">
-            Complete post-registration compliance, monthly bookkeeping, IRD tax filing, and statutory audit support handled by experienced consultants.
-          </p>
-        </div>
-      </section>
-
-      <section class="py-16 lg:py-20 bg-[#F8FAFC]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            <!-- Service Card 1 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">01</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">Monthly Accounting & Bookkeeping</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Voucher entry, bank reconciliation, debtor/creditor aging, payroll & SSF management, and monthly management reports.
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: Monthly Accounting & Bookkeeping')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Quote</span><span>→</span>
-              </button>
-            </div>
-
-            <!-- Service Card 2 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">02</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">VAT, e-TDS & IRD Tax Filing</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Timely monthly/trimester VAT returns, e-TDS deduction & verification, installment tax (D-01/D-03), and IRD portal compliance.
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: VAT, e-TDS & IRD Tax Filing')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Quote</span><span>→</span>
-              </button>
-            </div>
-
-            <!-- Service Card 3 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">03</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">Tax Clearance & Statutory Audit</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Fiscal year-end financial statement preparation, audit coordination, AGM minutes, and IRD Tax Clearance Certificate (Chuktani).
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: Tax Clearance & Statutory Audit')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Quote</span><span>→</span>
-              </button>
-            </div>
-
-            <!-- Service Card 4 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">04</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">OCR Post-Registration & Updates</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  3-month initial compliance filing, Share Lagat certification, capital increase, address transfer, and annual OCR returns.
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: OCR Post-Registration & Updates')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Quote</span><span>→</span>
-              </button>
-            </div>
-
-            <!-- Service Card 5 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">05</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">CMA & Bank Loan Financial Projections</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  5-year projected Balance Sheet, Income Statement, Cash Flow, and ratio analysis for commercial bank working capital or term loans.
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: CMA & Bank Loan Projections')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Quote</span><span>→</span>
-              </button>
-            </div>
-
-            <!-- Service Card 6 -->
-            <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-[#0B3558] text-[#5BC0EB] flex items-center justify-center mb-5 font-bold">06</div>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2.5">Corporate Staff Accounting Training</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Custom in-house training for your company's finance team on e-TDS, VAT reconciliation, and automated Excel reporting.
-                </p>
-              </div>
-              <button onclick="openConsultModal('Service Inquiry: Corporate Staff Training')" class="text-sm font-bold text-[#185A94] hover:text-[#0B3558] inline-flex items-center gap-1.5 cursor-pointer">
-                <span>Request Workshop</span><span>→</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================================
-         VIEW 3: COURSES (Shown ONLY when "Courses" is clicked in Navbar)
+         VIEW 2: COURSES (FinTaxPro-Inspired LMS Marketplace Layout)
          ========================================================================= -->
     <div id="view-courses" class="view-panel hidden">
-      <section class="hero-gradient text-white py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
-            PRACTICAL TRAINING ACADEMY NEPAL
-          </span>
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Job-Ready Accounting, Excel & Taxation Courses
-          </h1>
-          <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-2xl">
-            Hands-on training using real Nepali vouchers, live IRD portal workflows, and practical Excel models taught by practicing tax consultants.
-          </p>
+      <!-- FinTaxPro-style Academy Header Banner -->
+      <section class="hero-gradient text-white py-12 sm:py-16 relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#38bdf8]/15 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
+                A.T.S. PRACTICAL TRAINING ACADEMY
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                Practical Accounting, Taxation & ERP Courses
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                Job-oriented practical courses taught by practicing tax & accounting professionals in Nepal — with live software workflows, downloadable Excel toolkits, and completion certificates.
+              </p>
+            </div>
+
+            <!-- Academy Trust Pills -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-white">5</div>
+                <div class="text-[11px] text-blue-200">Core Programs</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-[#38bdf8]">4.9 ★</div>
+                <div class="text-[11px] text-blue-200">Learner Rating</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-emerald-300">100%</div>
+                <div class="text-[11px] text-blue-200">Practical Lab</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="py-16 lg:py-20 bg-[#F8FAFC]">
+      <!-- FinTaxPro-style Marketplace Body (Left Filter Sidebar + Right Course Grid) -->
+      <section class="py-12 lg:py-16 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <!-- Course 1 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
+
+          <!-- Top Search & Sort Toolbar -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-card mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div class="relative flex-grow max-w-xl">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+                </svg>
+              </span>
+              <input
+                id="course-search-input"
+                type="text"
+                oninput="filterAndRenderCourses()"
+                placeholder="Search courses (e.g. Tally, Excel, VAT, QuickBooks, Xero)..."
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+              <span id="course-count-label" class="text-xs sm:text-sm font-semibold text-slate-500">
+                Showing 5 of 5 courses
+              </span>
+              <select
+                id="course-sort-select"
+                onchange="filterAndRenderCourses()"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-[#0c2d48] focus:outline-none focus:ring-2 focus:ring-[#38bdf8] cursor-pointer"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="popular">Most Enrolled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Sidebar Filters (FinTaxPro style) -->
+            <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-card space-y-6 lg:sticky lg:top-24">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h2 class="font-display font-bold text-base text-[#0c2d48] flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#2c74b3]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  </svg>
+                  <span>Filter Catalog</span>
+                </h2>
+                <button
+                  type="button"
+                  onclick="resetCourseFilters()"
+                  class="text-xs font-bold text-[#2c74b3] hover:text-[#0c2d48] cursor-pointer"
+                >
+                  Clear All
+                </button>
+              </div>
+
+              <!-- Category Filter -->
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0B3558] text-white">MOST POPULAR</span>
-                  <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">4 Weeks • Online & Physical</span>
-                </div>
-                <h3 class="font-display font-bold text-2xl text-[#0B3558] mb-2.5">Excel for Accountants (Practical Course)</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-4">
-                  Master XLOOKUP, Pivot Tables, Power Query, Automated Bank Reconciliation, Nepal Payroll & SSF/CIT sheets, and dynamic MIS dashboards.
-                </p>
-                <div class="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/70 text-xs text-slate-700 space-y-1.5 mb-6">
-                  <div class="font-bold text-[#0B3558]">Key Syllabus Highlights:</div>
-                  <div>• Automated Salary Tax & SSF Calculation Models</div>
-                  <div>• Bank Statement vs. Ledger Reconciliation Automation</div>
-                  <div>• Dynamic P&L and Management Dashboard Reporting</div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                  Course Category
+                </h3>
+                <div class="space-y-2 text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-[#0c2d48]">
+                    <input type="radio" name="course-category" value="all" checked onchange="filterAndRenderCourses()" class="text-[#2c74b3] focus:ring-[#38bdf8]" />
+                    <span class="font-medium">All Courses (5)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-[#0c2d48]">
+                    <input type="radio" name="course-category" value="accounting" onchange="filterAndRenderCourses()" class="text-[#2c74b3] focus:ring-[#38bdf8]" />
+                    <span class="font-medium">Accounting & Tally</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-[#0c2d48]">
+                    <input type="radio" name="course-category" value="excel" onchange="filterAndRenderCourses()" class="text-[#2c74b3] focus:ring-[#38bdf8]" />
+                    <span class="font-medium">Excel & Financial MIS</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-[#0c2d48]">
+                    <input type="radio" name="course-category" value="taxation" onchange="filterAndRenderCourses()" class="text-[#2c74b3] focus:ring-[#38bdf8]" />
+                    <span class="font-medium">Taxation & VAT</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-[#0c2d48]">
+                    <input type="radio" name="course-category" value="cloud-erp" onchange="filterAndRenderCourses()" class="text-[#2c74b3] focus:ring-[#38bdf8]" />
+                    <span class="font-medium">Global Cloud ERP</span>
+                  </label>
                 </div>
               </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div>
-                  <span class="text-xs text-slate-400 block">Training Fee</span>
-                  <span class="font-display font-extrabold text-xl text-[#0B3558]">Rs. 4,500</span>
-                </div>
-                <button onclick="openConsultModal('Course Enrollment: Excel for Accountants (Rs. 4,500)')" class="bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                  Enroll Now →
+
+              <!-- Mode & Benefits Box -->
+              <div class="pt-4 border-t border-slate-100 space-y-2.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  Included With Every Course
+                </h3>
+                <ul class="space-y-2 text-xs text-slate-600">
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Live + Recorded Access</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Real Nepali & Global Vouchers</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Practice Datasets & Templates</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Verifiable Certificate</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0c2d48] text-white space-y-2">
+                <div class="text-xs font-bold text-[#38bdf8] uppercase">Need Career Guidance?</div>
+                <p class="text-xs text-blue-100/90 leading-relaxed">
+                  Not sure which course fits your accounting career stage? Talk to our faculty advisor.
+                </p>
+                <button
+                  type="button"
+                  onclick="openConsultModal('Course Counseling — A.T.S. Training Academy')"
+                  class="w-full mt-1 bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-bold text-xs py-2.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  Request Free Counseling
+                </button>
+              </div>
+            </aside>
+
+            <!-- Right Course Cards Grid -->
+            <div class="lg:col-span-9">
+              <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Populated dynamically by renderCourses() -->
+              </div>
+
+              <!-- Empty search state -->
+              <div id="courses-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                <h3 class="font-display font-bold text-lg text-[#0c2d48]">No matching courses found</h3>
+                <p class="text-sm text-slate-500">Try clearing your search term or selecting "All Courses".</p>
+                <button type="button" onclick="resetCourseFilters()" class="bg-[#0c2d48] text-white text-xs font-bold px-5 py-2.5 rounded-lg cursor-pointer">
+                  Reset Filters
                 </button>
               </div>
             </div>
 
-            <!-- Course 2 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-[#185A94]">IRD PORTAL PRACTICAL</span>
-                  <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">5 Weeks • Online & Physical</span>
-                </div>
-                <h3 class="font-display font-bold text-2xl text-[#0B3558] mb-2.5">Practical Taxation, VAT & e-TDS Filing in Nepal</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-4">
-                  Step-by-step practical training on Nepal Income Tax Act, monthly VAT return filing, e-TDS submission & verification, and D-01/D-03 returns.
-                </p>
-                <div class="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/70 text-xs text-slate-700 space-y-1.5 mb-6">
-                  <div class="font-bold text-[#0B3558]">Key Syllabus Highlights:</div>
-                  <div>• Live IRD Taxpayer Portal Simulation & Filing</div>
-                  <div>• Salary TDS, House Rent TDS & Contractor TDS Rules</div>
-                  <div>• VAT Purchase/Sales Register & Tax Clearance Prep</div>
-                </div>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div>
-                  <span class="text-xs text-slate-400 block">Training Fee</span>
-                  <span class="font-display font-extrabold text-xl text-[#0B3558]">Rs. 6,000</span>
-                </div>
-                <button onclick="openConsultModal('Course Enrollment: Practical Taxation, VAT & e-TDS (Rs. 6,000)')" class="bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                  Enroll Now →
-                </button>
-              </div>
-            </div>
-
-            <!-- Course 3 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-[#0B3558]">COMPLETE ACCOUNTING</span>
-                  <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">6 Weeks • In-Person & Online</span>
-                </div>
-                <h3 class="font-display font-bold text-2xl text-[#0B3558] mb-2.5">Tally Prime & Accounting Software Mastery</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-4">
-                  End-to-end company setup, VAT billing, inventory management, multi-godown tracking, and final Balance Sheet & Trial Balance preparation.
-                </p>
-                <div class="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/70 text-xs text-slate-700 space-y-1.5 mb-6">
-                  <div class="font-bold text-[#0B3558]">Key Syllabus Highlights:</div>
-                  <div>• 100+ Real Nepali Commercial & Trading Vouchers</div>
-                  <div>• VAT Configuration, Credit/Debit Notes & Cost Centers</div>
-                  <div>• Certificate + Internship Placement Assistance</div>
-                </div>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div>
-                  <span class="text-xs text-slate-400 block">Training Fee</span>
-                  <span class="font-display font-extrabold text-xl text-[#0B3558]">Rs. 5,500</span>
-                </div>
-                <button onclick="openConsultModal('Course Enrollment: Tally Prime Mastery (Rs. 5,500)')" class="bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                  Enroll Now →
-                </button>
-              </div>
-            </div>
-
-            <!-- Course 4 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">BANKING & FINANCE</span>
-                  <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">3 Weeks • Weekend Live</span>
-                </div>
-                <h3 class="font-display font-bold text-2xl text-[#0B3558] mb-2.5">Financial Modeling & CMA Projections</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-4">
-                  Build 3-statement dynamic financial projections, loan amortization schedules, and bankable CMA reports for Nepali commercial banks.
-                </p>
-                <div class="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/70 text-xs text-slate-700 space-y-1.5 mb-6">
-                  <div class="font-bold text-[#0B3558]">Key Syllabus Highlights:</div>
-                  <div>• 5-Year Projected P&L, Balance Sheet & Cash Flow</div>
-                  <div>• DSCR, Current Ratio, Break-Even & IRR Analysis</div>
-                  <div>• Editable Bank Loan Proposal Excel Templates</div>
-                </div>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div>
-                  <span class="text-xs text-slate-400 block">Training Fee</span>
-                  <span class="font-display font-extrabold text-xl text-[#0B3558]">Rs. 5,000</span>
-                </div>
-                <button onclick="openConsultModal('Course Enrollment: Financial Modeling & CMA (Rs. 5,000)')" class="bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm px-5 py-3 rounded-lg transition-colors cursor-pointer">
-                  Enroll Now →
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
     </div>
 
     <!-- =========================================================================
-         VIEW 4: BUY TEMPLATES (Shown ONLY when "Buy Templates" is clicked in Navbar)
+         VIEW 3: SERVICES (Nepal Corporate, Tax & Compliance Services)
+         ========================================================================= -->
+    <div id="view-services" class="view-panel hidden">
+      <section class="hero-gradient text-white py-14 sm:py-18">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
+            COMPLETE BUSINESS & TAX SERVICES IN NEPAL
+          </span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            <span class="font-nepali">कम्पनी दर्ता, कर तथा कानुनी सम्पूर्ण सेवाहरू ।</span>
+            <span class="block text-[#38bdf8] mt-1">All Under One Roof</span>
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-3xl">
+            From Pvt. Ltd. incorporation and Share Lagat updates to annual OCR Adhyawadhik, IRD tax clearance, Trademark, EXIM code, and Banijya licensing across all 77 districts.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-20 bg-[#f8fafc]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+          <!-- Category 01 -->
+          <div>
+            <div class="mb-6">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#2c74b3]">Category 01 · Incorporation</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0c2d48]">Company Registration</h2>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-3xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-md bg-[#0c2d48] text-[#38bdf8] font-bold text-xs">01</span>
+                  <h3 class="font-display font-bold text-xl text-[#0c2d48]">Company Registration <span class="font-nepali text-[#2c74b3]">(कम्पनी रजिस्ट्रेसन)</span></h3>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#2c74b3] border border-sky-200">4–6 working days post KYC</span>
+                </div>
+                <p class="text-sm text-slate-600">
+                  Single Shareholder Pvt. Ltd. <span class="font-nepali">(एकल शेयरधनी)</span>, Multi-Shareholder Pvt. Ltd. <span class="font-nepali">(बहुल शेयरधनी)</span>, and Profit Not-Distributing Company <span class="font-nepali">(मुनाफा वितरण नगर्ने कम्पनी)</span> including MOA, AOA, OCR Certificate & PAN/VAT setup.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <button onclick="openConsultModal('Service Inquiry: Company Registration (कम्पनी रजिस्ट्रेसन)')" class="bg-[#0c2d48] hover:bg-[#144272] text-white text-sm font-bold px-5 py-3 rounded-xl cursor-pointer">Start Now →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 02 -->
+          <div>
+            <div class="mb-6">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#2c74b3]">Category 02 · Post-Registration</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0c2d48]">Post-Registration Corporate Services</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display font-bold text-lg text-[#0c2d48]">02. Share Lagat / Capital Increment <span class="font-nepali text-sm text-[#2c74b3]">(सेयर लगत / पुँजी वृद्धि)</span></h3>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-[#2c74b3]">3–7 days</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Official Share Lagat certification and Authorized/Issued capital increase documentation for banks, EXIM, and OCR records.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Share Lagat / Capital Increment')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display font-bold text-lg text-[#0c2d48]">03. Company Amendment <span class="font-nepali text-sm text-[#2c74b3]">(कम्पनी संशोधन / Samsodhan)</span></h3>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-[#2c74b3]">3–7 days</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Name change <span class="font-nepali">(नाम परिवर्तन)</span>, registered address relocation <span class="font-nepali">(ठेगाना परिवर्तन)</span>, and business objective updates <span class="font-nepali">(उद्देश्य थपघट)</span>.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Company Amendment / Samsodhan')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display font-bold text-lg text-[#0c2d48]">04. Share Transfer <span class="font-nepali text-sm text-[#2c74b3]">(शेयर खरिद बिक्री / नामसारी)</span></h3>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-[#2c74b3]">5–10 days</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Shareholder entry/exit deeds, board & AGM minutes, banking payment verification, and updated OCR Share Lagat.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Share Transfer (शेयर खरिद बिक्री)')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display font-bold text-lg text-[#0c2d48]">05. Company Close / Liquidation <span class="font-nepali text-sm text-[#2c74b3]">(कम्पनी खारेजी)</span></h3>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-[#2c74b3]">1–2 months</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Proper legal closure and deregistration with OCR and IRD so dormant companies stop accruing annual penalties.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Company Close / Liquidation')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 03 & 04 -->
+          <div>
+            <div class="mb-6">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#2c74b3]">Category 03 & 04 · Compliance, Tax & Trade</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0c2d48]">Annual Compliance, Audit, Trademark & EXIM</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#0c2d48] mb-2">06. Annual Company Update <span class="font-nepali text-sm text-[#2c74b3]">(कम्पनी अध्यावधिक)</span></h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Mandatory annual OCR filing before Poush end (AGM minutes, audit report submission & penalty regularization).</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Annual Company Update (Adhyawadhik)')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#0c2d48] mb-2">07. Accounting, VAT, e-TDS & Audit <span class="font-nepali text-sm text-[#2c74b3]">(लेखा तथा कर सेवा)</span></h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Monthly bookkeeping, IRD VAT & e-TDS returns, statutory audit coordination, D-01/D-03 returns, and Tax Clearance.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Accounting, VAT, e-TDS & Annual Tax Filing')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-[#0c2d48] mb-2">08. Trademark, EXIM & Banijya <span class="font-nepali text-sm text-[#2c74b3]">(ट्रेडमार्क / एक्जिम / वाणिज्य)</span></h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mb-5">Brand & logo trademark registration at DoI, Customs import/export EXIM code, and municipal Banijya commerce licensing.</p>
+                </div>
+                <button onclick="openConsultModal('Service Inquiry: Trademark, EXIM Code & Banijya Services')" class="self-start text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Request Service →</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================================
+         VIEW 4: BUY TEMPLATES
          ========================================================================= -->
     <div id="view-templates" class="view-panel hidden">
       <section class="hero-gradient text-white py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
             READY-TO-USE EXCEL WORKBOOKS
           </span>
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Buy Nepal Accounting & Tax Excel Templates
+            Buy Accounting & Tax Excel Templates
           </h1>
           <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-2xl">
-            Pre-built, formula-protected Excel tools tailored for Nepali tax slabs, 13% VAT registers, e-TDS tracking, and bank financial projections.
+            Formula-automated Excel workbooks built specifically for Nepali salary tax slabs, SSF, 13% VAT registers, and bank loan CMA projections.
           </p>
         </div>
       </section>
 
-      <section class="py-16 lg:py-20 bg-[#F8FAFC]">
+      <section class="py-16 lg:py-20 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Template 1 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">Payroll & SSF</span>
-                  <span class="text-xs font-bold text-slate-400">.XLSX</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-[#0B3558] mb-2">Payroll & SSF Automated Excel Sheet</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
-                  Automatically calculates monthly salary TDS (Single/Couple), 31% SSF, CIT/PF deductions, and generates printable employee payslips.
-                </p>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">Payroll & SSF</span>
+                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">Payroll & SSF Automated Excel Sheet</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Auto-calculates monthly salary TDS (Single/Couple), 31% SSF, CIT deductions, and printable employee payslips.</p>
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0B3558]">Rs. 999</span>
-                <button onclick="openConsultModal('Buy Template: Payroll & SSF Automated Excel Sheet (Rs. 999)')" class="text-xs font-bold bg-[#0B3558] hover:bg-[#185A94] text-white px-4 py-2.5 rounded-lg transition-colors cursor-pointer">
-                  Buy Now →
-                </button>
+                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 999</span>
+                <button onclick="openConsultModal('Buy Template: Payroll & SSF Automated Excel Sheet (Rs. 999)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
               </div>
             </div>
 
-            <!-- Template 2 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#185A94] border border-sky-200">IRD VAT</span>
-                  <span class="text-xs font-bold text-slate-400">.XLSX</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-[#0B3558] mb-2">VAT Sales & Purchase Register</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
-                  IRD-compliant purchase and sales VAT ledger with automatic 13% tax summary, credit carry-forward, and monthly return cross-check.
-                </p>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#2c74b3] border border-sky-200">IRD VAT</span>
+                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">VAT Sales & Purchase Register</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">IRD-compliant purchase and sales VAT ledger with automated 13% tax summary and monthly return reconciliation.</p>
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0B3558]">Rs. 799</span>
-                <button onclick="openConsultModal('Buy Template: VAT Sales & Purchase Register (Rs. 799)')" class="text-xs font-bold bg-[#0B3558] hover:bg-[#185A94] text-white px-4 py-2.5 rounded-lg transition-colors cursor-pointer">
-                  Buy Now →
-                </button>
+                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 799</span>
+                <button onclick="openConsultModal('Buy Template: VAT Sales & Purchase Register (Rs. 799)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
               </div>
             </div>
 
-            <!-- Template 3 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#185A94] border border-sky-200">e-TDS</span>
-                  <span class="text-xs font-bold text-slate-400">.XLSX</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-[#0B3558] mb-2">TDS Calculator & Voucher Tracker</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
-                  Built-in Nepal TDS rate dropdowns (1.5%, 10%, 15%), PAN validation helper, and party-wise e-TDS reconciliation tracker.
-                </p>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#2c74b3] border border-sky-200">e-TDS</span>
+                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">TDS Calculator & Voucher Tracker</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Built-in Nepal TDS rate selectors (1.5%, 10%, 15%), PAN validation helper, and party-wise e-TDS reconciliation log.</p>
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0B3558]">Rs. 699</span>
-                <button onclick="openConsultModal('Buy Template: TDS Calculator & Voucher Tracker (Rs. 699)')" class="text-xs font-bold bg-[#0B3558] hover:bg-[#185A94] text-white px-4 py-2.5 rounded-lg transition-colors cursor-pointer">
-                  Buy Now →
-                </button>
+                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 699</span>
+                <button onclick="openConsultModal('Buy Template: TDS Calculator & Voucher Tracker (Rs. 699)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
               </div>
             </div>
 
-            <!-- Template 4 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">Bank Loan</span>
-                  <span class="text-xs font-bold text-slate-400">.XLSX</span>
-                </div>
-                <h3 class="font-display font-bold text-lg text-[#0B3558] mb-2">Financial Projection (CMA) Template</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
-                  5-year automated Balance Sheet, P&L, Cash Flow, EMI schedule, and banking ratios ready for Nepali bank loan submissions.
-                </p>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">Bank CMA</span>
+                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">Financial Projection (CMA) Workbook</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">5-year automated Balance Sheet, P&L, Cash Flow, EMI schedule, and banking ratios formatted for Nepali bank loans.</p>
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0B3558]">Rs. 1,499</span>
-                <button onclick="openConsultModal('Buy Template: Financial Projection CMA Template (Rs. 1,499)')" class="text-xs font-bold bg-[#0B3558] hover:bg-[#185A94] text-white px-4 py-2.5 rounded-lg transition-colors cursor-pointer">
-                  Buy Now →
-                </button>
+                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 1,499</span>
+                <button onclick="openConsultModal('Buy Template: Financial Projection CMA Workbook (Rs. 1,499)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
               </div>
             </div>
           </div>
@@ -1077,66 +1245,51 @@
     </div>
 
     <!-- =========================================================================
-         VIEW 5: LIBRARY (Shown ONLY when "Library" is clicked in Navbar)
+         VIEW 5: LIBRARY
          ========================================================================= -->
     <div id="view-library" class="view-panel hidden">
       <section class="hero-gradient text-white py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
-            DIGITAL KNOWLEDGE LIBRARY
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
+            A.T.S. DIGITAL RESOURCE LIBRARY
           </span>
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Free Checklists, Guides & Accounting E-Books
+            Compliance Checklists, Tax Calendars & E-Books
           </h1>
           <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-2xl">
-            Download practical OCR company registration checklists, IRD tax calendars, and our Excel handbook for Nepali business owners and accountants.
+            Download practical OCR incorporation checklists, IRD statutory due-date calendars, and our Excel handbook for Nepali founders and finance professionals.
           </p>
         </div>
       </section>
 
-      <section class="py-16 lg:py-20 bg-[#F8FAFC]">
+      <section class="py-16 lg:py-20 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <!-- Resource 1 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
               <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-4">FREE PDF GUIDE</span>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">Pvt. Ltd. Company Registration Checklist (Nepal)</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Complete document checklist for OCR name reservation, MOA/AOA signing, PAN/VAT registration, and initial bank account opening.
-                </p>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-4">FREE PDF CHECKLIST</span>
+                <h3 class="font-display font-bold text-xl text-[#0c2d48] mb-2">Company Registration Document Checklist</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">Step-by-step document checklist for OCR name reservation, MOA/AOA preparation, PAN/VAT registration, and corporate bank account opening.</p>
               </div>
-              <button onclick="openConsultModal('Free Library Download: Pvt. Ltd. Company Registration Checklist')" class="w-full bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm py-3 rounded-xl transition-colors cursor-pointer">
-                Download Free Checklist →
-              </button>
+              <button onclick="openConsultModal('Free Library Download: Company Registration Checklist')" class="w-full bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-bold text-sm py-3 rounded-xl cursor-pointer">Download Free PDF →</button>
             </div>
 
-            <!-- Resource 2 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
               <div>
                 <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-4">FREE TAX CALENDAR</span>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">Nepal Monthly VAT, e-TDS & Income Tax Due Dates</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  Never miss a 25th-of-month VAT/e-TDS deadline or Poush/Chaitra/Ashadh tax installment date with this printable desk calendar.
-                </p>
+                <h3 class="font-display font-bold text-xl text-[#0c2d48] mb-2">Nepal Monthly VAT, e-TDS & Tax Due Dates</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">Never miss 25th-of-month VAT/e-TDS filings or Poush/Chaitra/Ashadh tax installment deadlines with our printable desk calendar.</p>
               </div>
-              <button onclick="openConsultModal('Free Library Download: Nepal Tax Compliance Calendar')" class="w-full bg-[#5BC0EB] hover:bg-[#45b0de] text-[#0B3558] font-bold text-sm py-3 rounded-xl transition-colors cursor-pointer">
-                Download Tax Calendar →
-              </button>
+              <button onclick="openConsultModal('Free Library Download: Nepal Tax Compliance Calendar')" class="w-full bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] font-bold text-sm py-3 rounded-xl cursor-pointer">Download Tax Calendar →</button>
             </div>
 
-            <!-- Resource 3 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card flex flex-col justify-between">
               <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#185A94] border border-sky-200 mb-4">E-BOOK • RS. 650</span>
-                <h3 class="font-display font-bold text-xl text-[#0B3558] mb-2">Complete Excel for Accountants Handbook</h3>
-                <p class="text-sm text-[#475569] leading-relaxed mb-5">
-                  140+ page illustrated digital book covering 45 essential Excel formulas, audit formatting rules, and Nepali fiscal year workflows.
-                </p>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#2c74b3] border border-sky-200 mb-4">E-BOOK • RS. 650</span>
+                <h3 class="font-display font-bold text-xl text-[#0c2d48] mb-2">Practical Excel for Nepali Accountants Handbook</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">140+ page illustrated digital manual covering 45 essential Excel formulas, audit formatting standards, and Nepali fiscal year workflows.</p>
               </div>
-              <button onclick="openConsultModal('Library E-Book Order: Complete Excel for Accountants (Rs. 650)')" class="w-full bg-[#0B3558] hover:bg-[#185A94] text-white font-bold text-sm py-3 rounded-xl transition-colors cursor-pointer">
-                Order E-Book (Rs. 650) →
-              </button>
+              <button onclick="openConsultModal('Library E-Book Order: Practical Excel Handbook (Rs. 650)')" class="w-full bg-[#0c2d48] hover:bg-[#144272] text-white font-bold text-sm py-3 rounded-xl cursor-pointer">Order E-Book (Rs. 650) →</button>
             </div>
           </div>
         </div>
@@ -1144,12 +1297,12 @@
     </div>
 
     <!-- =========================================================================
-         VIEW 6: TAX CALCULATOR (Shown ONLY when "Tax Calculator" is clicked in Navbar)
+         VIEW 6: TAX CALCULATOR
          ========================================================================= -->
     <div id="view-calculator" class="view-panel hidden">
       <section class="hero-gradient text-white py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-xs font-bold tracking-wider uppercase text-[#a8e0f9] mb-3">
             INTERACTIVE NEPAL TAX TOOLS
           </span>
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
@@ -1161,33 +1314,32 @@
         </div>
       </section>
 
-      <section class="py-16 lg:py-20 bg-[#F8FAFC]">
+      <section class="py-16 lg:py-20 bg-[#f8fafc]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
-            <!-- Tab Switcher -->
-            <div class="grid grid-cols-2 border-b border-slate-200 bg-[#F8FAFC]">
+            <div class="grid grid-cols-2 border-b border-slate-200 bg-[#f8fafc]">
               <button
                 id="tab-vat-btn"
                 onclick="switchCalcTab('vat')"
-                class="py-4 px-4 text-sm sm:text-base font-bold text-[#0B3558] bg-white border-b-2 border-[#185A94] transition-all cursor-pointer"
+                class="py-4 px-4 text-sm sm:text-base font-bold text-[#0c2d48] bg-white border-b-2 border-[#2c74b3] transition-all cursor-pointer"
               >
                 1. VAT Calculator (13% Nepal VAT)
               </button>
               <button
                 id="tab-tax-btn"
                 onclick="switchCalcTab('tax')"
-                class="py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0B3558] border-b-2 border-transparent transition-all cursor-pointer"
+                class="py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0c2d48] border-b-2 border-transparent transition-all cursor-pointer"
               >
                 2. Income Tax Estimator (Single / Couple)
               </button>
             </div>
 
-            <!-- TAB 1: VAT CALCULATOR -->
+            <!-- VAT Panel -->
             <div id="panel-vat" class="p-6 sm:p-8 lg:p-10">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-6 space-y-5">
                   <div>
-                    <label for="vat-amount" class="block text-sm font-bold text-[#0B3558] mb-2">Enter Amount (in Rs.)</label>
+                    <label for="vat-amount" class="block text-sm font-bold text-[#0c2d48] mb-2">Enter Amount (in Rs.)</label>
                     <div class="relative">
                       <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sm font-bold text-slate-400">Rs.</span>
                       <input
@@ -1197,19 +1349,19 @@
                         step="any"
                         value="100000"
                         oninput="calculateVAT()"
-                        class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 text-[#0B3558] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+                        class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 text-[#0c2d48] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <span class="block text-sm font-bold text-[#0B3558] mb-2">Calculation Type</span>
+                    <span class="block text-sm font-bold text-[#0c2d48] mb-2">Calculation Type</span>
                     <div class="grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         id="vat-mode-exclusive"
                         onclick="setVatMode('exclusive')"
-                        class="py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
+                        class="py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
                       >
                         Exclusive of 13% VAT
                       </button>
@@ -1222,35 +1374,35 @@
                         Inclusive of 13% VAT
                       </button>
                     </div>
-                    <p id="vat-mode-hint" class="text-xs text-[#475569] mt-2">
+                    <p id="vat-mode-hint" class="text-xs text-slate-600 mt-2">
                       Adds 13% VAT on top of your entered taxable base amount.
                     </p>
                   </div>
                 </div>
 
-                <div class="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 space-y-4">
+                <div class="lg:col-span-6 bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/90 space-y-4">
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                    <span class="text-sm font-medium text-[#475569]">Taxable Base Amount</span>
-                    <span id="vat-res-base" class="font-display font-bold text-lg text-[#0B3558]">Rs. 100,000.00</span>
+                    <span class="text-sm font-medium text-slate-600">Taxable Base Amount</span>
+                    <span id="vat-res-base" class="font-display font-bold text-lg text-[#0c2d48]">Rs. 100,000.00</span>
                   </div>
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                    <span class="text-sm font-medium text-[#475569]">Nepal VAT Amount (13%)</span>
-                    <span id="vat-res-tax" class="font-display font-bold text-lg text-[#185A94]">Rs. 13,000.00</span>
+                    <span class="text-sm font-medium text-slate-600">Nepal VAT Amount (13%)</span>
+                    <span id="vat-res-tax" class="font-display font-bold text-lg text-[#2c74b3]">Rs. 13,000.00</span>
                   </div>
                   <div class="flex items-center justify-between pt-1">
-                    <span class="text-base font-bold text-[#0B3558]">Total Invoice Amount</span>
-                    <span id="vat-res-total" class="font-display font-extrabold text-2xl text-[#0B3558]">Rs. 113,000.00</span>
+                    <span class="text-base font-bold text-[#0c2d48]">Total Invoice Amount</span>
+                    <span id="vat-res-total" class="font-display font-extrabold text-2xl text-[#0c2d48]">Rs. 113,000.00</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TAB 2: INCOME TAX ESTIMATOR -->
+            <!-- Income Tax Panel -->
             <div id="panel-tax" class="hidden p-6 sm:p-8 lg:p-10">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-6 space-y-5">
                   <div>
-                    <label for="tax-income" class="block text-sm font-bold text-[#0B3558] mb-2">Annual Assessable Income (in Rs.)</label>
+                    <label for="tax-income" class="block text-sm font-bold text-[#0c2d48] mb-2">Annual Assessable Income (in Rs.)</label>
                     <div class="relative">
                       <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-sm font-bold text-slate-400">Rs.</span>
                       <input
@@ -1260,19 +1412,19 @@
                         step="1000"
                         value="1200000"
                         oninput="calculateIncomeTax()"
-                        class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 text-[#0B3558] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+                        class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-slate-300 text-[#0c2d48] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <span class="block text-sm font-bold text-[#0B3558] mb-2">Assessment Status</span>
+                    <span class="block text-sm font-bold text-[#0c2d48] mb-2">Assessment Status</span>
                     <div class="grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         id="tax-status-single"
                         onclick="setTaxStatus('single')"
-                        class="py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
+                        class="py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer"
                       >
                         Individual (Single)
                       </button>
@@ -1293,7 +1445,7 @@
                       type="checkbox"
                       checked
                       onchange="calculateIncomeTax()"
-                      class="w-4 h-4 rounded text-[#185A94] focus:ring-[#5BC0EB]"
+                      class="w-4 h-4 rounded text-[#2c74b3] focus:ring-[#38bdf8]"
                     />
                     <label for="tax-sst-toggle" class="text-xs sm:text-sm text-slate-600">
                       Include 1% Social Security Tax (SST) on first slab (salaried income)
@@ -1301,22 +1453,22 @@
                   </div>
                 </div>
 
-                <div class="lg:col-span-6 bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/90 space-y-4">
+                <div class="lg:col-span-6 bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/90 space-y-4">
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                    <span class="text-sm font-medium text-[#475569]">First Slab Limit</span>
-                    <span id="tax-res-exemption" class="font-display font-bold text-base text-[#0B3558]">Rs. 500,000</span>
+                    <span class="text-sm font-medium text-slate-600">First Slab Limit</span>
+                    <span id="tax-res-exemption" class="font-display font-bold text-base text-[#0c2d48]">Rs. 500,000</span>
                   </div>
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                    <span class="text-sm font-medium text-[#475569]">Estimated Annual Tax</span>
-                    <span id="tax-res-annual" class="font-display font-extrabold text-2xl text-[#185A94]">Rs. 95,000.00</span>
+                    <span class="text-sm font-medium text-slate-600">Estimated Annual Tax</span>
+                    <span id="tax-res-annual" class="font-display font-extrabold text-2xl text-[#2c74b3]">Rs. 95,000.00</span>
                   </div>
                   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                    <span class="text-sm font-medium text-[#475569]">Estimated Monthly TDS</span>
-                    <span id="tax-res-monthly" class="font-display font-bold text-lg text-[#0B3558]">Rs. 7,916.67 / mo</span>
+                    <span class="text-sm font-medium text-slate-600">Estimated Monthly TDS</span>
+                    <span id="tax-res-monthly" class="font-display font-bold text-lg text-[#0c2d48]">Rs. 7,916.67 / mo</span>
                   </div>
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-medium text-slate-500">Effective Tax Rate</span>
-                    <span id="tax-res-rate" class="text-xs font-bold px-2.5 py-1 rounded-md bg-sky-100 text-[#185A94]">7.92%</span>
+                    <span id="tax-res-rate" class="text-xs font-bold px-2.5 py-1 rounded-md bg-sky-100 text-[#2c74b3]">7.92%</span>
                   </div>
                 </div>
               </div>
@@ -1329,7 +1481,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-[#0B3558] text-white pt-14 pb-9 mt-auto">
+  <footer class="bg-[#0c2d48] text-white pt-14 pb-9 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
         <!-- Brand Column -->
@@ -1337,43 +1489,43 @@
           <div>
             <div class="flex items-baseline gap-1.5">
               <span class="font-display font-extrabold text-2xl text-white">A.T.S.</span>
-              <span class="font-display font-extrabold text-2xl text-[#5BC0EB]">Consulting</span>
+              <span class="font-display font-extrabold text-2xl text-[#38bdf8]">Consulting</span>
             </div>
             <span class="text-[10px] font-semibold tracking-[0.22em] text-blue-200/75 uppercase block mt-1">
               ACCOUNTING • TAXATION • BUSINESS
             </span>
           </div>
           <p class="text-sm text-blue-100/80 leading-relaxed max-w-md">
-            Company registration, IRD tax compliance, bookkeeping, and practical accounting training across Nepal — handled online and in-person with clear documentation.
+            Company registration, IRD tax filing, bookkeeping, and practical accounting & ERP training across Nepal — handled professionally with clear documentation.
           </p>
         </div>
 
-        <!-- Quick View Links -->
+        <!-- Navigation Links -->
         <div class="lg:col-span-3 space-y-3">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#5BC0EB]">Explore</h4>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#38bdf8]">Quick Links</h4>
           <ul class="space-y-2 text-sm text-blue-100/80">
-            <li><button onclick="switchView('home')" class="hover:text-[#5BC0EB] transition-colors cursor-pointer">Company Registration (Home)</button></li>
-            <li><button onclick="switchView('services')" class="hover:text-[#5BC0EB] transition-colors cursor-pointer">Accounting & Tax Services</button></li>
-            <li><button onclick="switchView('courses')" class="hover:text-[#5BC0EB] transition-colors cursor-pointer">Practical Training Courses</button></li>
-            <li><button onclick="switchView('templates')" class="hover:text-[#5BC0EB] transition-colors cursor-pointer">Buy Excel Templates</button></li>
-            <li><button onclick="switchView('calculator')" class="hover:text-[#5BC0EB] transition-colors cursor-pointer">Nepal Tax Calculator</button></li>
+            <li><button onclick="switchView('home')" class="hover:text-[#38bdf8] transition-colors cursor-pointer">Company Registration (Home)</button></li>
+            <li><button onclick="switchView('services')" class="hover:text-[#38bdf8] transition-colors cursor-pointer">Accounting & Tax Services</button></li>
+            <li><button onclick="switchView('courses')" class="hover:text-[#38bdf8] transition-colors cursor-pointer">Training Courses</button></li>
+            <li><button onclick="switchView('templates')" class="hover:text-[#38bdf8] transition-colors cursor-pointer">Buy Templates</button></li>
+            <li><button onclick="switchView('calculator')" class="hover:text-[#38bdf8] transition-colors cursor-pointer">Nepal Tax Calculator</button></li>
           </ul>
         </div>
 
         <!-- Contact Details -->
         <div class="lg:col-span-4 space-y-3">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#5BC0EB]">Contact Us (Nepal)</h4>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#38bdf8]">Contact A.T.S. Consulting</h4>
           <ul class="space-y-2.5 text-sm text-blue-100/80">
             <li class="flex items-start gap-2.5">
-              <span class="text-[#5BC0EB]">📍</span>
-              <span>Kathmandu & Koshi Province, Nepal (Nationwide Online Filing)</span>
+              <span class="text-[#38bdf8]">📍</span>
+              <span>Kathmandu & Itahari, Koshi Province (All 77 Districts Served Online)</span>
             </li>
             <li class="flex items-center gap-2.5">
-              <span class="text-[#5BC0EB]">📞</span>
-              <span>+977-9800000000 (Call / WhatsApp)</span>
+              <span class="text-[#38bdf8]">📞</span>
+              <span>+977-9800000000 (Call & WhatsApp)</span>
             </li>
             <li class="flex items-center gap-2.5">
-              <span class="text-[#5BC0EB]">✉️</span>
+              <span class="text-[#38bdf8]">✉️</span>
               <span>info@atsconsulting.com.np</span>
             </li>
           </ul>
@@ -1382,12 +1534,12 @@
 
       <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/60">
         <p>© 2026 A.T.S. Consulting. All rights reserved. Nepal.</p>
-        <p>Accounting • Taxation • Business Registration</p>
+        <p>Accounting • Taxation • Business Registration & Practical Training</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: START REGISTRATION / CONSULTATION ==================== -->
+  <!-- ==================== MODAL 1: START REGISTRATION / ENROLLMENT ==================== -->
   <div
     id="consult-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
@@ -1395,9 +1547,9 @@
     aria-modal="true"
   >
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-[#0B3558] px-6 py-5 flex items-center justify-between text-white">
+      <div class="bg-[#0c2d48] px-6 py-5 flex items-center justify-between text-white">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-[#5BC0EB] block">A.T.S. CONSULTING NEPAL</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#38bdf8] block">A.T.S. CONSULTING NEPAL</span>
           <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl mt-0.5">Start Registration</h3>
         </div>
         <button
@@ -1413,55 +1565,55 @@
 
       <form id="consult-form" onsubmit="handleConsultSubmit(event)" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Selected Package / Inquiry</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Selected Service / Course</label>
           <input
             id="modal-topic"
             type="text"
             readonly
-            class="w-full px-3.5 py-2.5 rounded-lg bg-sky-50/80 border border-sky-200 text-sm font-bold text-[#0B3558]"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-sky-50/80 border border-sky-200 text-sm font-bold text-[#0c2d48]"
           />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="lead-name" class="block text-sm font-bold text-[#0B3558] mb-1">Full Name *</label>
+            <label for="lead-name" class="block text-sm font-bold text-[#0c2d48] mb-1">Full Name *</label>
             <input
               id="lead-name"
               type="text"
               required
               placeholder="e.g. Aarav Shrestha"
-              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
           <div>
-            <label for="lead-phone" class="block text-sm font-bold text-[#0B3558] mb-1">Phone / WhatsApp *</label>
+            <label for="lead-phone" class="block text-sm font-bold text-[#0c2d48] mb-1">Phone / WhatsApp *</label>
             <input
               id="lead-phone"
               type="tel"
               required
               placeholder="98XXXXXXXX"
-              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
         </div>
 
         <div>
-          <label for="lead-company" class="block text-sm font-bold text-[#0B3558] mb-1">Proposed Company Name (Optional)</label>
+          <label for="lead-company" class="block text-sm font-bold text-[#0c2d48] mb-1">Proposed Company / Organization (Optional)</label>
           <input
             id="lead-company"
             type="text"
             placeholder="e.g. Everest Digital Solutions Pvt. Ltd."
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
           />
         </div>
 
         <div>
-          <label for="lead-notes" class="block text-sm font-bold text-[#0B3558] mb-1">Additional Details</label>
+          <label for="lead-notes" class="block text-sm font-bold text-[#0c2d48] mb-1">Additional Details</label>
           <textarea
             id="lead-notes"
             rows="2"
-            placeholder="Number of shareholders, business objective, or questions..."
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5BC0EB]"
+            placeholder="Share any questions or preferred batch timing..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
           ></textarea>
         </div>
 
@@ -1475,7 +1627,7 @@
           </button>
           <button
             type="submit"
-            class="bg-[#0B3558] hover:bg-[#185A94] text-white text-sm font-bold px-6 py-2.5 rounded-lg shadow-sm transition-colors cursor-pointer"
+            class="bg-[#0c2d48] hover:bg-[#144272] text-white text-sm font-bold px-6 py-2.5 rounded-lg shadow-sm transition-colors cursor-pointer"
           >
             Submit Request →
           </button>
@@ -1488,12 +1640,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h4 class="font-display font-extrabold text-xl text-[#0B3558]">Request Received!</h4>
-        <p id="success-message" class="text-sm text-[#475569] max-w-sm mx-auto leading-relaxed"></p>
+        <h4 class="font-display font-extrabold text-xl text-[#0c2d48]">Request Received!</h4>
+        <p id="success-message" class="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed"></p>
         <div class="pt-2">
           <button
             onclick="closeConsultModal()"
-            class="bg-[#0B3558] text-white text-sm font-bold px-6 py-2.5 rounded-lg cursor-pointer"
+            class="bg-[#0c2d48] text-white text-sm font-bold px-6 py-2.5 rounded-lg cursor-pointer"
           >
             Done
           </button>
@@ -1502,7 +1654,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: COMPANY REGISTRATION CERTIFICATE SAMPLE SPECIMEN ==================== -->
+  <!-- ==================== MODAL 2: COMPANY REGISTRATION CERTIFICATE SAMPLE ==================== -->
   <div
     id="certificate-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4"
@@ -1510,9 +1662,9 @@
     aria-modal="true"
   >
     <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-[#0B3558] px-6 py-4 flex items-center justify-between text-white">
+      <div class="bg-[#0c2d48] px-6 py-4 flex items-center justify-between text-white">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-[#5BC0EB] block">SPECIMEN DOCUMENT PREVIEW</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#38bdf8] block">SPECIMEN DOCUMENT PREVIEW</span>
           <h3 class="font-display font-bold text-base sm:text-lg">Company Registration Certificate Sample</h3>
         </div>
         <button
@@ -1526,17 +1678,16 @@
         </button>
       </div>
 
-      <!-- Specimen Document Mockup -->
-      <div class="p-6 bg-[#F8FAFC]">
-        <div class="bg-white border-4 border-double border-[#0B3558]/40 rounded-xl p-6 sm:p-8 shadow-inner relative">
+      <div class="p-6 bg-[#f8fafc]">
+        <div class="bg-white border-4 border-double border-[#0c2d48]/40 rounded-xl p-6 sm:p-8 shadow-inner relative">
           <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.06]">
-            <span class="font-display font-extrabold text-5xl sm:text-6xl text-[#0B3558] -rotate-12">SAMPLE SPECIMEN</span>
+            <span class="font-display font-extrabold text-5xl sm:text-6xl text-[#0c2d48] -rotate-12">SAMPLE SPECIMEN</span>
           </div>
 
           <div class="text-center border-b border-slate-200 pb-4 mb-5">
             <p class="font-nepali text-xs font-bold text-red-700">नेपाल सरकार • उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय</p>
-            <p class="font-nepali text-sm font-extrabold text-[#0B3558]">कम्पनी रजिष्ट्रारको कार्यालय (OCR)</p>
-            <h4 class="font-nepali font-extrabold text-lg sm:text-xl text-[#0B3558] mt-1">
+            <p class="font-nepali text-sm font-extrabold text-[#0c2d48]">कम्पनी रजिष्ट्रारको कार्यालय (OCR)</p>
+            <h4 class="font-nepali font-extrabold text-lg sm:text-xl text-[#0c2d48] mt-1">
               कम्पनी दर्ताको प्रमाणपत्र
             </h4>
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -1546,35 +1697,35 @@
 
           <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
             <div class="flex justify-between text-xs text-slate-500 pb-1">
-              <span>दर्ता नं. (Reg. No.): <strong class="text-[#0B3558]">34XXXX/082/083</strong></span>
-              <span>मिति (Date): <strong class="text-[#0B3558]">2082/XX/XX</strong></span>
+              <span>दर्ता नं. (Reg. No.): <strong class="text-[#0c2d48]">34XXXX/082/083</strong></span>
+              <span>मिति (Date): <strong class="text-[#0c2d48]">2082/XX/XX</strong></span>
             </div>
             <p class="font-nepali">
-              कम्पनी ऐन, २०६३ को दफा ५ को उपदफा (१) बमोजिम <strong class="text-[#0B3558]">[Your Company Name] प्रा. लि.</strong> लाई प्राइभेट लिमिटेड कम्पनीको रूपमा दर्ता गरी यो प्रमाणपत्र प्रदान गरिएको छ।
+              कम्पनी ऐन, २०६३ को दफा ५ को उपदफा (१) बमोजिम <strong class="text-[#0c2d48]">[Your Company Name] प्रा. लि.</strong> लाई प्राइभेट लिमिटेड कम्पनीको रूपमा दर्ता गरी यो प्रमाणपत्र प्रदान गरिएको छ।
             </p>
             <div class="grid grid-cols-2 gap-3 pt-3 text-xs">
-              <div class="p-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200">
+              <div class="p-2.5 rounded-lg bg-[#f8fafc] border border-slate-200">
                 <span class="text-slate-400 block">Included Deliverable 1</span>
-                <strong class="text-[#0B3558]">Approved MOA & AOA</strong>
+                <strong class="text-[#0c2d48]">Certified MOA & AOA</strong>
               </div>
-              <div class="p-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200">
+              <div class="p-2.5 rounded-lg bg-[#f8fafc] border border-slate-200">
                 <span class="text-slate-400 block">Included Deliverable 2</span>
-                <strong class="text-[#0B3558]">IRD PAN / VAT Certificate</strong>
+                <strong class="text-[#0c2d48]">IRD PAN / VAT Certificate</strong>
               </div>
             </div>
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
             <span>Verified Digital Seal (OCR)</span>
-            <span class="font-bold text-[#185A94]">Handled by A.T.S. Consulting</span>
+            <span class="font-bold text-[#2c74b3]">Handled by A.T.S. Consulting</span>
           </div>
         </div>
 
         <div class="mt-5 flex items-center justify-between gap-3">
-          <span class="text-xs text-slate-500">Delivered digitally + physical file ready for bank account opening.</span>
+          <span class="text-xs text-slate-500">Delivered digitally + physical copy ready for bank account opening.</span>
           <button
-            onclick="closeCertificateModal(); openConsultModal('Pvt. Ltd. Registration Package (Rs. 7,999)');"
-            class="shrink-0 bg-[#0B3558] hover:bg-[#185A94] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-lg cursor-pointer"
+            onclick="closeCertificateModal(); openConsultModal('Pvt. Ltd. Company Registration Package (Rs. 7,999)');"
+            class="shrink-0 bg-[#0c2d48] hover:bg-[#144272] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-lg cursor-pointer"
           >
             Start Registration →
           </button>
@@ -1583,49 +1734,391 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 3: COURSE SYLLABUS PREVIEW (FinTaxPro Style) ==================== -->
+  <div
+    id="syllabus-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0c2d48] px-6 py-5 flex items-center justify-between text-white">
+        <div>
+          <span id="syl-badge" class="text-[10px] font-bold uppercase tracking-widest text-[#38bdf8] block">COURSE SYLLABUS</span>
+          <h3 id="syl-title" class="font-display font-bold text-lg sm:text-xl mt-0.5">Course Title</h3>
+        </div>
+        <button
+          onclick="closeSyllabusModal()"
+          aria-label="Close syllabus modal"
+          class="p-2 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200">
+          <div>
+            <span class="text-xs text-slate-500 block">Course Fee</span>
+            <div class="flex items-baseline gap-2">
+              <span id="syl-price" class="font-display font-extrabold text-2xl text-[#0c2d48]">Rs. 1,999</span>
+              <span id="syl-original" class="text-xs text-slate-400 line-through">Rs. 3,500</span>
+            </div>
+          </div>
+          <div class="text-right text-xs text-slate-600">
+            <div id="syl-duration" class="font-bold text-[#2c74b3]">20+ Hours Practical</div>
+            <div>Live + Recorded Access</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">What You Will Master</h4>
+          <ul id="syl-modules" class="space-y-2.5 text-sm text-slate-700">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeSyllabusModal()"
+            class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+          >
+            Close
+          </button>
+          <button
+            id="syl-enroll-btn"
+            type="button"
+            class="bg-[#38bdf8] hover:bg-[#25aae6] text-[#0c2d48] text-sm font-extrabold px-6 py-2.5 rounded-lg shadow-sm transition-colors cursor-pointer"
+          >
+            Enroll Now →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // 1. Single-Page View Switcher (Keeps Home scroll strictly focused on Company Registration)
+    // 1. Course Catalog Data (User's 5 Specific Courses & Exact Prices)
+    const COURSES_DATA = [
+      {
+        id: 'tally',
+        title: 'Tally',
+        subtitle: 'Tally Prime Commercial Accounting & VAT Billing',
+        category: 'accounting',
+        categoryLabel: 'Accounting & Tally',
+        thumbClass: 'course-thumb-1',
+        badge: 'BESTSELLER',
+        price: 1999,
+        originalPrice: 3500,
+        rating: '4.9',
+        reviews: 128,
+        students: '420+ Enrolled',
+        duration: '20 Hrs • Practical',
+        instructor: 'A.T.S. Accounting Faculty',
+        modules: [
+          'Company Creation, Ledger & Group Configuration for Nepali Firms',
+          'Purchase, Sales, Debit/Credit Note & 13% VAT Invoicing',
+          'Multi-Godown Inventory Management & Cost Center Tracking',
+          'Bank Reconciliation Statement (BRS) & Final Trial Balance / P&L'
+        ]
+      },
+      {
+        id: 'excel',
+        title: 'Excel',
+        subtitle: 'Excel for Accountants, Payroll & Financial Reporting',
+        category: 'excel',
+        categoryLabel: 'Excel & Financial MIS',
+        thumbClass: 'course-thumb-2',
+        badge: 'MOST POPULAR',
+        price: 2999,
+        originalPrice: 4999,
+        rating: '4.9',
+        reviews: 164,
+        students: '510+ Enrolled',
+        duration: '25 Hrs • Hands-On',
+        instructor: 'A.T.S. Finance & MIS Team',
+        modules: [
+          'XLOOKUP, INDEX-MATCH, SUMIFS & Dynamic Pivot Table Dashboards',
+          'Automated Nepal Salary Tax (Single/Couple) & 31% SSF Payroll Sheet',
+          'Power Query Data Cleaning & Multi-Bank Ledger Reconciliation',
+          'Management MIS Reports & Financial Ratio Analysis'
+        ]
+      },
+      {
+        id: 'practical-accounting',
+        title: 'Practical Accounting Course',
+        subtitle: 'End-to-End Office Accounting, Tax Filing & Audit Prep',
+        category: 'accounting',
+        categoryLabel: 'Accounting & Tally',
+        thumbClass: 'course-thumb-3',
+        badge: 'JOB READY',
+        price: 3999,
+        originalPrice: 6500,
+        rating: '5.0',
+        reviews: 96,
+        students: '340+ Enrolled',
+        duration: '35 Hrs • Complete Lab',
+        instructor: 'Senior Tax & Audit Practitioners',
+        modules: [
+          '100+ Real Commercial Vouchers (Trading, Service & Manufacturing)',
+          'Monthly IRD VAT Returns, e-TDS Submission & Party Verification',
+          'Year-End Closing Entries, Depreciation Schedule & Audit File Prep',
+          'D-01 / D-03 Income Tax Filing & Tax Clearance Workflow'
+        ]
+      },
+      {
+        id: 'quickbooks-xero',
+        title: 'QuickBooks and Xero',
+        subtitle: 'Global Cloud Bookkeeping for US, UK & Australian Clients',
+        category: 'cloud-erp',
+        categoryLabel: 'Global Cloud ERP',
+        thumbClass: 'course-thumb-4',
+        badge: 'GLOBAL REMOTE',
+        price: 9999,
+        originalPrice: 14999,
+        rating: '4.9',
+        reviews: 74,
+        students: '190+ Enrolled',
+        duration: '40 Hrs • Dual Certification',
+        instructor: 'International Cloud Accounting Specialists',
+        modules: [
+          'QuickBooks Online & Xero Organization Setup and Chart of Accounts',
+          'Bank Feeds, Automated Bank Rules & Multi-Currency Reconciliations',
+          'Accounts Receivable/Payable, Sales Tax / GST & Payroll Journals',
+          'Client Onboarding & Remote Outsourcing Workflows from Nepal'
+        ]
+      },
+      {
+        id: 'vat-master-class',
+        title: 'VAT Master Class',
+        subtitle: 'Nepal 13% VAT Act, Registers & IRD Portal Filing',
+        category: 'taxation',
+        categoryLabel: 'Taxation & VAT',
+        thumbClass: 'course-thumb-5',
+        badge: 'FAST-TRACK',
+        price: 999,
+        originalPrice: 1999,
+        rating: '4.9',
+        reviews: 142,
+        students: '480+ Enrolled',
+        duration: '10 Hrs • Intensive',
+        instructor: 'A.T.S. Taxation Desk',
+        modules: [
+          'VAT Registration Thresholds, Zero-Rated vs. Exempt Supplies',
+          'Purchase & Sales VAT Register Preparation & Credit Carry-Forward',
+          'Live IRD Taxpayer Portal VAT Return Submission & Penalty Avoidance',
+          'Handling VAT Audits, Debit/Credit Notes & Tax Invoice Compliance'
+        ]
+      }
+    ];
+
+    function formatNPR(num) {
+      return 'Rs. ' + Number(num).toLocaleString('en-IN');
+    }
+
+    function filterAndRenderCourses() {
+      const searchVal = (document.getElementById('course-search-input')?.value || '').trim().toLowerCase();
+      const selectedCat = document.querySelector('input[name="course-category"]:checked')?.value || 'all';
+      const sortVal = document.getElementById('course-sort-select')?.value || 'featured';
+
+      let filtered = COURSES_DATA.filter(course => {
+        const matchesCat = selectedCat === 'all' || course.category === selectedCat;
+        const matchesQuery =
+          !searchVal ||
+          course.title.toLowerCase().includes(searchVal) ||
+          course.subtitle.toLowerCase().includes(searchVal) ||
+          course.categoryLabel.toLowerCase().includes(searchVal);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'popular') {
+        filtered.sort((a, b) => b.reviews - a.reviews);
+      }
+
+      const grid = document.getElementById('courses-grid');
+      const emptyState = document.getElementById('courses-empty-state');
+      const countLabel = document.getElementById('course-count-label');
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${filtered.length} of ${COURSES_DATA.length} courses`;
+      }
+
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState?.classList.remove('hidden');
+        return;
+      }
+
+      emptyState?.classList.add('hidden');
+      grid.innerHTML = filtered.map(course => {
+        const discountPct = Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100);
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-[#38bdf8] transition-all duration-200 overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- FinTaxPro-style Visual Course Header Banner -->
+              <div class="${course.thumbClass} p-5 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+                <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#38bdf8] text-[#0c2d48]">
+                    ${escapeHtml(course.badge)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-white/15 text-white">
+                    ${discountPct}% OFF
+                  </span>
+                </div>
+                <div class="text-[11px] font-semibold text-sky-200 uppercase tracking-wider mb-1 relative z-10">
+                  ${escapeHtml(course.categoryLabel)}
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-white leading-snug relative z-10">
+                  ${escapeHtml(course.title)}
+                </h3>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-3.5">
+                <p class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+                  ${escapeHtml(course.subtitle)}
+                </p>
+
+                <!-- Rating & Student Count -->
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-amber-500">${course.rating} ★</span>
+                    <span class="text-slate-400">(${course.reviews})</span>
+                  </div>
+                  <span class="font-semibold text-slate-500">${escapeHtml(course.students)}</span>
+                </div>
+
+                <!-- Duration & Instructor -->
+                <div class="flex items-center justify-between text-[11px] text-slate-500 bg-[#f8fafc] px-3 py-2 rounded-lg border border-slate-100">
+                  <span class="font-semibold text-[#0c2d48]">⏱ ${escapeHtml(course.duration)}</span>
+                  <span>By A.T.S. Faculty</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing & Dual CTA Footer -->
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100">
+              <div class="flex items-baseline justify-between mb-3.5">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-display font-extrabold text-2xl text-[#0c2d48]">${formatNPR(course.price)}</span>
+                  <span class="text-xs text-slate-400 line-through">${formatNPR(course.originalPrice)}</span>
+                </div>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Certificate</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="openSyllabusModal('${course.id}')"
+                  class="py-2.5 px-3 rounded-xl border border-slate-300 hover:border-[#0c2d48] text-xs font-bold text-[#0c2d48] transition-colors cursor-pointer"
+                >
+                  View Syllabus
+                </button>
+                <button
+                  type="button"
+                  onclick="openConsultModal('Course Enrollment: ${escapeHtml(course.title)} (${formatNPR(course.price)})')"
+                  class="py-2.5 px-3 rounded-xl bg-[#0c2d48] hover:bg-[#144272] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Enroll Now →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetCourseFilters() {
+      const searchInput = document.getElementById('course-search-input');
+      const sortSelect = document.getElementById('course-sort-select');
+      const allRadio = document.querySelector('input[name="course-category"][value="all"]');
+      if (searchInput) searchInput.value = '';
+      if (sortSelect) sortSelect.value = 'featured';
+      if (allRadio) allRadio.checked = true;
+      filterAndRenderCourses();
+    }
+
+    // Syllabus Modal Controls
+    const syllabusModal = document.getElementById('syllabus-modal');
+
+    function openSyllabusModal(courseId) {
+      const course = COURSES_DATA.find(c => c.id === courseId);
+      if (!course) return;
+
+      document.getElementById('syl-badge').textContent = course.categoryLabel.toUpperCase();
+      document.getElementById('syl-title').textContent = course.title;
+      document.getElementById('syl-price').textContent = formatNPR(course.price);
+      document.getElementById('syl-original').textContent = formatNPR(course.originalPrice);
+      document.getElementById('syl-duration').textContent = course.duration;
+
+      const modulesEl = document.getElementById('syl-modules');
+      modulesEl.innerHTML = course.modules.map(m => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>${escapeHtml(m)}</span>
+        </li>
+      `).join('');
+
+      const enrollBtn = document.getElementById('syl-enroll-btn');
+      enrollBtn.onclick = () => {
+        closeSyllabusModal();
+        openConsultModal(`Course Enrollment: ${course.title} (${formatNPR(course.price)})`);
+      };
+
+      syllabusModal.classList.remove('hidden');
+      syllabusModal.classList.add('flex');
+    }
+
+    function closeSyllabusModal() {
+      syllabusModal.classList.add('hidden');
+      syllabusModal.classList.remove('flex');
+    }
+
+    syllabusModal.addEventListener('click', (e) => {
+      if (e.target === syllabusModal) closeSyllabusModal();
+    });
+
+    // 2. Single-Page View Switcher
     const views = ['home', 'services', 'courses', 'templates', 'library', 'calculator'];
 
     function switchView(targetView) {
       views.forEach(view => {
         const panel = document.getElementById('view-' + view);
         if (panel) {
-          if (view === targetView) {
-            panel.classList.remove('hidden');
-          } else {
-            panel.classList.add('hidden');
-          }
+          panel.classList.toggle('hidden', view !== targetView);
         }
       });
 
-      // Update Desktop Navbar Active State
       document.querySelectorAll('.nav-item').forEach(btn => {
         const isActive = btn.getAttribute('data-nav') === targetView;
-        if (isActive) {
-          btn.className = 'nav-item py-2 border-b-2 border-[#185A94] text-[#0B3558] font-bold transition-all cursor-pointer';
-        } else {
-          btn.className = 'nav-item py-2 border-b-2 border-transparent hover:text-[#0B3558] transition-all cursor-pointer';
-        }
+        btn.className = isActive
+          ? 'nav-item py-2 border-b-2 border-[#2c74b3] text-[#0c2d48] font-bold transition-all cursor-pointer'
+          : 'nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer';
       });
 
-      // Update Mobile Navbar Active State
       document.querySelectorAll('.mobile-nav-item').forEach(btn => {
         const isActive = btn.getAttribute('data-mobile-nav') === targetView;
-        if (isActive) {
-          btn.className = 'mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-bold text-[#0B3558] bg-sky-50';
-        } else {
-          btn.className = 'mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50';
-        }
+        btn.className = isActive
+          ? 'mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-bold text-[#0c2d48] bg-sky-50'
+          : 'mobile-nav-item w-full text-left block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50';
       });
 
-      // Close mobile menu if open & smoothly scroll to top
       closeMobileMenu();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. Mobile Menu Toggle
+    // 3. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const hamburgerIcon = document.getElementById('hamburger-icon');
@@ -1644,7 +2137,16 @@
       closeIcon.classList.toggle('hidden', !isHidden);
     });
 
-    // 3. Company Name Availability Form Handler (Bilingual Confirmation + WhatsApp Direct Link)
+    // 4. Company Name Availability Checker
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
     function handleNameCheckSubmit(e) {
       e.preventDefault();
       const companyName = document.getElementById('proposed-company-name').value.trim();
@@ -1652,7 +2154,7 @@
       const phone = document.getElementById('applicant-phone').value.trim();
 
       const summaryEl = document.getElementById('name-check-summary');
-      summaryEl.innerHTML = `Proposed Name: <strong class="text-[#0B3558]">"${companyName}"</strong> (${role}) • Callback Number: <strong class="text-[#0B3558]">${phone}</strong>. Our OCR registration desk will verify availability and call you shortly.`;
+      summaryEl.innerHTML = `Proposed Name: <strong class="text-[#0c2d48]">"${escapeHtml(companyName)}"</strong> (${escapeHtml(role)}) • Phone: <strong class="text-[#0c2d48]">${escapeHtml(phone)}</strong>. Our team will verify OCR availability and call you shortly.`;
 
       const waText = encodeURIComponent(
         `Namaste A.T.S. Consulting, please check OCR name availability:\nProposed Company Name: ${companyName}\nRole: ${role}\nPhone: ${phone}`
@@ -1669,7 +2171,58 @@
       document.getElementById('name-check-form').classList.remove('hidden');
     }
 
-    // 4. Start Registration / Consultation Modal Controls
+    // 5. Client Feedback Form Toggle & Live Append
+    function toggleFeedbackForm() {
+      const wrapper = document.getElementById('feedback-form-wrapper');
+      const icon = document.getElementById('feedback-toggle-icon');
+      const isHidden = wrapper.classList.contains('hidden');
+      wrapper.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+      if (isHidden) {
+        document.getElementById('fb-name').focus();
+      }
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('fb-name').value.trim();
+      const role = document.getElementById('fb-role').value.trim();
+      const rating = parseInt(document.getElementById('fb-rating').value, 10) || 5;
+      const message = document.getElementById('fb-message').value.trim();
+
+      const stars = '★'.repeat(rating) + '☆'.repeat(Math.max(0, 5 - rating));
+      const grid = document.getElementById('feedback-cards-grid');
+
+      const card = document.createElement('div');
+      card.className = 'bg-[#f8fafc] rounded-2xl p-6 border-2 border-[#38bdf8] shadow-card flex flex-col justify-between transition-all';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-amber-400 text-sm tracking-tight">${stars}</span>
+            <span class="text-[11px] font-bold text-[#2c74b3] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Client Review</span>
+          </div>
+          <p class="text-sm text-slate-800 leading-relaxed mb-5">“${escapeHtml(message)}”</p>
+        </div>
+        <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+          <div>
+            <div class="font-display font-bold text-sm text-[#0c2d48]">${escapeHtml(name)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(role)}</div>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Just Added</span>
+        </div>
+      `;
+
+      grid.prepend(card);
+      document.getElementById('fb-status-msg').textContent = 'Thank you! Your feedback has been posted.';
+      document.getElementById('feedback-form').reset();
+
+      setTimeout(() => {
+        document.getElementById('fb-status-msg').textContent = '';
+        toggleFeedbackForm();
+      }, 1200);
+    }
+
+    // 6. Start Registration / Enrollment Modal Controls
     const consultModal = document.getElementById('consult-modal');
     const consultForm = document.getElementById('consult-form');
     const consultSuccess = document.getElementById('consult-success');
@@ -1678,7 +2231,7 @@
 
     function openConsultModal(topic) {
       modalTopicInput.value = topic || 'Pvt. Ltd. Company Registration (Rs. 7,999)';
-      modalTitle.textContent = 'Start Registration';
+      modalTitle.textContent = topic && topic.includes('Course') ? 'Enroll in Course' : 'Start Registration';
       consultForm.classList.remove('hidden');
       consultSuccess.classList.add('hidden');
       consultModal.classList.remove('hidden');
@@ -1699,13 +2252,13 @@
       const name = document.getElementById('lead-name').value.trim();
       const topic = modalTopicInput.value;
       document.getElementById('success-message').textContent =
-        `Thank you, ${name}! Your request for "${topic}" has been received. Our consultant at A.T.S. Consulting will contact you shortly via phone or WhatsApp.`;
+        `Thank you, ${name}! Your request for "${topic}" has been received. Our A.T.S. Consulting team will contact you shortly via phone or WhatsApp.`;
       consultForm.classList.add('hidden');
       consultSuccess.classList.remove('hidden');
       consultForm.reset();
     }
 
-    // 5. Certificate Sample Preview Modal Controls
+    // 7. Certificate Specimen Modal Controls
     const certificateModal = document.getElementById('certificate-modal');
 
     function openCertificateModal() {
@@ -1722,7 +2275,7 @@
       if (e.target === certificateModal) closeCertificateModal();
     });
 
-    // 6. Interactive Nepal VAT & Income Tax Calculator Logic
+    // 8. Interactive Nepal VAT & Income Tax Calculator Logic
     let currentVatMode = 'exclusive';
     let currentTaxStatus = 'single';
 
@@ -1740,13 +2293,13 @@
       const panelTax = document.getElementById('panel-tax');
 
       if (tab === 'vat') {
-        vatTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-bold text-[#0B3558] bg-white border-b-2 border-[#185A94] transition-all cursor-pointer';
-        taxTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0B3558] border-b-2 border-transparent transition-all cursor-pointer';
+        vatTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-bold text-[#0c2d48] bg-white border-b-2 border-[#2c74b3] transition-all cursor-pointer';
+        taxTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0c2d48] border-b-2 border-transparent transition-all cursor-pointer';
         panelVat.classList.remove('hidden');
         panelTax.classList.add('hidden');
       } else {
-        taxTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-bold text-[#0B3558] bg-white border-b-2 border-[#185A94] transition-all cursor-pointer';
-        vatTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0B3558] border-b-2 border-transparent transition-all cursor-pointer';
+        taxTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-bold text-[#0c2d48] bg-white border-b-2 border-[#2c74b3] transition-all cursor-pointer';
+        vatTabBtn.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-[#0c2d48] border-b-2 border-transparent transition-all cursor-pointer';
         panelTax.classList.remove('hidden');
         panelVat.classList.add('hidden');
       }
@@ -1759,11 +2312,11 @@
       const hint = document.getElementById('vat-mode-hint');
 
       if (mode === 'exclusive') {
-        exclBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
+        exclBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
         inclBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer';
         hint.textContent = 'Adds 13% VAT on top of your entered taxable base amount.';
       } else {
-        inclBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
+        inclBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
         exclBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer';
         hint.textContent = 'Extracts the 13% VAT already included inside your total invoice amount.';
       }
@@ -1795,10 +2348,10 @@
       const coupleBtn = document.getElementById('tax-status-couple');
 
       if (status === 'single') {
-        singleBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
+        singleBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
         coupleBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer';
       } else {
-        coupleBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0B3558] bg-[#0B3558] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
+        coupleBtn.className = 'py-3 px-4 rounded-xl border-2 border-[#0c2d48] bg-[#0c2d48] text-white text-xs sm:text-sm font-bold transition-all cursor-pointer';
         singleBtn.className = 'py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer';
       }
       calculateIncomeTax();
@@ -1856,6 +2409,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      filterAndRenderCourses();
       calculateVAT();
       calculateIncomeTax();
     });
