@@ -105,7 +105,8 @@
           <button data-nav="library" onclick="switchView('library')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Library
           </button>
-          <button data-nav="calculator" onclick="switchView('calculator')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
+          <button da
+            ta-nav="calculator" onclick="switchView('calculator')" class="nav-item py-2 border-b-2 border-transparent hover:text-[#0c2d48] transition-all cursor-pointer">
             Tax Calculator
           </button>
         </nav>
@@ -1181,68 +1182,204 @@
             READY-TO-USE EXCEL WORKBOOKS
           </span>
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Buy Accounting & Tax Excel Templates
+            Buy Templates
           </h1>
           <p class="mt-3 text-base sm:text-lg text-blue-100/90 max-w-2xl">
-            Formula-automated Excel workbooks built specifically for Nepali salary tax slabs, SSF, 13% VAT registers, and bank loan CMA projections.
+            Formula-automated Excel workbooks built specifically for Nepali salary tax slabs, SSF, Projection Report, NAS for MEs  and MOA/ AOA Dratf
           </p>
         </div>
       </section>
 
-      <section class="py-16 lg:py-20 bg-[#f8fafc]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">Payroll & SSF</span>
-                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">Payroll & SSF Automated Excel Sheet</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Auto-calculates monthly salary TDS (Single/Couple), 31% SSF, CIT deductions, and printable employee payslips.</p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 999</span>
-                <button onclick="openConsultModal('Buy Template: Payroll & SSF Automated Excel Sheet (Rs. 999)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
-              </div>
-            </div>
+      
+<section id="templates" class="py-16 px-4">
+  <style>
+    #templates {
+      background: #f8fafc;
+      font-family: inherit;
+    }
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#2c74b3] border border-sky-200">IRD VAT</span>
-                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">VAT Sales & Purchase Register</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">IRD-compliant purchase and sales VAT ledger with automated 13% tax summary and monthly return reconciliation.</p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 799</span>
-                <button onclick="openConsultModal('Buy Template: VAT Sales & Purchase Register (Rs. 799)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
-              </div>
-            </div>
+    #templates .template-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1280px;
+      margin: auto;
+    }
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-50 text-[#2c74b3] border border-sky-200">e-TDS</span>
-                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">TDS Calculator & Voucher Tracker</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Built-in Nepal TDS rate selectors (1.5%, 10%, 15%), PAN validation helper, and party-wise e-TDS reconciliation log.</p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 699</span>
-                <button onclick="openConsultModal('Buy Template: TDS Calculator & Voucher Tracker (Rs. 699)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
-              </div>
-            </div>
+    #templates .template-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 5px 18px rgba(15, 40, 60, 0.06);
+      display: flex;
+      flex-direction: column;
+      min-height: 295px;
+      transition: transform .2s, box-shadow .2s;
+    }
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">Bank CMA</span>
-                <h3 class="font-display font-bold text-lg text-[#0c2d48] mt-3 mb-2">Financial Projection (CMA) Workbook</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">5-year automated Balance Sheet, P&L, Cash Flow, EMI schedule, and banking ratios formatted for Nepali bank loans.</p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span class="font-display font-extrabold text-lg text-[#0c2d48]">Rs. 1,499</span>
-                <button onclick="openConsultModal('Buy Template: Financial Projection CMA Workbook (Rs. 1,499)')" class="text-xs font-bold bg-[#0c2d48] hover:bg-[#144272] text-white px-4 py-2.5 rounded-lg cursor-pointer">Buy Now →</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    #templates .template-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(15, 40, 60, 0.10);
+    }
+
+    #templates .tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    #templates h3 {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #102f46;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    #templates p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #526171;
+      margin: 0 0 18px;
+    }
+
+    #templates .card-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #edf0f2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #templates .price {
+      font-size: 19px;
+      font-weight: 800;
+      color: #102f46;
+      white-space: nowrap;
+    }
+
+    #templates .buy-btn {
+      background: #0d3048;
+      color: white;
+      text-decoration: none;
+      padding: 11px 15px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    #templates .buy-btn:hover {
+      background: #17618a;
+    }
+
+    @media (max-width: 1000px) {
+      #templates .template-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      #templates .template-grid {
+        grid-template-columns: 1fr;
+      }
+      #templates .template-card {
+        min-height: 260px;
+      }
+    }
+  </style>
+
+  <div class="template-grid">
+
+    <!-- 1. PAYROLL & SSF -->
+    <div class="template-card">
+      <span class="tag">PAYROLL & SSF</span>
+      <h3>Payroll & SSF Automated Excel Sheet</h3>
+      <p>
+        Auto-calculates monthly salary TDS (Single/Couple),
+        31% SSF, CIT deductions, and printable employee payslips.
+      </p>
+      <div class="card-bottom">
+        <span class="price">Rs. 999</span>
+        <a href="YOUR_EXISTING_PAYROLL_LINK"
+           class="buy-btn" target="_blank">
+          Buy Now →
+        </a>
+      </div>
     </div>
+
+    <!-- 2. FINANCIAL PROJECTION -->
+    <div class="template-card">
+      <span class="tag" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">
+        BANK CMA
+      </span>
+      <h3>Financial Projection Report Template</h3>
+      <p>
+        Ready-to-use 3, 5 and 10-year financial projection
+        report templates for business plans and bank loan proposals.
+      </p>
+      <div class="card-bottom">
+        <span class="price">Rs. 499</span>
+        <a href="YOUR_PROJECTION_LINK"
+           class="buy-btn" target="_blank">
+          Buy Now →
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. MOA / AOA -->
+    <div class="template-card">
+      <span class="tag" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa;">
+        COMPANY REGISTRATION
+      </span>
+      <h3>MOA / AOA Drafting Templates</h3>
+      <p>
+        Ready-to-use Memorandum of Association (MOA) and
+        Articles of Association (AOA) drafting templates
+        for company registration in Nepal.
+      </p>
+      <div class="card-bottom">
+        <span class="price">Rs. 299</span>
+        <a href="YOUR_MOA_AOA_LINK"
+           class="buy-btn" target="_blank">
+          Buy Now →
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. NAS FOR MEs -->
+    <div class="template-card">
+      <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;">
+        ACCOUNTING STANDARD
+      </span>
+      <h3>NAS for MEs </h3>
+      <p>
+        Practical NAS for MEs templates and supporting
+        accounting formats to help prepare financial
+        statements for micro enterprises.
+      </p>
+      <div class="card-bottom">
+        <span class="price">Rs. 399</span>
+        <a href="YOUR_NAS_LINK"
+           class="buy-btn" target="_blank">
+          Buy Now →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- =========================================================================
          VIEW 5: LIBRARY
