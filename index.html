@@ -1191,194 +1191,312 @@
       </section>
 
       
+
 <section id="templates" class="py-16 px-4">
-  <style>
-    #templates {
-      background: #f8fafc;
-      font-family: inherit;
-    }
+<style>
+#templates {
+  background:#f8fafc;
+  font-family:inherit;
+}
+#templates .template-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  max-width:1280px;
+  margin:auto;
+}
+#templates .template-card {
+  background:white;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 5px 18px rgba(15,40,60,.06);
+  display:flex;
+  flex-direction:column;
+  min-height:295px;
+  transition:.2s;
+}
+#templates .template-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(15,40,60,.1);
+}
+#templates .tag {
+  display:inline-block;
+  width:fit-content;
+  padding:4px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:12px;
+  background:#ecfdf5;
+  color:#047857;
+  border:1px solid #a7f3d0;
+}
+#templates h3 {
+  font-size:18px;
+  line-height:1.5;
+  color:#102f46;
+  margin:0 0 10px;
+  font-weight:700;
+}
+#templates p {
+  font-size:14px;
+  line-height:1.55;
+  color:#526171;
+  margin:0 0 18px;
+}
+#templates .card-bottom {
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid #edf0f2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+#templates .price {
+  font-size:19px;
+  font-weight:800;
+  color:#102f46;
+  white-space:nowrap;
+}
+#templates .buy-btn {
+  background:#0d3048;
+  color:white;
+  border:0;
+  cursor:pointer;
+  padding:11px 15px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+}
+#templates .buy-btn:hover {
+  background:#17618a;
+}
 
-    #templates .template-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 1280px;
-      margin: auto;
-    }
+/* ENQUIRY POPUP */
+#ats-enquiry-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(5,25,40,.7);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+#ats-enquiry-modal.active {
+  display:flex;
+}
+#ats-enquiry-modal .modal-box {
+  background:white;
+  width:100%;
+  max-width:430px;
+  padding:28px;
+  border-radius:16px;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+#ats-enquiry-modal h2 {
+  color:#102f46;
+  font-size:23px;
+  margin:0 0 7px;
+}
+#ats-enquiry-modal .subtitle {
+  color:#64748b;
+  font-size:13px;
+  margin-bottom:22px;
+}
+#ats-enquiry-modal label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:#263e50;
+  margin:14px 0 7px;
+}
+#ats-enquiry-modal input,
+#ats-enquiry-modal select {
+  width:100%;
+  padding:12px;
+  border:1px solid #dbe3ea;
+  border-radius:8px;
+  font-size:14px;
+  outline:none;
+  box-sizing:border-box;
+}
+#ats-enquiry-modal input:focus,
+#ats-enquiry-modal select:focus {
+  border-color:#17618a;
+}
+#ats-enquiry-modal .submit-btn {
+  width:100%;
+  margin-top:22px;
+  background:#0d3048;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+#ats-enquiry-modal .submit-btn:hover {
+  background:#17618a;
+}
+#ats-enquiry-modal .close-btn {
+  position:absolute;
+  right:18px;
+  top:14px;
+  border:0;
+  background:none;
+  font-size:26px;
+  color:#64748b;
+  cursor:pointer;
+}
+#ats-enquiry-modal .whatsapp-note {
+  font-size:11px;
+  text-align:center;
+  color:#64748b;
+  margin-top:12px;
+}
+@media(max-width:1000px) {
+  #templates .template-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:560px) {
+  #templates .template-grid {
+    grid-template-columns:1fr;
+  }
+}
+</style>
 
-    #templates .template-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 5px 18px rgba(15, 40, 60, 0.06);
-      display: flex;
-      flex-direction: column;
-      min-height: 295px;
-      transition: transform .2s, box-shadow .2s;
-    }
+<div class="template-grid">
 
-    #templates .template-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(15, 40, 60, 0.10);
-    }
-
-    #templates .tag {
-      display: inline-block;
-      width: fit-content;
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-    }
-
-    #templates h3 {
-      font-size: 18px;
-      line-height: 1.5;
-      color: #102f46;
-      margin: 0 0 10px;
-      font-weight: 700;
-    }
-
-    #templates p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: #526171;
-      margin: 0 0 18px;
-    }
-
-    #templates .card-bottom {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid #edf0f2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    #templates .price {
-      font-size: 19px;
-      font-weight: 800;
-      color: #102f46;
-      white-space: nowrap;
-    }
-
-    #templates .buy-btn {
-      background: #0d3048;
-      color: white;
-      text-decoration: none;
-      padding: 11px 15px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: background .2s;
-    }
-
-    #templates .buy-btn:hover {
-      background: #17618a;
-    }
-
-    @media (max-width: 1000px) {
-      #templates .template-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      #templates .template-grid {
-        grid-template-columns: 1fr;
-      }
-      #templates .template-card {
-        min-height: 260px;
-      }
-    }
-  </style>
-
-  <div class="template-grid">
-
-    <!-- 1. PAYROLL & SSF -->
-    <div class="template-card">
-      <span class="tag">PAYROLL & SSF</span>
-      <h3>Payroll & SSF Automated Excel Sheet</h3>
-      <p>
-        Auto-calculates monthly salary TDS (Single/Couple),
-        31% SSF, CIT deductions, and printable employee payslips.
-      </p>
-      <div class="card-bottom">
-        <span class="price">Rs. 999</span>
-        <a href="YOUR_EXISTING_PAYROLL_LINK"
-           class="buy-btn" target="_blank">
-          Buy Now →
-        </a>
-      </div>
+  <div class="template-card">
+    <span class="tag">PAYROLL & SSF</span>
+    <h3>Payroll & SSF Automated Excel Sheet</h3>
+    <p>Auto-calculates monthly salary TDS (Single/Couple), 31% SSF, CIT deductions, and printable employee payslips.</p>
+    <div class="card-bottom">
+      <span class="price">Rs. 999</span>
+      <button class="buy-btn" onclick="atsOpenEnquiry('Payroll & SSF Automated Excel Sheet',999)">Buy Now →</button>
     </div>
-
-    <!-- 2. FINANCIAL PROJECTION -->
-    <div class="template-card">
-      <span class="tag" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">
-        BANK CMA
-      </span>
-      <h3>Financial Projection Report Template</h3>
-      <p>
-        Ready-to-use 3, 5 and 10-year financial projection
-        report templates for business plans and bank loan proposals.
-      </p>
-      <div class="card-bottom">
-        <span class="price">Rs. 499</span>
-        <a href="YOUR_PROJECTION_LINK"
-           class="buy-btn" target="_blank">
-          Buy Now →
-        </a>
-      </div>
-    </div>
-
-    <!-- 3. MOA / AOA -->
-    <div class="template-card">
-      <span class="tag" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa;">
-        COMPANY REGISTRATION
-      </span>
-      <h3>MOA / AOA Drafting Templates</h3>
-      <p>
-        Ready-to-use Memorandum of Association (MOA) and
-        Articles of Association (AOA) drafting templates
-        for company registration in Nepal.
-      </p>
-      <div class="card-bottom">
-        <span class="price">Rs. 299</span>
-        <a href="YOUR_MOA_AOA_LINK"
-           class="buy-btn" target="_blank">
-          Buy Now →
-        </a>
-      </div>
-    </div>
-
-    <!-- 4. NAS FOR MEs -->
-    <div class="template-card">
-      <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;">
-        ACCOUNTING STANDARD
-      </span>
-      <h3>NAS for MEs </h3>
-      <p>
-        Practical NAS for MEs templates and supporting
-        accounting formats to help prepare financial
-        statements for micro enterprises.
-      </p>
-      <div class="card-bottom">
-        <span class="price">Rs. 399</span>
-        <a href="YOUR_NAS_LINK"
-           class="buy-btn" target="_blank">
-          Buy Now →
-        </a>
-      </div>
-    </div>
-
   </div>
+
+  <div class="template-card">
+    <span class="tag" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">BANK CMA</span>
+    <h3>Financial Projection Report Template</h3>
+    <p>Ready-to-use 3, 5 and 10-year financial projection report templates for business plans and bank loan proposals.</p>
+    <div class="card-bottom">
+      <span class="price">Rs. 499</span>
+      <button class="buy-btn" onclick="atsOpenEnquiry('Financial Projection Report (3/5/10 Years)',499)">Buy Now →</button>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <span class="tag" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa;">COMPANY REGISTRATION</span>
+    <h3>MOA / AOA Drafting Templates</h3>
+    <p>Ready-to-use Memorandum of Association (MOA) and Articles of Association (AOA) drafting templates for company registration in Nepal.</p>
+    <div class="card-bottom">
+      <span class="price">Rs. 299</span>
+      <button class="buy-btn" onclick="atsOpenEnquiry('MOA / AOA Drafting Templates',299)">Buy Now →</button>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <span class="tag" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;">ACCOUNTING STANDARD</span>
+    <h3>NAS for Micro Enterprises (MEs)</h3>
+    <p>Practical NAS for MEs templates and supporting accounting formats to help prepare financial statements for micro enterprises.</p>
+    <div class="card-bottom">
+      <span class="price">Rs. 399</span>
+      <button class="buy-btn" onclick="atsOpenEnquiry('NAS for Micro Enterprises (MEs)',399)">Buy Now →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ENQUIRY FORM -->
+<div id="ats-enquiry-modal">
+  <div class="modal-box">
+
+    <button type="button" class="close-btn" onclick="atsCloseEnquiry()">×</button>
+
+    <h2>Enquire About Template</h2>
+    <p class="subtitle">Please fill in your details. Our team will contact you.</p>
+
+    <form id="ats-enquiry-form">
+
+      <label>Selected Template</label>
+      <select id="ats-product" required>
+        <option value="Payroll & SSF Automated Excel Sheet">Payroll & SSF – Rs. 999</option>
+        <option value="Financial Projection Report (3/5/10 Years)">Financial Projection – Rs. 499</option>
+        <option value="MOA / AOA Drafting Templates">MOA / AOA – Rs. 299</option>
+        <option value="NAS for Micro Enterprises (MEs)">NAS for MEs – Rs. 399</option>
+      </select>
+
+      <label>Full Name *</label>
+      <input type="text" id="ats-name" placeholder="Enter your full name" required>
+
+      <label>Phone Number *</label>
+      <input type="tel" id="ats-phone" placeholder="Enter your phone number" required pattern="[0-9+\-\s]{7,15}">
+
+      <button type="submit" class="submit-btn">
+        Submit Enquiry via WhatsApp →
+      </button>
+
+      <p class="whatsapp-note">
+        Your details will be shared with ATS Consulting through WhatsApp.
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<script>
+function atsOpenEnquiry(product, price) {
+  document.getElementById('ats-product').value = product;
+  document.getElementById('ats-enquiry-modal').classList.add('active');
+  document.getElementById('ats-name').focus();
+}
+
+function atsCloseEnquiry() {
+  document.getElementById('ats-enquiry-modal').classList.remove('active');
+}
+
+document.getElementById('ats-enquiry-modal').addEventListener('click', function(e) {
+  if(e.target === this) atsCloseEnquiry();
+});
+
+document.getElementById('ats-enquiry-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('ats-name').value.trim();
+  const phone = document.getElementById('ats-phone').value.trim();
+  const product = document.getElementById('ats-product').value;
+
+  const prices = {
+    'Payroll & SSF Automated Excel Sheet': 999,
+    'Financial Projection Report (3/5/10 Years)': 499,
+    'MOA / AOA Drafting Templates': 299,
+    'NAS for Micro Enterprises (MEs)': 399
+  };
+
+  if(!name || !phone) return;
+
+  const message =
+    "Hello ATS Consulting!\n\n" +
+    "I would like to enquire about your template.\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Template: " + product + "\n" +
+    "Price: Rs. " + prices[product] + "\n\n" +
+    "Please provide further details.";
+
+  const whatsappURL = "https://wa.me/9779841347915?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+</script>
 </section>
 
     <!-- =========================================================================
