@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ATS Financial Projection Generator</title>
+  <meta name="description" content="ATS internal financial projection generator">
+  <style>
+    :root{--navy:#0c2d48;--blue:#2c74b3;--sky:#38bdf8;--ink:#172b3a;--muted:#64748b;--line:#dbe4ee;--bg:#f4f7fb;--white:#fff;--green:#0f766e;--red:#b91c1c;--amber:#92400e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    header{background:linear-gradient(115deg,var(--navy),#144272 65%,var(--blue));color:#fff;padding:22px 18px;box-shadow:0 4px 18px #0c2d4822}
+    .head-inner,.main{max-width:1240px;margin:auto}.brand{font-weight:800;font-size:22px;letter-spacing:-.4px}.brand span{color:#8bdcff}.subtitle{font-size:12px;color:#d7e8f5;margin-top:3px;letter-spacing:.04em}
+    main{padding:24px 16px 50px}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.intro h1{margin:0;color:var(--navy);font-size:27px}.intro p{margin:6px 0 0;color:var(--muted);max-width:760px}.tag{display:inline-flex;align-items:center;border:1px solid #b9e5d3;background:#ecfdf5;color:#166534;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+    .notice{background:#fff8e8;border:1px solid #f4d38c;color:#71480b;padding:12px 14px;border-radius:12px;margin:0 0 18px;font-size:13px}
+    .layout{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #0c2d4808;overflow:hidden}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-body{padding:17px}.section{padding:0 0 17px;margin:0 0 17px;border-bottom:1px solid #edf1f5}.section:last-child{border:0;margin:0;padding:0}.section h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:0 0 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:650;color:#46586b;margin:0 0 5px}.field input,.field select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;background:#fff;color:#172b3a;font:inherit;font-size:14px;min-height:39px}.field input:focus,.field select:focus{outline:2px solid #93d9fa;outline-offset:1px;border-color:var(--blue)}.hint{font-size:11px;color:#7b8794;margin-top:4px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{appearance:none;border:0;border-radius:9px;padding:10px 13px;font-weight:700;font-size:13px;cursor:pointer;background:var(--navy);color:#fff}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#eaf2f9;color:var(--navy);border:1px solid #c9dceb}.btn.ghost{background:#fff;color:var(--blue);border:1px solid #b9d5e8}.btn:disabled{opacity:.45;cursor:not-allowed}.file-input{display:none}
+    .status{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:13px}.status.ok{display:block;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}.status.warn{display:block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}.status.error{display:block;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+    .empty{padding:48px 22px;text-align:center;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:9px}.empty strong{display:block;color:var(--navy);font-size:17px;margin-bottom:5px}.results{display:none}.results.show{display:block}.result-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.result-title{font-size:18px;color:var(--navy);font-weight:800}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfdff}.metric .label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.metric .value{font-size:20px;color:var(--navy);font-weight:800;margin-top:3px;overflow-wrap:anywhere}.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin:16px 0 12px}.tab{border:1px solid #cbd5e1;background:#fff;color:#42566a;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}.table-wrap h3{margin:0;padding:12px 13px;background:#f8fafc;font-size:14px;color:var(--navy);border-bottom:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:570px;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid #edf1f5;text-align:right;white-space:nowrap}th{background:#f8fafc;color:#46586b;font-weight:750}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}th:first-child{background:#f8fafc}tbody tr:last-child td{border-bottom:0}td.negative{color:#b91c1c}td.total{font-weight:800;background:#f8fbff}.review{margin:12px 0 0;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:12px;color:#475569}.review ul{margin:6px 0 0;padding-left:20px}.footer{font-size:11px;color:#778494;text-align:center;margin-top:20px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.intro{display:block}.tag{margin-top:10px}}
+    @media(max-width:520px){.fields{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.intro h1{font-size:23px}.panel-body{padding:14px}main{padding:18px 10px 35px}}
+    @media print{header,.intro,.notice,.input-panel,.result-toolbar,.tabs,.footer{display:none!important}body{background:#fff}.layout{display:block}main{padding:0}.panel{border:0;box-shadow:none}.results{display:block!important}.table-wrap{break-inside:avoid}.table-wrap table{font-size:9px}}
+  </style>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<header><div class="head-inner"><div class="brand">A.T.S. <span>Consulting</span> | Projection AI</div><div class="subtitle">INTERNAL FINANCIAL PROJECTION GENERATOR</div></div></header>
+<main class="main">
+  <div class="intro"><div><h1>Financial Projection Generator</h1><p>Prepare editable 3-year, 5-year or 10-year projections from manual inputs or the ATS Excel input template.</p></div><span class="tag">Staff workspace • Browser-side processing</span></div>
+  <div class="notice"><strong>Review required:</strong> This is a formula-based projection tool, not an auditor's opinion or an AI forecast. Results depend on the assumptions entered. Verify accounting treatment, tax rate, financing terms and all figures before issuing a report. Uploaded files are processed in this browser and are not sent to an ATS server by this tool.</div>
+  <div class="layout">
+    <section class="panel input-panel">
+      <div class="panel-head"><h2>1. Enter client information</h2><span class="hint">All amounts in NPR</span></div>
+      <div class="panel-body">
+        <div class="section"><h3>Company profile</h3><div class="fields" id="profileFields"></div></div>
+        <div class="section"><h3>Base-year profit & loss</h3><div class="fields" id="plFields"></div></div>
+        <div class="section"><h3>Opening balance sheet</h3><div class="fields" id="bsFields"></div><div class="hint">Enter the base-year closing balances. Total assets must equal total liabilities plus equity.</div><div id="balanceStatus" class="status"></div></div>
+        <div class="section"><h3>Projection assumptions</h3><div class="fields" id="assumptionFields"></div><div class="hint">Enter percentages as whole numbers: e.g. 8 means 8%. Ratios can be derived from the base year, then reviewed and adjusted.</div></div>
+        <div class="actions">
+          <button class="btn secondary" id="deriveBtn" type="button">Derive base-year ratios</button>
+          <button class="btn secondary" id="sampleBtn" type="button">Load demo data</button>
+          <button class="btn ghost" id="templateBtn" type="button">Download Excel template</button>
+          <label class="btn ghost" for="excelFile">Upload Excel</label><input class="file-input" id="excelFile" type="file" accept=".xlsx,.xls">
+          <button class="btn" id="generateBtn" type="button">Generate projection</button>
+        </div>
+        <div id="inputStatus" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>2. Projection results</h2><span class="hint" id="resultMeta">Not generated</span></div>
+      <div class="panel-body">
+        <div class="empty" id="emptyState"><div class="symbol">▤</div><strong>Your report will appear here</strong>Enter figures manually or upload the ATS Excel template, then select Generate projection.</div>
+        <div class="results" id="results">
+          <div class="result-toolbar"><div><div class="result-title" id="companyHeading">Financial Projection</div><div class="hint" id="periodHeading"></div></div><div class="actions" style="margin:0"><button class="btn secondary" id="excelExportBtn" type="button">Download Excel</button><button class="btn" id="pdfExportBtn" type="button">Download PDF</button></div></div>
+          <div class="cards" id="metrics"></div>
+          <div class="tabs"><button class="tab active" data-tab="pnl">Profit & Loss</button><button class="tab" data-tab="bs">Balance Sheet</button><button class="tab" data-tab="cf">Cash Flow</button><button class="tab" data-tab="ratios">Ratios</button></div>
+          <div id="pnlPanel"></div><div id="bsPanel" hidden></div><div id="cfPanel" hidden></div><div id="ratiosPanel" hidden></div>
+          <div class="review" id="reviewNotes"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="footer">A.T.S. Consulting • Internal planning tool • Version 1.0 • Keep signed-off assumptions with each client file.</div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fields = {
+    profile:[
+      ['companyName','Company name','text','Example Trading Pvt. Ltd.'],
+      ['industry','Industry / business','text','Trading / Manufacturing / Service'],
+      ['baseYear','Base financial year','text','2082/83'],
+      ['projectionYears','Projection period','select',['3 years','5 years','10 years']]
+    ],
+    pnl:[
+      ['revenue','Revenue / sales','number','0'],['cogs','Cost of goods sold','number','0'],['opex','Operating expenses (excluding depreciation)','number','0'],['depreciation','Depreciation expense','number','0'],['financeCost','Finance cost / interest','number','0']
+    ],
+    bs:[
+      ['cash','Cash and bank','number','0'],['receivables','Trade receivables','number','0'],['inventory','Inventory','number','0'],['otherCA','Other current assets','number','0'],['ppe','Net property, plant & equipment','number','0'],['tradePayables','Trade payables','number','0'],['otherCL','Other current liabilities','number','0'],['loans','Total interest-bearing loans','number','0'],['equity','Total equity','number','0']
+    ],
+    assumptions:[
+      ['revenueGrowth','Annual revenue growth (%)','number','5'],['cogsPct','COGS as % of revenue','number',''],['opexPct','Operating expenses as % of revenue','number',''],['depreciationPct','Depreciation as % of revenue','number',''],['interestRate','Interest rate on average debt (%)','number','0'],['taxRate','Tax rate used in model (%)','number','0'],['capexPct','Capital expenditure as % of revenue','number','0'],['receivableDays','Receivable days','number',''],['inventoryDays','Inventory days','number',''],['payableDays','Payable days','number',''],['otherCAPct','Other current assets as % of revenue','number',''],['otherCLPct','Other current liabilities as % of revenue','number',''],['loanRepaymentPct','Annual repayment as % of opening debt','number','0'],['newBorrowingCapexPct','New borrowing as % of capex','number','0'],['dividendPayoutPct','Dividend payout as % of positive net profit','number','0']
+    ]
+  };
+  const fieldLabels = {};
+  function makeFields(container, list){
+    $(container).innerHTML = list.map(([id,label,type,placeholder])=>{
+      fieldLabels[id]=label;
+      if(type==='select') return `<div class="field"><label for="${id}">${label}</label><select id="${id}"><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select></div>`;
+      return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type==='number'?'step="any" min="0"':''} placeholder="${placeholder}" value="${placeholder}" autocomplete="off"></div>`;
+    }).join('');
+  }
+  makeFields('profileFields',fields.profile);makeFields('plFields',fields.pnl);makeFields('bsFields',fields.bs);makeFields('assumptionFields',fields.assumptions);
+
+  const sample = {
+    companyName:'Example Trading Pvt. Ltd.',industry:'Trading',baseYear:'2082/83',projectionYears:5,
+    revenue:10000000,cogs:6000000,opex:2000000,depreciation:200000,financeCost:300000,
+    cash:500000,receivables:1500000,inventory:2000000,otherCA:300000,ppe:3200000,tradePayables:1000000,otherCL:500000,loans:2000000,equity:4000000,
+    revenueGrowth:10,cogsPct:60,opexPct:20,depreciationPct:2,interestRate:12,taxRate:0,capexPct:5,receivableDays:54.75,inventoryDays:121.67,payableDays:60.83,otherCAPct:3,otherCLPct:5,loanRepaymentPct:5,newBorrowingCapexPct:50,dividendPayoutPct:10
+  };
+  const templateRows = [
+    ['Profile','Company Name','Example Trading Pvt. Ltd.','Replace with client company name'],
+    ['Profile','Industry / Business','Trading','Trading, manufacturing, service, etc.'],
+    ['Profile','Base Financial Year','2082/83','Enter the base year label'],
+    ['Profile','Projection Period (years)',5,'Enter 3, 5 or 10'],
+    ['BasePL','Revenue / Sales',10000000,'Base-year revenue'],
+    ['BasePL','Cost of Goods Sold',6000000,'Base-year cost of sales'],
+    ['BasePL','Operating Expenses (excluding depreciation)',2000000,'Base-year operating expenses excluding depreciation'],
+    ['BasePL','Depreciation Expense',200000,'Base-year depreciation'],
+    ['BasePL','Finance Cost / Interest',300000,'Base-year finance cost'],
+    ['BaseBS','Cash and Bank',500000,'Base-year closing cash and bank'],
+    ['BaseBS','Trade Receivables',1500000,'Base-year closing trade receivables'],
+    ['BaseBS','Inventory',2000000,'Base-year closing inventory'],
+    ['BaseBS','Other Current Assets',300000,'Base-year other current assets'],
+    ['BaseBS','Net Property, Plant & Equipment',3200000,'Base-year net PPE'],
+    ['BaseBS','Trade Payables',1000000,'Base-year trade payables'],
+    ['BaseBS','Other Current Liabilities',500000,'Base-year other current liabilities'],
+    ['BaseBS','Total Interest-Bearing Loans',2000000,'Base-year total interest-bearing loans'],
+    ['BaseBS','Total Equity',4000000,'Base-year total equity'],
+    ['Assumptions','Annual Revenue Growth (%)',10,'Enter 10 for 10%'],
+    ['Assumptions','COGS as % of Revenue',60,'Enter 60 for 60%'],
+    ['Assumptions','Operating Expenses as % of Revenue',20,'Enter 20 for 20%'],
+    ['Assumptions','Depreciation as % of Revenue',2,'Enter 2 for 2%'],
+    ['Assumptions','Interest Rate on Average Debt (%)',12,'Enter annual borrowing rate, e.g. 12'],
+    ['Assumptions','Tax Rate Used in Model (%)',0,'Enter the rate approved for this projection. Default 0 is not a tax recommendation.'],
+    ['Assumptions','Capital Expenditure as % of Revenue',5,'Enter 5 for 5%'],
+    ['Assumptions','Receivable Days',54.75,'Average collection period'],
+    ['Assumptions','Inventory Days',121.67,'Inventory holding period'],
+    ['Assumptions','Payable Days',60.83,'Supplier credit period'],
+    ['Assumptions','Other Current Assets as % of Revenue',3,'Enter 3 for 3%'],
+    ['Assumptions','Other Current Liabilities as % of Revenue',5,'Enter 5 for 5%'],
+    ['Assumptions','Annual Repayment as % of Opening Debt',5,'Enter 5 for 5%'],
+    ['Assumptions','New Borrowing as % of Capex',50,'Enter 50 for 50%'],
+    ['Assumptions','Dividend Payout as % of Positive Net Profit',10,'Enter 10 for 10%']
+  ];
+  const importMap = {
+    'Company Name':'companyName','Industry / Business':'industry','Base Financial Year':'baseYear','Projection Period (years)':'projectionYears',
+    'Revenue / Sales':'revenue','Cost of Goods Sold':'cogs','Operating Expenses (excluding depreciation)':'opex','Depreciation Expense':'depreciation','Finance Cost / Interest':'financeCost',
+    'Cash and Bank':'cash','Trade Receivables':'receivables','Inventory':'inventory','Other Current Assets':'otherCA','Net Property, Plant & Equipment':'ppe','Trade Payables':'tradePayables','Other Current Liabilities':'otherCL','Total Interest-Bearing Loans':'loans','Total Equity':'equity',
+    'Annual Revenue Growth (%)':'revenueGrowth','COGS as % of Revenue':'cogsPct','Operating Expenses as % of Revenue':'opexPct','Depreciation as % of Revenue':'depreciationPct','Interest Rate on Average Debt (%)':'interestRate','Tax Rate Used in Model (%)':'taxRate','Capital Expenditure as % of Revenue':'capexPct','Receivable Days':'receivableDays','Inventory Days':'inventoryDays','Payable Days':'payableDays','Other Current Assets as % of Revenue':'otherCAPct','Other Current Liabilities as % of Revenue':'otherCLPct','Annual Repayment as % of Opening Debt':'loanRepaymentPct','New Borrowing as % of Capex':'newBorrowingCapexPct','Dividend Payout as % of Positive Net Profit':'dividendPayoutPct'
+  };
+  function value(id){const el=$(id);if(!el)return 0;const v=el.value.trim();return el.type==='number'?(v===''?NaN:Number(v)):v;}
+  function setValues(obj){Object.entries(obj).forEach(([k,v])=>{if($(k))$(k).value=v;});updateBalanceStatus();}
+  function showStatus(id,msg,type){const el=$(id);el.textContent=msg;el.className='status '+type;}
+  function numFmt(x){if(!Number.isFinite(x))return '—';return new Intl.NumberFormat('en-IN',{minimumFractionDigits:0,maximumFractionDigits:0}).format(x);}
+  function pctFmt(x){return Number.isFinite(x)?(x*100).toFixed(1)+'%':'—';}
+  function collect(){const ids=[...fields.profile,...fields.pnl,...fields.bs,...fields.assumptions].map(x=>x[0]);const o={};ids.forEach(id=>o[id]=value(id));return o;}
+  function deriveRatios(){
+    const d=collect();const set=(id,v)=>{if(Number.isFinite(v))$(id).value=String(Math.round(v*100)/100);};
+    if(d.revenue>0){set('cogsPct',d.cogs/d.revenue*100);set('opexPct',d.opex/d.revenue*100);set('depreciationPct',d.depreciation/d.revenue*100);set('otherCAPct',d.otherCA/d.revenue*100);set('otherCLPct',d.otherCL/d.revenue*100);set('receivableDays',d.receivables/d.revenue*365);}
+    if(d.cogs>0){set('inventoryDays',d.inventory/d.cogs*365);set('payableDays',d.tradePayables/d.cogs*365);}
+    showStatus('inputStatus','Base-year operating and working-capital ratios have been filled. Review each assumption and enter growth, interest, tax, capex, borrowing, repayment and dividend assumptions.','ok');
+  }
+  function updateBalanceStatus(){
+    const ids=['cash','receivables','inventory','otherCA','ppe','tradePayables','otherCL','loans','equity'];
+    if(!ids.every(id=>$(id)))return;
+    const vals={};ids.forEach(id=>vals[id]=Number($(id).value)||0);
+    const assets=vals.cash+vals.receivables+vals.inventory+vals.otherCA+vals.ppe;
+    const le=vals.tradePayables+vals.otherCL+vals.loans+vals.equity;
+    const diff=assets-le;const el=$('balanceStatus');
+    el.textContent=`Opening assets: NPR ${numFmt(assets)} | Liabilities + equity: NPR ${numFmt(le)} | Difference: NPR ${numFmt(diff)}`;
+    el.className='status '+(Math.abs(diff)<1?'ok':'warn');
+  }
+  ['cash','receivables','inventory','otherCA','ppe','tradePayables','otherCL','loans','equity'].forEach(id=>$(id).addEventListener('input',updateBalanceStatus));
+  $('deriveBtn').addEventListener('click',deriveRatios);
+  $('sampleBtn').addEventListener('click',()=>{setValues(sample);showStatus('inputStatus','Demo information loaded. Replace it with a real client’s verified figures before use.','warn');});
+  $('templateBtn').addEventListener('click',downloadTemplate);
+  $('excelFile').addEventListener('change',importExcel);
+  $('generateBtn').addEventListener('click',generate);
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+  $('excelExportBtn').addEventListener('click',exportExcel);
+  $('pdfExportBtn').addEventListener('click',exportPDF);
+
+  function downloadTemplate(){
+    if(!window.XLSX){showStatus('inputStatus','Excel library did not load. Check your internet connection and refresh.','error');return;}
+    const aoa=[['Section','Field','Value','Guidance'],...templateRows];
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:16},{wch:52},{wch:22},{wch:82}];ws['!freeze']={xSplit:0,ySplit:1};
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inputs');
+    XLSX.writeFile(wb,'ATS_Financial_Projection_Input_Template.xlsx');
+  }
+  async function importExcel(e){
+    const file=e.target.files&&e.target.files[0];if(!file)return;
+    try{
+      if(!window.XLSX)throw new Error('Excel library did not load. Check internet access and refresh.');
+      const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const sheet=wb.Sheets['Inputs']||wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(sheet,{defval:''});let imported=0;const updates={};
+      rows.forEach(r=>{const id=importMap[String(r.Field||'').trim()];if(!id)return;let v=r.Value;if(id==='projectionYears'){v=String(v).match(/10|5|3/)?.[0]||5;}if(typeof v==='string'&&id!=='companyName'&&id!=='industry'&&id!=='baseYear')v=Number(v.replace(/,/g,''));updates[id]=v;imported++;});
+      if(!imported)throw new Error('No recognised fields found. Use the ATS template with the sheet named Inputs.');
+      setValues(updates);showStatus('inputStatus',`${imported} fields imported from ${file.name}. Check the opening balance sheet and review all assumptions.`,'ok');
+    }catch(err){showStatus('inputStatus',err.message||'Could not read the workbook.','error');}finally{e.target.value='';}
+  }
+  function validate(d){
+    const problems=[];
+    if(!String(d.companyName||'').trim())problems.push('Enter the company name.');
+    if(!(d.revenue>0))problems.push('Base-year revenue must be greater than zero.');
+    const numericIds=[...fields.pnl,...fields.bs,...fields.assumptions].map(x=>x[0]);
+    numericIds.forEach(id=>{if(!Number.isFinite(d[id])||d[id]<0)problems.push(`${fieldLabels[id]} must be a non-negative number.`);});
+    if(![3,5,10].includes(Number(d.projectionYears)))problems.push('Choose a 3-year, 5-year or 10-year period.');
+    ['revenueGrowth','cogsPct','opexPct','depreciationPct','interestRate','taxRate','capexPct','otherCAPct','otherCLPct','loanRepaymentPct','newBorrowingCapexPct','dividendPayoutPct'].forEach(id=>{if(d[id]>500)problems.push(`${fieldLabels[id]} is unusually high; check the percentage.`);});
+    ['receivableDays','inventoryDays','payableDays'].forEach(id=>{if(d[id]>3650)problems.push(`${fieldLabels[id]} is unusually high; check the number of days.`);});
+    const assets=d.cash+d.receivables+d.inventory+d.otherCA+d.ppe;const le=d.tradePayables+d.otherCL+d.loans+d.equity;
+    if(Math.abs(assets-le)>1)problems.push(`Opening balance sheet does not balance (difference NPR ${numFmt(assets-le)}). Correct equity or other balances.`);
+    const basePPE=d.ppe+d.revenue*(d.capexPct/100)-d.revenue*(d.depreciationPct/100);
+    if(basePPE<0)problems.push('The first projected depreciation assumption may exceed the available net PPE plus capex. Review the assumptions.');
+    return problems;
+  }
+  function calculate(d){
+    const years=Number(d.projectionYears);const rows=[];let prev={revenue:d.revenue,debt:d.loans,equity:d.equity,cash:d.cash,ar:d.receivables,inventory:d.inventory,otherCA:d.otherCA,ppe:d.ppe,ap:d.tradePayables,otherCL:d.otherCL};
+    for(let i=1;i<=years;i++){
+      const revenue=prev.revenue*(1+d.revenueGrowth/100);
+      const cogs=revenue*d.cogsPct/100;const grossProfit=revenue-cogs;const opex=revenue*d.opexPct/100;const depreciation=revenue*d.depreciationPct/100;
+      const capex=revenue*d.capexPct/100;
+      const repayment=Math.min(prev.debt*d.loanRepaymentPct/100,prev.debt+capex*d.newBorrowingCapexPct/100);
+      const newBorrowing=capex*d.newBorrowingCapexPct/100;
+      const debt=prev.debt+newBorrowing-repayment;
+      const financeCost=((prev.debt+debt)/2)*(d.interestRate/100);
+      const ebit=grossProfit-opex-depreciation;const pbt=ebit-financeCost;const tax=Math.max(0,pbt)*d.taxRate/100;const netProfit=pbt-tax;
+      const ar=revenue*d.receivableDays/365;const inventory=cogs*d.inventoryDays/365;const otherCA=revenue*d.otherCAPct/100;const ap=cogs*d.payableDays/365;const otherCL=revenue*d.otherCLPct/100;
+      const ppe=prev.ppe+capex-depreciation;
+      const dividends=Math.max(0,netProfit)*d.dividendPayoutPct/100;
+      const cfo=netProfit+depreciation-(ar-prev.ar)-(inventory-prev.inventory)-(otherCA-prev.otherCA)+(ap-prev.ap)+(otherCL-prev.otherCL);
+      const cfi=-capex;const cff=newBorrowing-repayment-dividends;const netCash=cfo+cfi+cff;const cash=prev.cash+netCash;const equity=prev.equity+netProfit-dividends;
+      const totalCA=cash+ar+inventory+otherCA;const totalAssets=totalCA+ppe;const totalLiabilities=ap+otherCL+debt;const totalLE=totalLiabilities+equity;const balanceDiff=totalAssets-totalLE;
+      const totalCurrentLiabilities=ap+otherCL;const avgEquity=(prev.equity+equity)/2;const avgAssets=(prev.cash+prev.ar+prev.inventory+prev.otherCA+prev.ppe+totalAssets)/2;
+      rows.push({year:`Projection Year ${i}`,revenue,cogs,grossProfit,opex,ebitda:grossProfit-opex,depreciation,ebit,financeCost,pbt,tax,netProfit,cash,ar,inventory,otherCA,totalCA,ppe,totalAssets,ap,otherCL,debt,totalLiabilities,equity,totalLE,balanceDiff,cfo,capex,cfi,newBorrowing,repayment,dividends,cff,netCash,openingCash:prev.cash,receivableChange:ar-prev.ar,inventoryChange:inventory-prev.inventory,otherCAChange:otherCA-prev.otherCA,apChange:ap-prev.ap,otherCLChange:otherCL-prev.otherCL,
+        grossMargin:revenue?grossProfit/revenue:0,operatingMargin:revenue?ebit/revenue:0,netMargin:revenue?netProfit/revenue:0,currentRatio:totalCurrentLiabilities?totalCA/totalCurrentLiabilities:null,debtEquity:equity?debt/equity:null,roe:avgEquity?netProfit/avgEquity:null,assetTurnover:avgAssets?revenue/avgAssets:null});
+      prev={revenue,debt,equity,cash,ar,inventory,otherCA,ppe,ap,otherCL};
+    }
+    return rows;
+  }
+  let currentData=null;
+  function makeTable(title,headers,body){
+    const head=`<h3>${title}</h3><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${body.map(row=>`<tr>${row.map((c,i)=>`<td class="${i>0&&typeof c==='number'&&c<0?'negative':''}">${typeof c==='number'?numFmt(c):escapeHtml(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return `<div class="table-wrap">${head}</div>`;
+  }
+  function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  function statementRows(rows,defs){return defs.map(([label,key])=>[label,...rows.map(r=>r[key])]);}
+  function render(){
+    const {d,rows}=currentData;const years=rows.map(r=>r.year);
+    $('companyHeading').textContent=d.companyName;$('periodHeading').textContent=`${d.industry||'Business'} • Base year ${d.baseYear||'not specified'} • ${rows.length}-year projection • NPR`;
+    $('resultMeta').textContent='Generated in this browser';
+    const last=rows[rows.length-1];$('metrics').innerHTML=[['Year '+rows.length+' revenue',last.revenue],['Year '+rows.length+' net profit',last.netProfit],['Year '+rows.length+' closing cash',last.cash]].map(([l,v])=>`<div class="metric"><div class="label">${l}</div><div class="value">NPR ${numFmt(v)}</div></div>`).join('');
+    $('pnlPanel').innerHTML=makeTable('Projected Profit & Loss',[ 'Particulars',...years],statementRows(rows,[['Revenue','revenue'],['Cost of goods sold','cogs'],['Gross profit','grossProfit'],['Operating expenses','opex'],['EBITDA','ebitda'],['Depreciation','depreciation'],['EBIT','ebit'],['Finance cost','financeCost'],['Profit before tax','pbt'],['Tax expense (assumption-based)','tax'],['Net profit after tax','netProfit']]));
+    $('bsPanel').innerHTML=makeTable('Projected Balance Sheet',[ 'Particulars',...years],statementRows(rows,[['Cash and bank','cash'],['Trade receivables','ar'],['Inventory','inventory'],['Other current assets','otherCA'],['Total current assets','totalCA'],['Net property, plant & equipment','ppe'],['Total assets','totalAssets'],['Trade payables','ap'],['Other current liabilities','otherCL'],['Total interest-bearing loans','debt'],['Total liabilities','totalLiabilities'],['Total equity','equity'],['Total liabilities and equity','totalLE'],['Balance check (should be zero)','balanceDiff']]));
+    $('cfPanel').innerHTML=makeTable('Projected Cash Flow',[ 'Particulars',...years],statementRows(rows,[['Net profit after tax','netProfit'],['Add: Depreciation','depreciation'],['Change in trade receivables','receivableChange'],['Change in inventory','inventoryChange'],['Change in other current assets','otherCAChange'],['Change in trade payables','apChange'],['Change in other current liabilities','otherCLChange'],['Net cash from operating activities','cfo'],['Capital expenditure','capex'],['Net cash used in investing activities','cfi'],['New borrowings','newBorrowing'],['Loan repayments','repayment'],['Dividends','dividends'],['Net cash from financing activities','cff'],['Net change in cash','netCash'],['Opening cash','openingCash'],['Closing cash','cash']]));
+    $('ratiosPanel').innerHTML=makeTable('Financial Ratios',[ 'Ratio',...years],[
+      ['Gross profit margin',...rows.map(r=>pctFmt(r.grossMargin))],['Operating profit margin',...rows.map(r=>pctFmt(r.operatingMargin))],['Net profit margin',...rows.map(r=>pctFmt(r.netMargin))],['Current ratio',...rows.map(r=>r.currentRatio===null?'N/A':r.currentRatio.toFixed(2)+'x')],['Debt-to-equity',...rows.map(r=>r.debtEquity===null?'N/A':r.debtEquity.toFixed(2)+'x')],['Return on equity',...rows.map(r=>r.roe===null?'N/A':pctFmt(r.roe))],['Asset turnover',...rows.map(r=>r.assetTurnover===null?'N/A':r.assetTurnover.toFixed(2)+'x')]
+    ]);
+    const notes=[];
+    if(rows.some(r=>r.cash<0))notes.push('Projected cash becomes negative in at least one year. Consider funding, working-capital or investment assumptions.');
+    if(rows.some(r=>Math.abs(r.balanceDiff)>1))notes.push('A projected balance sheet does not balance. Recheck source figures and assumptions before using this output.');
+    if(d.taxRate===0)notes.push('Tax rate is set to 0%. This is only a placeholder; enter the client-specific rate approved for the projection.');
+    notes.push('Current ratio uses current assets divided by trade payables plus other current liabilities. Total loans are shown separately because current/non-current loan split is not captured.');
+    notes.push('Finance cost is calculated on average opening and closing total debt. All other assumptions are fixed at the annual rates entered.');
+    $('reviewNotes').innerHTML='<strong>Review notes</strong><ul>'+notes.map(n=>`<li>${escapeHtml(n)}</li>`).join('')+'</ul>';
+    $('emptyState').style.display='none';$('results').classList.add('show');
+  }
+  function switchTab(tab){['pnl','bs','cf','ratios'].forEach(k=>{$(k+'Panel').hidden=k!==tab;});document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+  function generate(){
+    const d=collect();const problems=validate(d);
+    if(problems.length){showStatus('inputStatus','Please correct these items: '+problems.join(' '),'error');return;}
+    const rows=calculate(d);
+    if(rows.some(r=>r.ppe<0)){showStatus('inputStatus','Projected net PPE becomes negative. Increase capex or revise depreciation assumptions.','error');return;}
+    currentData={d,rows};render();showStatus('inputStatus','Projection generated. Review all statements, balance checks and assumptions before export.','ok');window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function exportExcel(){
+    if(!currentData||!window.XLSX)return;
+    const {d,rows}=currentData;const wb=XLSX.utils.book_new();
+    const inputRows=[['Field','Value'],...Object.entries(d).map(([k,v])=>[fieldLabels[k]||k,v])];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(inputRows),'Inputs and Assumptions');
+    const defs={
+      'Profit and Loss':[['Revenue','revenue'],['Cost of goods sold','cogs'],['Gross profit','grossProfit'],['Operating expenses','opex'],['EBITDA','ebitda'],['Depreciation','depreciation'],['EBIT','ebit'],['Finance cost','financeCost'],['Profit before tax','pbt'],['Tax expense','tax'],['Net profit after tax','netProfit']],
+      'Balance Sheet':[['Cash and bank','cash'],['Trade receivables','ar'],['Inventory','inventory'],['Other current assets','otherCA'],['Total current assets','totalCA'],['Net PPE','ppe'],['Total assets','totalAssets'],['Trade payables','ap'],['Other current liabilities','otherCL'],['Total loans','debt'],['Total liabilities','totalLiabilities'],['Total equity','equity'],['Total liabilities and equity','totalLE'],['Balance check','balanceDiff']],
+      'Cash Flow':[['Net profit after tax','netProfit'],['Depreciation','depreciation'],['Change in receivables','receivableChange'],['Change in inventory','inventoryChange'],['Change in other current assets','otherCAChange'],['Change in payables','apChange'],['Change in other current liabilities','otherCLChange'],['Net cash from operating activities','cfo'],['Capital expenditure','capex'],['Net cash from investing activities','cfi'],['New borrowings','newBorrowing'],['Loan repayments','repayment'],['Dividends','dividends'],['Net cash from financing activities','cff'],['Net change in cash','netCash'],['Opening cash','openingCash'],['Closing cash','cash']]
+    };
+    Object.entries(defs).forEach(([sheet,items])=>{XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Particulars',...rows.map(r=>r.year)],...statementRows(rows,items)]),sheet);});
+    const ratioRows=[['Ratio',...rows.map(r=>r.year)],['Gross profit margin',...rows.map(r=>r.grossMargin)],['Operating profit margin',...rows.map(r=>r.operatingMargin)],['Net profit margin',...rows.map(r=>r.netMargin)],['Current ratio',...rows.map(r=>r.currentRatio)],['Debt-to-equity',...rows.map(r=>r.debtEquity)],['Return on equity',...rows.map(r=>r.roe)],['Asset turnover',...rows.map(r=>r.assetTurnover)]];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ratioRows),'Financial Ratios');
+    XLSX.writeFile(wb,`${safeName(d.companyName)}_Financial_Projection.xlsx`);
+  }
+  function exportPDF(){
+    if(!currentData)return;
+    if(!window.jspdf||!window.jspdf.jsPDF){showStatus('inputStatus','PDF library did not load. Check your internet connection and refresh.','error');return;}
+    const {d,rows}=currentData;const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a3'});
+    const years=rows.map(r=>r.year);let y=15;
+    doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('FINANCIAL PROJECTION REPORT',14,y);y+=8;
+    doc.setFontSize(12);doc.text(String(d.companyName).slice(0,100),14,y);y+=6;
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`Industry: ${d.industry||'Not specified'}   |   Base year: ${d.baseYear||'Not specified'}   |   Projection: ${rows.length} years   |   Currency: NPR`,14,y);y+=5;
+    doc.setTextColor(165,40,40);doc.setFont('helvetica','bold');doc.text('DRAFT – FOR REVIEW; NOT AN AUDIT OPINION OR GUARANTEE OF FUTURE RESULTS',14,y);doc.setTextColor(0,0,0);y+=8;
+    const addTable=(title,defs)=>{
+      if(y>170){doc.addPage();y=15;}
+      doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(title,14,y);y+=3;
+      const body=defs.map(([label,key])=>[label,...rows.map(r=>numFmt(r[key]))]);
+      doc.autoTable({startY:y,head:[['Particulars',...years]],body,theme:'grid',styles:{fontSize:8,cellPadding:2.2,overflow:'linebreak'},headStyles:{fillColor:[12,45,72]},columnStyles:{0:{cellWidth:54}},margin:{left:14,right:14}});
+      y=doc.lastAutoTable.finalY+10;
+    };
+    addTable('Projected Profit & Loss',[['Revenue','revenue'],['Cost of goods sold','cogs'],['Gross profit','grossProfit'],['Operating expenses','opex'],['EBITDA','ebitda'],['Depreciation','depreciation'],['EBIT','ebit'],['Finance cost','financeCost'],['Profit before tax','pbt'],['Tax expense','tax'],['Net profit after tax','netProfit']]);
+    addTable('Projected Balance Sheet',[['Cash and bank','cash'],['Trade receivables','ar'],['Inventory','inventory'],['Other current assets','otherCA'],['Total current assets','totalCA'],['Net PPE','ppe'],['Total assets','totalAssets'],['Trade payables','ap'],['Other current liabilities','otherCL'],['Total loans','debt'],['Total liabilities','totalLiabilities'],['Total equity','equity'],['Total liabilities and equity','totalLE'],['Balance check','balanceDiff']]);
+    addTable('Projected Cash Flow',[['Net profit after tax','netProfit'],['Depreciation','depreciation'],['Change in receivables','receivableChange'],['Change in inventory','inventoryChange'],['Change in other current assets','otherCAChange'],['Change in payables','apChange'],['Change in other current liabilities','otherCLChange'],['Net cash from operating activities','cfo'],['Capital expenditure','capex'],['Net cash from investing activities','cfi'],['New borrowings','newBorrowing'],['Loan repayments','repayment'],['Dividends','dividends'],['Net cash from financing activities','cff'],['Net change in cash','netCash'],['Opening cash','openingCash'],['Closing cash','cash']]);
+    if(y>170){doc.addPage();y=15;}doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Financial Ratios',14,y);y+=3;
+    const ratioBody=[['Gross profit margin',...rows.map(r=>pctFmt(r.grossMargin))],['Operating profit margin',...rows.map(r=>pctFmt(r.operatingMargin))],['Net profit margin',...rows.map(r=>pctFmt(r.netMargin))],['Current ratio',...rows.map(r=>r.currentRatio===null?'N/A':r.currentRatio.toFixed(2)+'x')],['Debt-to-equity',...rows.map(r=>r.debtEquity===null?'N/A':r.debtEquity.toFixed(2)+'x')],['Return on equity',...rows.map(r=>r.roe===null?'N/A':pctFmt(r.roe))],['Asset turnover',...rows.map(r=>r.assetTurnover===null?'N/A':r.assetTurnover.toFixed(2)+'x')]];
+    doc.autoTable({startY:y,head:[['Ratio',...years]],body:ratioBody,theme:'grid',styles:{fontSize:8,cellPadding:2.2},headStyles:{fillColor:[12,45,72]},columnStyles:{0:{cellWidth:54}},margin:{left:14,right:14}});
+    doc.addPage();doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Projection assumptions and review notes',14,16);doc.setFont('helvetica','normal');doc.setFontSize(9);
+    const assumptions=[['Annual revenue growth',d.revenueGrowth+'%'],['COGS / revenue',d.cogsPct+'%'],['Operating expenses / revenue',d.opexPct+'%'],['Depreciation / revenue',d.depreciationPct+'%'],['Interest rate',d.interestRate+'%'],['Tax rate used',d.taxRate+'%'],['Capital expenditure / revenue',d.capexPct+'%'],['Receivable / inventory / payable days',`${d.receivableDays} / ${d.inventoryDays} / ${d.payableDays}`],['Other current assets / revenue',d.otherCAPct+'%'],['Other current liabilities / revenue',d.otherCLPct+'%'],['Debt repayment / opening debt',d.loanRepaymentPct+'%'],['New borrowing / capex',d.newBorrowingCapexPct+'%'],['Dividend payout',d.dividendPayoutPct+'%']];
+    doc.autoTable({startY:21,head:[['Assumption','Value']],body:assumptions,theme:'grid',styles:{fontSize:9},headStyles:{fillColor:[12,45,72]},columnStyles:{0:{cellWidth:85}},margin:{left:14,right:14}});
+    const warnings=['This report is generated from client inputs and assumptions supplied by the user.','It is not an audit, assurance, valuation, credit approval or guarantee of future performance.','The model assumes annual tax expense equals cash tax paid; tax timing differences are not modelled.','Loans are treated as one total balance; the current/non-current split is not modelled.','Review applicable accounting standards, tax laws, loan terms, working-capital drivers and all assumptions before issuing.'];
+    let yy=doc.lastAutoTable.finalY+10;doc.setFont('helvetica','bold');doc.text('Important limitations',14,yy);yy+=6;doc.setFont('helvetica','normal');warnings.forEach(w=>{const lines=doc.splitTextToSize('• '+w,360);doc.text(lines,14,yy);yy+=lines.length*4.5;});
+    doc.save(`${safeName(d.companyName)}_Financial_Projection.pdf`);
+  }
+  function safeName(s){return String(s||'ATS_Client').normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60)||'ATS_Client';}
+  // Start clean; the demo data is optional and clearly labelled.
+  updateBalanceStatus();
+})();
+</script>
+</body>
+</html>
