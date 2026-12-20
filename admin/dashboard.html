@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Staff Dashboard</title>
+<style>
+:root {
+  --navy:#102b50;
+  --blue:#1674c8;
+  --bg:#f3f6fb;
+  --text:#24364b;
+  --muted:#718096;
+  --border:#e4eaf2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand {display:flex;align-items:center;gap:12px}
+.brand img {width:45px;height:45px;object-fit:contain;background:white;border-radius:8px}
+.brand h2 {margin:0;font-size:21px}
+.brand p {margin:4px 0 0;color:#c5d8ed;font-size:12px}
+.header-label {font-size:13px;color:#d7e7f8}
+main {max-width:1150px;margin:35px auto;padding:0 20px}
+.welcome h1 {margin:0 0 8px;font-size:28px;color:var(--navy)}
+.welcome p {color:var(--muted);margin:0}
+.section-title {margin:32px 0 16px;font-size:18px;color:var(--navy)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:23px;
+  box-shadow:0 3px 12px rgba(20,45,75,.04);
+}
+.card .symbol {
+  width:45px;height:45px;border-radius:11px;
+  display:grid;place-items:center;
+  background:#eaf3ff;font-size:23px;
+}
+.card h3 {margin:17px 0 8px;color:var(--navy)}
+.card p {font-size:14px;line-height:1.6;color:var(--muted);min-height:44px}
+.action {
+  display:inline-block;margin-top:10px;
+  background:var(--blue);color:white;
+  padding:10px 16px;border-radius:7px;
+  text-decoration:none;font-size:13px;font-weight:bold;
+}
+.action:hover {background:var(--navy)}
+.status {
+  display:inline-block;margin-top:5px;
+  background:#fff3d9;color:#91600a;
+  padding:5px 9px;border-radius:20px;font-size:11px;
+}
+.notice {
+  margin-top:25px;padding:17px 20px;
+  background:#eaf3ff;border-left:4px solid var(--blue);
+  border-radius:7px;font-size:13px;line-height:1.6;
+}
+footer {text-align:center;padding:30px;color:var(--muted);font-size:12px}
+@media(max-width:600px) {
+  header {padding:15px 5%}
+  .header-label {display:none}
+  main {margin-top:25px}
+  .welcome h1 {font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="/ats-logo.png" alt="ATS Logo">
+    <div>
+      <h2>A.T.S. Consulting</h2>
+      <p>Internal Staff Dashboard</p>
+    </div>
+  </div>
+  <div class="header-label">ATS Advisors and Consultants Pvt. Ltd.</div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>Welcome to ATS Dashboard</h1>
+    <p>Manage accounting, financial projection and OCR compliance services from one place.</p>
+  </section>
+
+  <h2 class="section-title">Financial Tools</h2>
+  <section class="grid">
+    <div class="card">
+      <div class="symbol">📊</div>
+      <h3>Financial Projection</h3>
+      <p>Prepare financial projections and supporting reports using the ATS projection generator.</p>
+      <a class="action" href="/admin/projection/">Open Generator →</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">OCR AI Compliance System</h2>
+  <section class="grid">
+    <div class="card">
+      <div class="symbol">🏢</div>
+      <h3>Company Creation</h3>
+      <p>Prepare company registration information, documents and verification checklists.</p>
+      <span class="status">Under Development</span>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📋</div>
+      <h3>Share Lagat Generator</h3>
+      <p>Prepare shareholder details, share allocations and ownership calculations.</p>
+      <span class="status">Under Development</span>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🤖</div>
+      <h3>AI Document Verification</h3>
+      <p>Check entered information, identify missing details and flag possible inconsistencies.</p>
+      <span class="status">Under Development</span>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📁</div>
+      <h3>Document Management</h3>
+      <p>Organize generated documents and compliance case files for staff review.</p>
+      <span class="status">Under Development</span>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Internal use:</strong> This is the ATS staff dashboard interface.
+    OCR compliance modules are not operational yet. Documents must be checked
+    by ATS staff before manual submission to the official OCR portal.
+  </div>
+</main>
+
+<footer>
+  © 2026 A.T.S. Consulting | ATS Advisors and Consultants Pvt. Ltd.
+</footer>
+
+</body>
+</html>
