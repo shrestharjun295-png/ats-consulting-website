@@ -1,210 +1,74 @@
-<title>ATS Office Management</title>
-<meta name="claude:search" content="ATS Office Management: an office manager for an accounting firm. Keep client records, assign work and track progress, with compliance tracking for VAT, TDS, OCR, tax clearance and loan renewals, plus deadline, pending and completed-work dashboards in a colourful navy, blue and gold layout. Also works as a practice management or task tracker.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f2f5fb;--card:#ffffff;--ink:#0f1e3d;--mute:#56627a;--line:#d9e0ee;--main:#1d4ed8;--on:#fff;--red:#b3261e;--amber:#8a5a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1326;--card:#131f3a;--ink:#e8eefb;--mute:#a3b0cc;--line:#2a3a60;--main:#7aa2ff;--on:#0b1326;--red:#ff8a80;--amber:#f0bd5a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1326;--card:#131f3a;--ink:#e8eefb;--mute:#a3b0cc;--line:#2a3a60;--main:#7aa2ff;--on:#0b1326;--red:#ff8a80;--amber:#f0bd5a;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:16px}
-h1{font-size:28px;margin:4px 0}h2{font-size:17px;margin:24px 0 8px}
-nav,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav{border-bottom:3px double var(--line);padding-bottom:10px;margin-bottom:14px}
-button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:7px 11px}
-button{cursor:pointer}
-button.on,button.pri{background:var(--main);color:var(--on);border-color:var(--main)}
-:focus-visible{outline:2px solid var(--main);outline-offset:2px}
-.sum{display:flex;gap:28px;flex-wrap:wrap}.sum b{font-size:26px;display:block}
-.rows{background:var(--card);border:1px solid var(--line)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);border-left:3px double var(--line)}
-.row>div{flex:1 1 220px}.row small{display:block;color:var(--mute)}
-.late{border-left-color:var(--red)}.late .due{color:var(--red);font-weight:700}
-.soon{border-left-color:var(--amber)}.soon .due{color:var(--amber);font-weight:700}
-.empty{padding:18px;color:var(--mute)}
-dialog{width:min(440px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
-label{display:block;margin-bottom:8px}label>*{display:block;width:100%}
-#msg{color:var(--red);min-height:1.2em}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line)}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th:first-child,td:first-child{position:sticky;left:0;background:var(--card)}td small{display:block;color:var(--mute)}td.late{color:var(--red);font-weight:700}td.soon{color:var(--amber);font-weight:700}
-.meter{display:block;height:8px;background:var(--line)}.meter i{display:block;height:100%;background:var(--main)}
-header{background:linear-gradient(120deg,#0b2a5b,#1d4ed8);color:#fff;padding:18px 20px;border-radius:14px;border-bottom:5px solid #f5a524;margin-bottom:14px}header h1{margin:0}header p{margin:2px 0 0;color:#dbe6ff}
-nav{border-bottom:2px solid var(--line)}button,input,select,textarea{border-radius:8px}nav button{border-radius:20px;font-weight:500}
-h2{border-left:5px solid #f5a524;padding-left:10px}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.sum span{background:#1d4ed8;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px #0b2a5b2e}.sum span:nth-child(3){background:#6d3fc4}.sum span:nth-child(4){background:#0e7490}.sum span.r{background:#c02f3c}.sum span.a{background:#9a5300}.sum span.g{background:#0b7a55}
-.rows,.wrap{border-radius:12px;box-shadow:0 2px 10px #0b2a5b14}.rows{overflow:hidden}th,th:first-child{background:#0b2a5b;color:#fff}
-.row{border-left:5px solid var(--main)}.row.late{border-left-color:var(--red)}.row.soon{border-left-color:#f5a524}
-select.sD{background:#d7f5e6;color:#0b5c3b}select.sP{background:#fff0cc;color:#7a4b00}select.sN{background:#e6e9f0;color:#414b63}
-.meter{border-radius:6px;overflow:hidden}.meter i{background:linear-gradient(90deg,#1d4ed8,#14b8a6)}
-header select{display:inline;width:auto;margin-left:8px}
-label>input[type=checkbox]{display:inline;width:auto;margin-right:6px}
-</style>
-<main>
-<header><h1>ATS Office Management</h1>
-<p id="where">Loading…</p><label style="margin:8px 0 0">Fiscal year<select id="fy"><option>2081/82</option><option>2082/83</option><option selected>2083/84</option><option>2084/85</option></select></label></header>
-<nav id="nav"></nav>
-<div id="msg" role="status"></div>
-<div id="view"></div>
-</main>
-<dialog id="dlg"></dialog>
-<script>
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const STATUS=['Not started','In progress','Waiting for client','In review','Done'];
-const data={clients:{},tasks:{}};
-let db=null,dl=null,tab='Overview',q='',filter='Open',who='All',month=null;
-const list=k=>Object.entries(data[k]).map(([id,v])=>({...v,id}));
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const days=d=>Math.round((new Date(d)-new Date(today()))/864e5);
-const cname=id=>data.clients[id]?.name||'Unknown client';
-function keep(){try{localStorage.setItem('register',JSON.stringify(data))}catch(e){}}
-async function save(k,id,v){
-  try{
-    if(db){const r=db.collection(k).doc(id);v?await r.set(v):await r.delete()}
-    if(v)data[k][id]=v;else delete data[k][id];
-    if(!db)keep();
-    $('msg').textContent='';render();return true;
-  }catch(e){$('msg').textContent='Not saved. Check your connection and edit access, then try again.';return false}
-}
-function taskRow(t){
-  const n=days(t.due),done=t.status==='Done';
-  const cls=done?'':n<0?'late':n<=7?'soon':'';
-  const when=done?(t.doneOn?'Done '+esc(t.doneOn):'Done'):n<0?-n+' days overdue':n===0?'Due today':n+' days left';
-  return `<div class="row ${cls}"><div><b>${esc(t.title)}</b><small>${t.priority==='High'?'<b>High priority</b>. ':''}${esc(cname(t.client))}, ${esc(t.staff||'Unassigned')}${t.notes?'. '+esc(t.notes):''}</small></div>
-  <span class="due">${esc(t.due)}<small>${when}</small></span>
-  <select class="s${done?'D':'P'}" data-status="${esc(t.id)}" aria-label="Status">${STATUS.map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select>
-  <button data-edit="tasks" data-id="${esc(t.id)}">Edit</button></div>`;
-}
-const box=(rows,none)=>`<div class="rows">${rows.join('')||`<div class="empty">${none}</div>`}</div>`;
-function results(){
-  const has=s=>s.toLowerCase().includes(q.toLowerCase());
-  if(tab==='Compliance')return compTable();
-  if(tab==='Clients')return box(list('clients').filter(c=>has([c.name,c.pan,c.person,c.phone].join(' '))).sort((a,b)=>String(a.name).localeCompare(b.name)).map(c=>`<div class="row"><div><b>${esc(c.name)}</b><small>PAN ${esc(c.pan||'not added')}, ${esc(c.person)} ${esc(c.phone)}</small><small>${esc(c.services)} ${esc(c.notes)}</small></div><span>${list('tasks').filter(t=>t.client===c.id&&t.status!=='Done').length} open</span><button data-edit="clients" data-id="${esc(c.id)}">Edit</button></div>`),'No clients to show. Press “Add client”.');
-  return box(list('tasks').filter(t=>(filter==='All'||(filter==='Open'?t.status!=='Done':t.status===filter))&&has([t.title,cname(t.client),t.staff].join(' '))).sort((a,b)=>String(a.due).localeCompare(b.due)).map(taskRow),'No work to show here.');
-}
-const byStaff=a=>{const o={};a.forEach(t=>{const s=t.staff||'Unassigned';o[s]=(o[s]||0)+1});return o};
-const bars=(o,none)=>{const max=Math.max(1,...Object.values(o));return box(Object.entries(o).map(([k,n])=>`<div class="row"><div>${esc(k)}<span class="meter"><i style="width:${n/max*100}%"></i></span></div><b>${n}</b></div>`),none)};
-const stats=a=>`<div class="sum">${a.map(([n,l])=>`<span class="${/overdue|^late/i.test(l)?'r':/due|pending|waiting/i.test(l)?'a':/completed|on time/i.test(l)?'g':''}"><b>${n}</b>${l}</span>`).join('')}</div>`;
-const stamp=(o,old)=>({...o,doneOn:o.status!=='Done'?'':old.status==='Done'?old.doneOn||'':today()});
-function board(){
-  if(month===null)month=today().slice(0,7);
-  const all=list('tasks').filter(t=>who==='All'||(t.staff||'Unassigned')===who).sort((a,b)=>String(a.due).localeCompare(b.due));
-  const open=all.filter(t=>t.status!=='Done');
-  const names=['All',...new Set(list('tasks').map(t=>t.staff||'Unassigned'))];
-  const h=`<div class="bar" style="margin-bottom:12px"><label style="margin:0">Staff<select id="who">${names.map(s=>`<option ${s===who?'selected':''}>${esc(s)}</option>`).join('')}</select></label>${tab==='Work done'?`<label style="margin:0">Month completed (clear for all)<input type="month" id="month" value="${esc(month)}"></label>`:''}</div>`;
-  if(tab==='Deadlines'){
-    const g=[['Overdue',n=>n<0],['Due today',n=>n===0],['Next 7 days',n=>n>0&&n<=7],['8 to 30 days',n=>n>7&&n<=30],['Later',n=>n>30]].map(([l,f])=>[l,open.filter(t=>f(days(t.due)))]);
-    return h+stats(g.map(([l,a])=>[a.length,l]))+g.map(([l,a])=>`<h2>${l}</h2>`+box(a.map(taskRow),'Nothing here.')).join('');
-  }
-  if(tab==='Pending')return h+stats(STATUS.slice(0,4).map(s=>[open.filter(t=>t.status===s).length,s]))+`<h2>Pending by staff</h2>`+bars(byStaff(open),'Nothing pending.')+`<h2>All pending work</h2>`+box(open.map(taskRow),'Nothing pending.');
-  const done=all.filter(t=>t.status==='Done'&&(!month||String(t.doneOn||'').startsWith(month))).sort((a,b)=>String(b.doneOn||'').localeCompare(a.doneOn||''));
-  const dated=done.filter(t=>t.doneOn),ok=dated.filter(t=>t.doneOn<=t.due).length;
-  return h+stats([[done.length,'Completed'],[ok,'On time'],[dated.length-ok,'Late']])+`<h2>Completed by staff</h2>`+bars(byStaff(done),'No completed work for this period.')+`<h2>Completed work</h2>`+box(done.map(taskRow),'Set a status to Done and it appears here.');
-}
-const ITEMS=[['vatSt','VAT return','vatUpto'],['ocrSt','OCR updated','ocrUpto'],['taxSt','Tax cleared','taxUpto'],['tdsSt','TDS filed','tdsUpto'],['loanSt','Loan renewed','loanDue']];
-let pendingOnly=false;
-const BASE_FY='2083/84';let fy=BASE_FY;
-const yr=c=>fy===BASE_FY?c:(c.years?.[fy]||{});
-const stat=(c,k)=>yr(c)[k]||((k==='loanSt'&&!c.loanDue)||(k==='vatSt'&&c.vat==='No')?'Not needed':'Pending');
-const dateCell=d=>d?`<td class="${days(d)<0?'late':days(d)<=30?'soon':''}">${esc(d)}<small>${days(d)<0?-days(d)+' days past':days(d)+' days left'}</small></td>`:'<td>Not set</td>';
-function compTable(){
-  const rows=list('clients').filter(c=>String(c.name+' '+(c.pan||'')).toLowerCase().includes(q.toLowerCase())&&(!pendingOnly||ITEMS.some(([k])=>stat(c,k)==='Pending'))).sort((a,b)=>String(a.name).localeCompare(b.name));
-  if(!rows.length)return box([],'No clients to show. Add them under Clients.');
-  const login=(u,p)=>`<td>${esc(u||'Not added')}<small>${esc(p)}</small></td>`;
-  return `<div class="wrap"><table><tr>${['Client','VAT registered','IRD login','OCR login',...ITEMS.map(i=>i[1]),'Tax deadline',''].map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(c=>`<tr><td><b>${esc(c.name)}</b><small>PAN ${esc(c.pan)}</small></td><td>${esc(c.vat||'Not set')}</td>${login(c.irdUser,c.irdPass)}${login(c.ocrUser,c.ocrPass)}${ITEMS.map(([k,l,u])=>`<td><select class="s${stat(c,k)[0]}" data-comp="${esc(c.id)}" data-key="${k}" aria-label="${l}">${['Pending','Done','Not needed'].map(s=>`<option ${s===stat(c,k)?'selected':''}>${s}</option>`).join('')}</select><small>${c[u]?(k==='loanSt'?'Due ':'Up to ')+esc(c[u]):''}</small></td>`).join('')}${dateCell(c.taxDue)}<td><button data-edit="clients" data-id="${esc(c.id)}">Edit</button></td></tr>`).join('')}</table></div>`;
-}
-function compliance(){
-  const c=list('clients'),loans=c.filter(x=>x.loanDue&&stat(x,'loanSt')!=='Not needed'&&days(x.loanDue)<=30&&stat(x,'loanSt')!=='Done').length;
-  return stats([...ITEMS.slice(0,4).map(([k,l])=>[c.filter(x=>stat(x,k)==='Pending').length,l+' pending']),[loans,'Loans due in 30 days']])+`<div class="bar" style="margin:12px 0"><input id="q" placeholder="Search client or PAN" value="${esc(q)}"><label style="margin:0"><input type="checkbox" id="po" ${pendingOnly?'checked':''}>Pending only</label></div><div id="res">${compTable()}</div>`;
-}
-function summary(){
-  const cl=list('clients'),n=(k,x)=>cl.filter(c=>c[k]===x).length;
-  return `<h2>Clients</h2>${stats([[cl.length,'Total clients'],[n('vat','Yes'),'VAT registered'],[n('vat','No'),'Not VAT registered'],[n('type','Private Limited'),'Private Limited companies']])}<h2>Filings for FY ${fy}</h2>${stats(ITEMS.slice(0,4).map(([k,l])=>[cl.filter(c=>stat(c,k)==='Pending').length,l+' pending']))}<h2>Work</h2>`;
-}
-function render(){
-  $('nav').innerHTML=['Overview','Compliance','Deadlines','Pending','Work done','Work','Clients','Backup'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t}</button>`).join('');
-  let h='';
-  if(tab==='Overview'){
-    const open=list('tasks').filter(t=>t.status!=='Done').sort((a,b)=>String(a.due).localeCompare(b.due));
-    const late=open.filter(t=>days(t.due)<0),soon=open.filter(t=>days(t.due)>=0&&days(t.due)<=7);
-    const staff={};open.forEach(t=>{const s=t.staff||'Unassigned';staff[s]=(staff[s]||0)+1});
-    h=`${summary()}${stats([[late.length,'Overdue'],[soon.length,'Due in 7 days'],[open.length,'Open work']])}
-    <h2>Work by status</h2>${bars(Object.fromEntries(STATUS.map(s=>[s,list('tasks').filter(t=>t.status===s).length])),'No work yet.')}
-    <h2>Needs attention</h2>${box([...late,...soon].map(taskRow),'Nothing is overdue or due this week.')}
-    <h2>Open work by staff</h2>${box(Object.entries(staff).map(([s,n])=>`<div class="row"><div>${esc(s)}</div><b>${n}</b></div>`),'No work assigned yet.')}`;
-  }else if(['Deadlines','Pending','Work done'].includes(tab)){
-    h=board();
-  }else if(tab==='Compliance'){
-    h=compliance();
-  }else if(tab==='Backup'){
-    h=`<p>Download a copy every week and keep it somewhere safe.</p><div class="bar">${dl||!window.claude?'<button class="pri" id="exp">Download backup</button>':''}<label style="margin:0">Restore from a backup<input type="file" id="imp" accept=".json"></label></div>`;
-  }else{
-    h=`<div class="bar" style="margin-bottom:10px"><button class="pri" data-edit="${tab==='Work'?'tasks':'clients'}">${tab==='Work'?'Add work':'Add client'}</button><input id="q" placeholder="Search" value="${esc(q)}">${tab==='Work'?`<select id="filter" aria-label="Filter">${['Open','All',...STATUS].map(s=>`<option ${s===filter?'selected':''}>${s}</option>`).join('')}</select>`:''}</div><div id="res">${results()}</div>`;
-  }
-  $('view').innerHTML=h;
-}
-function edit(k,id){
-  if(k==='tasks'&&!list('clients').length){$('msg').textContent='Add a client first, then add work for them.';return}
-  const v=data[k][id]||{};
-  const f=(n,l,type='text')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(v[n])}"></label>`;
-  const sel=(n,l,a)=>`<label>${l}<select name="${n}">${a.map(s=>`<option ${s===v[n]?'selected':''}>${s}</option>`).join('')}</select></label>`;
-  const body=k==='clients'
-    ?f('name','Client or business name')+f('pan','PAN / VAT number')+f('person','Contact person')+f('phone','Phone','tel')+f('services','Services (VAT, audit, bookkeeping)')+f('notes','Notes')+sel('type','Business type',['Not set','Private Limited','Proprietorship','Partnership','Public Limited','NGO / INGO','Individual','Other'])+sel('vat','VAT registered?',['Yes','No'])+f('irdUser','IRD login username')+f('irdPass','Where the IRD password is kept')+f('ocrUser','OCR login username')+f('ocrPass','Where the OCR password is kept')+f('taxDue','Tax deadline','date')+f('vatUpto','VAT return filed up to (month)')+f('ocrUpto','OCR updated up to (fiscal year)')+f('taxUpto','Tax cleared up to (fiscal year)')+f('tdsUpto','TDS filed up to (month)')+f('loanDue','Bank loan renewal date','date')
-    :`<label>Work<input name="title" list="kinds" value="${esc(v.title)}"></label><datalist id="kinds">${['VAT return','TDS return','Income tax return','Audit','Bookkeeping','Company registration / renewal'].map(x=>`<option>${x}</option>`).join('')}</datalist>
-    <label>Client<select name="client">${list('clients').map(c=>`<option value="${esc(c.id)}" ${c.id===v.client?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${f('staff','Assigned to')}${f('due','Deadline (AD)','date')}<label>Priority<select name="priority">${['Normal','High','Low'].map(s=>`<option ${s===v.priority?'selected':''}>${s}</option>`).join('')}</select></label><label>Status<select name="status">${STATUS.map(s=>`<option ${s===v.status?'selected':''}>${s}</option>`).join('')}</select></label>${f('notes','Notes')}`;
-  const d=$('dlg');
-  d.innerHTML=`${body}<p id="err" style="color:var(--red)"></p><div class="bar"><button class="pri" id="ok">Save</button><button id="no">Cancel</button>${id?'<button id="del">Delete</button>':''}</div>`;
-  d.showModal();
-  $('no').onclick=()=>d.close();
-  $('ok').onclick=async()=>{
-    const o={};d.querySelectorAll('[name]').forEach(e=>o[e.name]=e.value.trim());
-    if(k==='clients'?!o.name:!o.title||!o.due){$('err').textContent=k==='clients'?'Enter the client name.':'Enter the work and its deadline.';return}
-    if(await save(k,id||crypto.randomUUID(),k==='tasks'?stamp(o,v):{...v,...o}))d.close();else $('err').textContent='Not saved. Try again.';
-  };
-  if(id)$('del').onclick=async e=>{
-    if(k==='clients'&&list('tasks').some(t=>t.client===id)){$('err').textContent='Delete this client’s work first.';return}
-    if(e.target.textContent==='Delete'){e.target.textContent='Press again to delete';return}
-    if(await save(k,id,null))d.close();
-  };
-}
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;q='';$('msg').textContent='';render()}
-  if(b.dataset.edit)edit(b.dataset.edit,b.dataset.id);
-  if(b.id==='exp'){
-    const file={filename:'office-backup-'+today()+'.json',data:JSON.stringify(data)};
-    try{
-      if(dl)await dl.save(file);else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file.data]));a.download=file.filename;a.click()}
-    }catch(x){$('msg').textContent='Backup was not downloaded.'}
-  }
-});
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('res').innerHTML=results()}});
-document.addEventListener('change',async e=>{
-  const t=e.target;
-  if(t.dataset.status){const {id,...v}={...data.tasks[t.dataset.status],id:0};await save('tasks',t.dataset.status,stamp({...v,status:t.value},v));render()}
-  if(t.dataset.comp){const c=data.clients[t.dataset.comp],p={[t.dataset.key]:t.value};await save('clients',t.dataset.comp,fy===BASE_FY?{...c,...p}:{...c,years:{...c.years,[fy]:{...c.years?.[fy],...p}}});render()}
-  if(t.id==='fy'){fy=t.value;render()}
-  if(t.id==='po'){pendingOnly=t.checked;render()}
-  if(t.id==='who'){who=t.value;render()}
-  if(t.id==='month'){month=t.value;render()}
-  if(t.id==='filter'){filter=t.value;render()}
-  if(t.id==='imp'&&t.files[0]){
-    try{
-      const j=JSON.parse(await t.files[0].text());let n=0;
-      if(!j.clients||!j.tasks)throw 0;
-      for(const k of ['clients','tasks'])for(const [id,v] of Object.entries(j[k])){if(!await save(k,id,v))return;n++}
-      $('msg').textContent='Restored '+n+' records.';
-    }catch(x){$('msg').textContent='That file is not an ATS Office Management backup.'}
-  }
-});
-(async()=>{
-  try{db=await window.claude?.use('db')||null;dl=await window.claude?.use('downloads')||null}catch(e){}
-  if(db){
-    for(const k of ['clients','tasks'])db.collection(k).onSnapshot(s=>{data[k]={};s.docs.forEach(d=>data[k][d.id]={...d.data()});render()},()=>{$('msg').textContent='Could not load saved records. Reload the page.'});
-    $('where').textContent='Records are saved online with this page.';
-  }else{
-    try{Object.assign(data,JSON.parse(localStorage.getItem('register'))||{})}catch(e){}
-    $('where').textContent='Records are saved in this browser only. Download backups.';
-  }
-  render();
-})();
-</script>
+BEGIN;
+
+-- Replace the profile policy so only admins can update profiles.
+DROP POLICY IF EXISTS profiles_update_self_or_admin
+ON public.profiles;
+
+CREATE POLICY profiles_admin_update
+ON public.profiles
+FOR UPDATE
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+
+-- Allow staff to update progress only on their assigned tasks.
+CREATE OR REPLACE FUNCTION public.staff_update_task_progress(
+    target_task uuid,
+    new_status text
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+    IF NOT public.is_active_user() THEN
+        RAISE EXCEPTION 'Active account required';
+    END IF;
+
+    IF new_status NOT IN (
+        'Not started',
+        'In progress',
+        'Waiting for client',
+        'In review',
+        'Done'
+    ) THEN
+        RAISE EXCEPTION 'Invalid task status';
+    END IF;
+
+    IF NOT public.is_admin()
+       AND NOT EXISTS (
+           SELECT 1
+           FROM public.task_assignees
+           WHERE task_id = target_task
+             AND staff_id = auth.uid()
+       ) THEN
+        RAISE EXCEPTION 'You are not assigned to this task';
+    END IF;
+
+    UPDATE public.tasks
+    SET workflow_status = new_status,
+        status = CASE
+            WHEN new_status = 'Done'
+                THEN 'completed'::public.task_status
+            WHEN new_status = 'In progress'
+                THEN 'running'::public.task_status
+            ELSE 'pending'::public.task_status
+        END,
+        updated_at = now()
+    WHERE id = target_task;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Task not found';
+    END IF;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.staff_update_task_progress(uuid, text)
+FROM PUBLIC;
+
+GRANT EXECUTE ON FUNCTION public.staff_update_task_progress(uuid, text)
+TO authenticated;
+
+COMMIT;
