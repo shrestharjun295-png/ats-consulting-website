@@ -1,0 +1,19 @@
+
+backend:
+  name: github
+  repo: shrestharjun295-png/ats-consulting-website
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "library"
+    label: "Library Articles"
+    folder: "library"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
