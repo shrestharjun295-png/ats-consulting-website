@@ -15,7 +15,7 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
 #loginView{min-height:100vh;display:grid;place-items:center;padding:20px}
 .login-card{background:white;width:min(420px,100%);padding:30px;border-radius:16px;box-shadow:0 10px 35px #18395b18}
 .brand{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.5px}.sub{color:var(--muted);margin:5px 0 24px}
-#app{display:none}.top{background:var(--navy);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#app{display:block}.top{background:var(--navy);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .top strong{font-size:19px}.top small{display:block;color:#c6d8eb}.wrap{max-width:1200px;margin:auto;padding:22px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav button{background:#e3edf8;color:var(--navy)}.nav button.active{background:var(--navy);color:white}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
@@ -49,7 +49,7 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
   </div>
 </section>
 
-<div id="app">
+<div id="app" class="hidden">
   <header class="top">
     <div><strong>ATS Office Management</strong><small id="signedInAs">Admin dashboard</small></div>
     <button class="secondary" id="logoutBtn">Log out</button>
