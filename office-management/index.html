@@ -32,6 +32,23 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
 .footer-note{font-size:12px;color:var(--muted);margin-top:18px}
 @media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:14px}.top{padding:14px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+body{font-family:Inter,Arial,sans-serif}
+.top{background:linear-gradient(120deg,#0b1f3d,#1674c8);position:sticky;top:0;z-index:4}
+.card,.panel{border-radius:16px;box-shadow:0 6px 22px #102b5012}
+.card{border-top:4px solid var(--blue);transition:.2s}.card:hover{transform:translateY(-3px)}
+button:hover{filter:brightness(1.08)}tbody tr:hover{background:#1674c80d}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters>*{width:auto;flex:1;min-width:150px}
+.bar{height:10px;border-radius:9px;background:linear-gradient(90deg,#1674c8,#22b8a7)}
+#board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow:auto}
+.col{background:var(--bg);border-radius:12px;padding:8px}.tk{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.link{background:none;color:var(--blue);padding:0;text-align:left}
+@media(min-width:900px){#app{padding-left:210px}.nav{position:fixed;left:0;top:0;bottom:0;width:210px;flex-direction:column;background:#0b1f3d;padding:80px 12px;z-index:3;margin:0}.nav button{background:none;color:#c6d8eb;text-align:left}.nav button.active{background:var(--blue);color:#fff}.top{margin-left:0}}
+body.dark{--bg:#0d1520;--white:#16212f;--text:#dce6f2;--navy:#163a66;--line:#27364a;--muted:#93a4b8}
+body.dark :is(.card,.panel,.modal,.login-card,input,select,textarea){background:var(--white);color:var(--text)}
+body.dark :is(.metric,.panel h2,label,.brand){color:#8cc4ff}
+.cv{position:relative;height:230px}.card{cursor:pointer}.hit{display:block;width:100%;text-align:left;margin-top:6px}
 </style>
 </head>
 <body>
@@ -52,7 +69,7 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
 <div id="app" class="hidden">
   <header class="top">
     <div><strong>ATS Office Management</strong><small id="signedInAs">Admin dashboard</small></div>
-    <button class="secondary" id="logoutBtn">Log out</button>
+    <span><button class="secondary" id="findBtn">🔍 Ctrl+K</button> <button class="secondary" id="bellBtn">🔔</button> <button class="secondary" id="themeBtn">🌓 Theme</button> <button class="secondary" id="logoutBtn">Log out</button></span>
   </header>
   <main class="wrap">
     <nav class="nav">
@@ -67,7 +84,13 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
         <div class="card"><div class="muted">Total tasks</div><div class="metric" id="mTasks">0</div></div>
         <div class="card"><div class="muted">Pending / in progress</div><div class="metric" id="mPending">0</div></div>
         <div class="card"><div class="muted">Completed</div><div class="metric" id="mDone">0</div></div>
+        <div class="card"><div class="muted">VAT registered clients</div><div class="metric" id="mVat">0</div></div>
+        <div class="card"><div class="muted">Private Limited</div><div class="metric" id="mPvt">0</div></div>
+        <div class="card"><div class="muted">Overdue tasks</div><div class="metric" id="mOverdue">0</div></div>
+        <div class="card"><div class="muted">Tax / Loan due (30 days)</div><div class="metric" id="mDue">0</div></div>
       </div>
+      <div class="panel"><h2>Client tax &amp; loan dates</h2><div id="dueList" class="muted"></div></div>
+      <select id="range" style="width:auto;margin-bottom:10px"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select><div class="grid"><div class="panel"><h2>Client growth</h2><div class="cv"><canvas id="gC"></canvas></div></div><div class="panel"><h2>Task status</h2><div class="cv"><canvas id="sC"></canvas></div></div><div class="panel"><h2>Monthly work</h2><div class="cv"><canvas id="mC"></canvas></div></div><div class="panel"><h2>Service distribution</h2><div class="cv"><canvas id="vC"></canvas></div></div></div>
       <div class="panel"><h2>Upcoming deadlines</h2><div id="upcomingList" class="muted">No upcoming deadlines.</div></div>
       <div class="panel"><div class="toolbar"><h2 style="margin:0">Recent work</h2><button class="secondary" id="refreshBtn">Refresh data</button></div><div id="recentList" class="muted">Loading...</div></div>
     </section>
@@ -75,18 +98,21 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
       <div class="panel">
         <div class="toolbar"><h2 style="margin:0">Client records</h2><button id="addClientBtn">+ Add client</button></div>
         <input id="clientSearch" placeholder="Search by client name, PAN, phone or service">
-        <div class="table-wrap"><table><thead><tr><th>Client</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Actions</th></tr></thead><tbody id="clientRows"></tbody></table></div>
+        <div class="filters"><select id="clientFilter"><option value="">All clients</option><option value="vat">VAT registered</option><option value="pvt">Private Limited</option><option value="due">Due within 30 days / overdue</option></select><select id="clientSort"><option value="name">Sort: Name</option><option value="new">Sort: Newest</option><option value="due">Sort: Tax due</option></select><button class="secondary" id="csvClients">Export Excel (CSV)</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Client</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Actions</th></tr></thead><tbody id="clientRows"></tbody></table></div><div id="pager" class="toolbar"></div>
       </div>
     </section>
     <section id="tasksTab" class="hidden">
       <div class="panel">
         <div class="toolbar"><h2 style="margin:0">Tasks & work tracking</h2><button id="addTaskBtn">+ Add task</button></div>
         <input id="taskSearch" placeholder="Search tasks or client">
-        <div class="table-wrap"><table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+        <div class="filters"><select id="fStatus"><option value="">All status</option><option value="open">Open</option><option value="overdue">Overdue</option><option value="Not started">Not started</option><option value="In progress">In progress</option><option value="Waiting for client">Waiting for client</option><option value="In review">In review</option><option value="Done">Done</option></select><select id="fPriority"><option value="">All priority</option><option value="high">High</option><option value="medium">Normal</option><option value="low">Low</option></select><button class="secondary" id="viewBtn">Board view</button><button class="secondary" id="csvTasks">Export Excel (CSV)</button></div>
+        <div id="board" class="hidden"></div>
+        <div class="table-wrap" id="taskTable"><table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
       </div>
     </section>
     <section id="backupTab" class="hidden">
-      <div class="panel"><h2>Data backup</h2><p>Download a JSON copy of the client and task records currently loaded from Supabase.</p><button id="exportBtn">Download backup</button><p class="footer-note">This is an export copy only. It does not replace your Supabase database backup.</p></div>
+      <div class="panel"><h2>Data backup</h2><p>Download a JSON copy of the client and task records currently loaded from Supabase.</p><button id="exportBtn">Download backup</button><p id="lastBackup" class="muted"></p><p class="footer-note">This is an export copy only. It does not replace your Supabase database backup.</p></div>
     </section>
     <div id="appMessage" class="muted"></div>
   </main>
@@ -138,6 +164,9 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
   </form>
 </div></div>
 
+<div class="modal-back" id="viewModal"><div class="modal"><div class="modal-head"><h2 id="viewTitle"></h2><button class="secondary" data-close="viewModal">Close</button></div><div id="viewBody"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://bruyoolphfzexpwbfrvc.supabase.co";
@@ -172,7 +201,18 @@ async function loadData(){
   clients=cr.data||[];tasks=tr.data||[];
   renderAll();$("appMessage").textContent="Data synced with ATS cloud database.";
 }
+function localDay(add=0){const d=new Date();d.setDate(d.getDate()+add);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function renderExtra(){
+  const now=localDay(),limit=localDay(30);
+  $("mVat").textContent=clients.filter(c=>{const v=(c.vat||"").trim();return v&&!/^(no|non|n\/a|na$|-|छैन)/i.test(v);}).length;
+  $("mPvt").textContent=clients.filter(c=>/pvt|private/i.test(c.business_type||"")).length;
+  $("mOverdue").textContent=tasks.filter(t=>t.deadline&&t.deadline<now&&statusOf(t)!=="Done").length;
+  const dues=clients.flatMap(c=>[["Tax",c.tax_due],["Loan",c.loan_due]].filter(([,d])=>d&&d<=limit).map(([k,d])=>({k,d,n:c.name}))).sort((a,b)=>a.d.localeCompare(b.d));
+  $("mDue").textContent=dues.filter(x=>x.d>=now).length;
+  $("dueList").innerHTML=dues.map(x=>`<p><b>${esc(x.n)}</b> — ${x.k} <span class="status">${dateText(x.d)}</span>${x.d<now?' <span class="error">Overdue</span>':""}</p>`).join("")||"No dates due in the next 30 days.";
+}
 function renderAll(){
+  renderExtra();
   $("mClients").textContent=clients.length;$("mTasks").textContent=tasks.length;
   $("mPending").textContent=tasks.filter(t=>statusOf(t)!=="Done").length;
   $("mDone").textContent=tasks.filter(t=>statusOf(t)==="Done").length;
@@ -182,16 +222,42 @@ function renderAll(){
   renderClients();renderTasks();fillClientOptions();
 }
 function clientName(id){return clients.find(c=>c.id===id)?.name||"—";}
+const STAGES=["Not started","In progress","Waiting for client","In review","Done"];
+let board=false;
+const isVat=c=>{const v=(c.vat||"").trim();return !!v&&!/^(no|non|n\/a|na$|-|छैन)/i.test(v);};
+const isPvt=c=>/pvt|private/i.test(c.business_type||"");
+const isDue=c=>[c.tax_due,c.loan_due].some(d=>d&&d<=localDay(30));
+const late=t=>t.deadline&&t.deadline<localDay()&&statusOf(t)!=="Done";
+function filteredClients(){
+ const q=$("clientSearch").value.toLowerCase(),f=$("clientFilter").value;
+ return clients.filter(c=>[c.name,c.pan,c.phone,c.services].join(" ").toLowerCase().includes(q)&&(!f||{vat:isVat,pvt:isPvt,due:isDue}[f](c)));
+}
 function renderClients(){
- const q=$("clientSearch").value.toLowerCase();
- const rows=clients.filter(c=>[c.name,c.pan,c.phone,c.services].join(" ").toLowerCase().includes(q));
- $("clientRows").innerHTML=rows.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.email||"")}</span></td><td>${esc(c.pan||"—")}<br><span class="muted">${esc(c.business_type||"")}</span></td><td>${esc(c.person||"")}<br>${esc(c.phone||"")}</td><td>${esc(c.services||"—")}</td><td><div class="actions"><button class="secondary" onclick="editClient('${c.id}')">Edit</button><button class="danger" onclick="deleteClient('${c.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">No client records found.</td></tr>';
+ const k=$("clientSort").value,all=filteredClients().slice().sort((a,b)=>k==="new"?(b.created_at||"").localeCompare(a.created_at||""):k==="due"?(a.tax_due||"9").localeCompare(b.tax_due||"9"):(a.name||"").localeCompare(b.name||""));
+ const pages=Math.max(1,Math.ceil(all.length/25));page=Math.min(page,pages-1);
+ $("pager").innerHTML=`<button class="secondary" onclick="turn(-1)" ${page?"":"disabled"}>← Prev</button><span class="muted">${all.length} clients · page ${page+1}/${pages}</span><button class="secondary" onclick="turn(1)" ${page<pages-1?"":"disabled"}>Next →</button>`;
+ $("clientRows").innerHTML=all.slice(page*25,page*25+25).map(c=>`<tr><td><button class="link" onclick="viewClient('${c.id}')">${esc(c.name)}</button><br><span class="muted">${esc(c.email||"")}</span></td><td>${esc(c.pan||"—")}<br><span class="muted">${esc(c.business_type||"")}</span></td><td>${esc(c.person||"")}<br>${esc(c.phone||"")}</td><td>${esc(c.services||"—")}</td><td><div class="actions"><button class="secondary" onclick="editClient('${c.id}')">Edit</button><button class="danger" onclick="deleteClient('${c.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">No client records found.</td></tr>';
+}
+window.viewClient=id=>{
+ const c=clients.find(x=>String(x.id)===String(id));if(!c)return;setClientForm(c);
+ $("viewTitle").textContent=c.name;
+ const info=[...document.querySelectorAll("#clientForm .field")].map(f=>{const v=f.querySelector("input,textarea").value;return v?`<div><label>${esc(f.querySelector("label").textContent.replace(" *",""))}</label>${esc(v)}</div>`:"";}).join("");
+ const work=tasks.filter(t=>t.client_id===c.id).map(t=>`<p>${esc(t.title)} <span class="status">${esc(statusOf(t))}</span></p>`).join("")||"No tasks.";
+ $("viewBody").innerHTML=`<div class="grid">${info}</div><h3>Work</h3>${work}`;openModal("viewModal");
+};
+function filteredTasks(){
+ const q=$("taskSearch").value.toLowerCase(),s=$("fStatus").value,p=$("fPriority").value;
+ return tasks.filter(t=>(t.title+" "+clientName(t.client_id)+" "+(t.notes||"")).toLowerCase().includes(q)&&(!s||(s==="open"?statusOf(t)!=="Done":s==="overdue"?late(t):statusOf(t)===s))&&(!p||(t.priority||"medium")===p));
 }
 function renderTasks(){
- const q=$("taskSearch").value.toLowerCase();
- const rows=tasks.filter(t=>(t.title+" "+clientName(t.client_id)+" "+(t.notes||"")).toLowerCase().includes(q));
- $("taskRows").innerHTML=rows.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||"")}</span></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}</td><td>${priorityText(t.priority)}</td><td><span class="status">${esc(statusOf(t))}</span></td><td><div class="actions"><button class="secondary" onclick="editTask('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6">No tasks found.</td></tr>';
+ const rows=filteredTasks();
+ show("board",board);show("taskTable",!board);
+ $("taskRows").innerHTML=rows.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||"")}</span></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}${late(t)?'<br><span class="error">Overdue</span>':""}</td><td>${priorityText(t.priority)}</td><td><span class="status">${esc(statusOf(t))}</span></td><td><div class="actions">${statusOf(t)!=="Done"?`<button onclick="moveTask('${t.id}','Done')">✓ Done</button>`:""}<button class="secondary" onclick="editTask('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6">No tasks found.</td></tr>';
+ $("board").innerHTML=STAGES.map(s=>{const l=rows.filter(t=>statusOf(t)===s);return `<div class="col"><b>${s} (${l.length})</b>${l.map(t=>`<div class="tk"><b>${esc(t.title)}</b><div class="muted">${esc(clientName(t.client_id))} · ${dateText(t.deadline)}</div><select onchange="moveTask('${t.id}',this.value)">${STAGES.map(x=>`<option${x===s?" selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>`;}).join("");
 }
+window.moveTask=async(id,s)=>{const {error}=await db.from("tasks").update({workflow_status:s,status:statusEnum(s),updated_at:new Date().toISOString()}).eq("id",id);if(error){alert(error.message);return;}await loadData();};
+function downloadFile(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function csv(name,head,rows){const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};downloadFile(name+"-"+localDay()+".csv","\ufeff"+[head,...rows].map(r=>r.map(cell).join(",")).join("\n"),"text/csv");}
 function fillClientOptions(selected=""){
  $("tClient").innerHTML='<option value="">No client selected</option>'+clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
  $("tClient").value=selected;
@@ -229,7 +295,10 @@ $("refreshBtn").onclick=()=>loadData().catch(e=>{$("appMessage").textContent=e.m
 $("clientForm").addEventListener("submit",async e=>{
  e.preventDefault();$("saveClientBtn").disabled=true;msg("clientMessage","Saving...",false);
  const payload={name:$("cName").value.trim(),pan:$("cPan").value,person:$("cPerson").value,phone:$("cPhone").value,email:$("cEmail").value,address:$("cAddress").value,business_type:$("cType").value,services:$("cServices").value,vat:$("cVat").value,ird_user:$("cIrdUser").value,ird_credential_note:$("cIrdNote").value,ocr_user:$("cOcrUser").value,ocr_credential_note:$("cOcrNote").value,tax_due:$("cTaxDue").value||null,loan_due:$("cLoanDue").value||null,vat_upto:$("cVatUpto").value,ocr_upto:$("cOcrUpto").value,tax_upto:$("cTaxUpto").value,tds_upto:$("cTdsUpto").value,notes:$("cNotes").value,updated_at:new Date().toISOString()};
- const id=$("clientId").value;const result=id?await db.from("clients").update(payload).eq("id",id):await db.from("clients").insert({...payload,created_by:currentUser.id});
+ const id=$("clientId").value;
+ const dup=payload.pan.trim()&&clients.find(c=>(c.pan||"").trim()===payload.pan.trim()&&String(c.id)!==id);
+ if(dup){msg("clientMessage","This PAN already belongs to "+dup.name);$("saveClientBtn").disabled=false;return;}
+ const result=id?await db.from("clients").update(payload).eq("id",id):await db.from("clients").insert({...payload,created_by:currentUser.id});
  if(result.error)msg("clientMessage",result.error.message);else{closeModal("clientModal");await loadData();}
  $("saveClientBtn").disabled=false;
 });
@@ -244,7 +313,54 @@ $("taskForm").addEventListener("submit",async e=>{
 $("exportBtn").onclick=()=>{
  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),clients,tasks},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ATS-office-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);
+ try{localStorage.setItem("atsBackup",new Date().toLocaleString());}catch(e){}showBackup();
 };
+function showBackup(){let v;try{v=localStorage.getItem("atsBackup");}catch(e){}$("lastBackup").textContent="Last backup on this computer: "+(v||"never");}
+showBackup();
+$("clientFilter").onchange=renderClients;$("fStatus").onchange=$("fPriority").onchange=renderTasks;
+$("viewBtn").onclick=()=>{board=!board;$("viewBtn").textContent=board?"Table view":"Board view";renderTasks();};
+$("csvClients").onclick=()=>csv("clients",["Name","PAN","Type","Contact","Phone","Email","Services","VAT","Tax due","Loan due"],filteredClients().map(c=>[c.name,c.pan,c.business_type,c.person,c.phone,c.email,c.services,c.vat,c.tax_due,c.loan_due]));
+$("csvTasks").onclick=()=>csv("tasks",["Task","Client","Deadline","Priority","Status","Notes"],filteredTasks().map(t=>[t.title,clientName(t.client_id),t.deadline,priorityText(t.priority),statusOf(t),t.notes]));
+$("themeBtn").onclick=()=>{const d=document.body.classList.toggle("dark");try{localStorage.setItem("atsDark",d?"1":"");}catch(e){}};
+try{if(localStorage.getItem("atsDark"))document.body.classList.add("dark");}catch(e){}
+let page=0;const graphs={};
+window.turn=n=>{page+=n;renderClients();};
+function draw(id,type,labels,sets){if(!window.Chart)return;graphs[id]?.destroy();const has=sets.some(x=>x.data.some(Boolean));$(id).parentNode.dataset.empty=has?"":"1";graphs[id]=new Chart($(id),{type,data:{labels:has?labels:["No data"],datasets:has?sets:[{data:[type==="doughnut"?1:0],backgroundColor:"#ccd7e3",label:"No data"}]},options:{maintainAspectRatio:false}});}
+const monthOf=d=>{if(!d)return"";const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
+function charts(){
+ const n=+$("range").value,now=new Date(),m=[...Array(n)].map((_,i)=>monthOf(new Date(now.getFullYear(),now.getMonth()-n+1+i,1)));
+ const count=(list,key)=>m.map(x=>list.filter(r=>monthOf(r[key])===x).length);
+ draw("gC","line",m,[{label:"New clients",data:count(clients,"created_at"),borderColor:"#1674c8",tension:.3}]);
+ draw("mC","bar",m,[{label:"Created",data:count(tasks,"created_at"),backgroundColor:"#1674c8"},{label:"Completed (by last update)",data:count(tasks.filter(t=>statusOf(t)==="Done"),"updated_at"),backgroundColor:"#22b8a7"}]);
+ draw("sC","doughnut",STAGES,[{data:STAGES.map(x=>tasks.filter(t=>statusOf(t)===x).length),backgroundColor:["#94a3b8","#1674c8","#f59e0b","#8b5cf6","#16a34a"]}]);
+ const sv={VAT:/vat/i,Tax:/tax/i,Bookkeeping:/book|account/i,TDS:/tds/i,OCR:/ocr/i};
+ const d=Object.values(sv).map(r=>clients.filter(c=>r.test(c.services||"")).length);
+ d.push(clients.filter(c=>c.services&&!Object.values(sv).some(r=>r.test(c.services))).length);
+ draw("vC","bar",[...Object.keys(sv),"Other"],[{label:"Clients",data:d,backgroundColor:"#1674c8"}]);
+}
+function alerts(){
+ const t=tasks.filter(t=>t.deadline&&t.deadline<=localDay(7)&&statusOf(t)!=="Done").map(t=>({k:"t"+t.id+t.deadline,d:t.deadline,x:"Task: "+t.title}));
+ const c=clients.flatMap(c=>[["Tax",c.tax_due],["Loan",c.loan_due]].filter(([,d])=>d&&d<=localDay(30)).map(([n,d])=>({k:n+c.id+d,d,x:n+" due: "+c.name})));
+ return [...t,...c].sort((a,b)=>a.d.localeCompare(b.d));
+}
+const seen=()=>{try{return JSON.parse(localStorage.getItem("atsRead"))||[];}catch(e){return[];}};
+function bell(){const r=seen(),n=alerts().filter(a=>!r.includes(a.k)).length;$("bellBtn").textContent="🔔 "+n;}
+function popup(title,html){$("viewTitle").textContent=title;$("viewBody").innerHTML=html;openModal("viewModal");}
+$("bellBtn").onclick=()=>{const r=seen();popup("Notifications",alerts().map(a=>`<p${r.includes(a.k)?' class="muted"':""}>${r.includes(a.k)?"":"● "}${esc(a.x)} — ${dateText(a.d)}${a.d<localDay()?' <span class="error">Overdue</span>':""}</p>`).join("")||"Nothing due.");try{localStorage.setItem("atsRead",JSON.stringify(alerts().map(a=>a.k)));}catch(e){}bell();};
+function find(){
+ popup("Search",'<input id="gq" placeholder="Client, PAN, phone, service or task"><div id="gr"></div>');
+ $("gq").oninput=()=>{const q=$("gq").value.trim().toLowerCase(),has=a=>a.join(" ").toLowerCase().includes(q);
+  const c=q?clients.filter(c=>has([c.name,c.pan,c.phone,c.services])).slice(0,8):[],t=q?tasks.filter(t=>has([t.title,t.notes,clientName(t.client_id),t.deadline])).slice(0,8):[];
+  $("gr").innerHTML=(c.length?"<h3>Clients</h3>":"")+c.map(c=>`<button class="secondary hit" onclick="viewClient('${c.id}')">${esc(c.name)}</button>`).join("")+(t.length?"<h3>Tasks</h3>":"")+t.map(t=>`<button class="secondary hit" onclick="closeModal('viewModal');editTask('${t.id}')">${esc(t.title)}</button>`).join("");};
+ $("gq").focus();
+}
+$("findBtn").onclick=find;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&currentUser){e.preventDefault();find();}if(e.key==="Escape")["viewModal","clientModal","taskModal"].forEach(closeModal);});
+const baseAll=renderAll;renderAll=function(){baseAll();charts();bell();};
+$("range").onchange=charts;
+$("clientSearch").oninput=$("clientFilter").onchange=$("clientSort").onchange=()=>{page=0;renderClients();};
+function go(tab,id,val){document.querySelector(`.nav button[data-tab="${tab}"]`).click();if(id){$(id).value=val;page=0;tab==="tasks"?renderTasks():renderClients();}}
+[["mClients","clients","clientFilter",""],["mTasks","tasks","fStatus",""],["mPending","tasks","fStatus","open"],["mDone","tasks","fStatus","Done"],["mOverdue","tasks","fStatus","overdue"],["mVat","clients","clientFilter","vat"],["mPvt","clients","clientFilter","pvt"],["mDue","clients","clientFilter","due"]].forEach(([m,...a])=>$(m).parentNode.onclick=()=>go(...a));
 async function start(){
  const {data,error}=await db.auth.getSession();
  if(error||!data.session){loginView();return;}
