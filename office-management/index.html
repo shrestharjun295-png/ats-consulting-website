@@ -1,610 +1,755 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATS Office Management</title>
-<style>
-:root{--navy:#102b50;--blue:#1674c8;--sky:#eaf4ff;--bg:#f3f6fb;--text:#24364b;--muted:#718096;--line:#e1e8f0;--white:#fff;--red:#b42318;--green:#16804a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:600}
-button.secondary{background:#e8eef5;color:var(--navy)}button.danger{background:#b42318}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7e3;border-radius:8px;background:white;color:var(--text)}
-textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:#40536a}
-.field{margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}
-#loginView{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{background:white;width:min(420px,100%);padding:30px;border-radius:16px;box-shadow:0 10px 35px #18395b18}
-.brand{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.5px}.sub{color:var(--muted);margin:5px 0 24px}
-#app{display:block}.top{background:var(--navy);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top strong{font-size:19px}.top small{display:block;color:#c6d8eb}.wrap{max-width:1200px;margin:auto;padding:22px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav button{background:#e3edf8;color:var(--navy)}.nav button.active{background:var(--navy);color:white}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
-.metric{font-size:28px;font-weight:800;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
-.panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-.toolbar input{max-width:320px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--muted)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:12px}
-.status{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf2f7;font-size:12px}
-.hidden{display:none!important}.error{color:var(--red);font-size:13px;margin-top:10px}.success{color:var(--green);font-size:13px;margin-top:10px}
-.modal-back{position:fixed;inset:0;background:#102b5070;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}
-.modal{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:14px;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.footer-note{font-size:12px;color:var(--muted);margin-top:18px}
-@media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:14px}.top{padding:14px}}
-</style>
-/* ===== ATS PREMIUM DASHBOARD UPGRADE ===== */
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243d">
+  <title>ATS Office Management</title>
+  <style>
+    :root {
+      --navy:#10243d;
+      --navy-2:#193754;
+      --blue:#2868a6;
+      --blue-soft:#eaf2fb;
+      --page:#f4f6fa;
+      --surface:#ffffff;
+      --text:#1e2c3d;
+      --muted:#718096;
+      --line:#e5eaf0;
+      --green:#16845b;
+      --green-soft:#e8f6ef;
+      --amber:#b7791f;
+      --amber-soft:#fff5df;
+      --red:#bd3e42;
+      --red-soft:#fff0f0;
+      --purple:#7057b8;
+      --purple-soft:#f1edfb;
+      --shadow:0 8px 24px rgba(16,36,61,.055);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--page);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    .muted{color:var(--muted)}
+    .small{font-size:12px}
+    .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase;color:#8da0b4}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-size:12px;font-weight:750;transition:.18s ease}
+    .btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn-outline{background:#fff;color:var(--navy);border-color:var(--line)}
+    .btn-soft{background:var(--blue-soft);color:var(--blue)}
+    .btn-danger{background:var(--red-soft);color:var(--red)}
+    .icon-btn{width:38px;height:38px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy)}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce3eb;border-radius:10px;background:#fff;color:var(--text);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#75a6d5;box-shadow:0 0 0 3px rgba(40,104,166,.11)}
+    label{display:block;margin:0 0 6px;color:#46576c;font-size:12px;font-weight:750}
+    textarea{min-height:90px;resize:vertical}
+    .field{margin-bottom:14px;min-width:0}
+    .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+    .field-full{grid-column:1/-1}
+    .alert{padding:11px 13px;border-radius:10px;font-size:12px;margin-top:12px}
+    .alert-error{background:var(--red-soft);color:var(--red)}
+    .alert-success{background:var(--green-soft);color:var(--green)}
 
-.dashboard-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  margin-bottom:22px;
-}
+    /* Login */
+    #loginView{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#dce9f7 0,transparent 32%),linear-gradient(135deg,#f4f7fb,#eaf0f7)}
+    .login-card{width:min(430px,100%);padding:34px;background:#fff;border:1px solid #e7edf4;border-radius:22px;box-shadow:0 24px 65px rgba(16,36,61,.12)}
+    .brand-mark{display:flex;align-items:center;gap:11px;margin-bottom:27px;color:var(--navy);font-size:19px;font-weight:850;letter-spacing:.2px}
+    .brand-box{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--navy);color:#fff;font-size:17px;letter-spacing:-.8px}
+    .login-card h1{margin:0;font-size:27px;letter-spacing:-.8px;color:var(--navy)}
+    .login-card .intro{margin:7px 0 24px;color:var(--muted);font-size:13px}
+    .login-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:#8795a5;font-size:11px;text-align:center}
 
-.dashboard-heading h1 {
-  margin:0;
-  font-size:27px;
-  color:var(--navy);
-  letter-spacing:-.5px;
-}
+    /* App shell */
+    #app{min-height:100vh}
+    .app-shell{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+    .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 15px;background:var(--navy);color:#d7e1ed;overflow-y:auto}
+    .side-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 22px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:18px}
+    .side-brand .brand-box{width:39px;height:39px;background:#fff;color:var(--navy);border-radius:11px}
+    .side-brand strong{display:block;color:#fff;font-size:13px;letter-spacing:.35px}
+    .side-brand small{display:block;margin-top:2px;color:#9eb0c5;font-size:9px;letter-spacing:1.1px}
+    .side-label{padding:13px 10px 7px;color:#8298b0;font-size:9px;font-weight:850;letter-spacing:1.35px;text-transform:uppercase}
+    .nav-list{display:grid;gap:5px}
+    .nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#c3d0df;text-align:left;font-size:12px;font-weight:650;transition:.15s}
+    .nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+    .nav-btn.active{background:#294966;color:#fff;box-shadow:inset 3px 0 #82b9ea}
+    .nav-icon{width:20px;text-align:center;font-size:16px}
+    .side-bottom{margin-top:auto;padding:16px 10px 3px;border-top:1px solid rgba(255,255,255,.12);color:#8fa3b9;font-size:10px}
+    .main-area{min-width:0}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:#fff;border-bottom:1px solid var(--line)}
+    .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .crumb{font-size:12px;color:var(--muted)}
+    .topbar-right{display:flex;align-items:center;gap:12px}
+    .top-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:#fff;color:#53667d}
+    .user-chip{display:flex;align-items:center;gap:9px;padding-left:12px;border-left:1px solid var(--line)}
+    .avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e8f0fa;color:var(--blue);font-size:11px;font-weight:850}
+    .user-name{font-size:11px;font-weight:800;color:var(--navy)}
+    .user-role{font-size:10px;color:var(--muted)}
+    .mobile-menu{display:none}
+    .content{width:min(1450px,100%);margin:0 auto;padding:28px 30px 45px}
+    .page{display:none}
+    .page.active{display:block}
+    .page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+    .page-heading h1{margin:0;color:var(--navy);font-size:25px;letter-spacing:-.8px}
+    .page-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
+    .heading-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .date-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e2eaf3;border-radius:10px;background:#fff;color:#566a81;font-size:11px;font-weight:750}
 
-.dashboard-heading p {
-  margin:5px 0 0;
-  color:var(--muted);
-}
+    /* Dashboard */
+    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}
+    .stat-card{position:relative;min-width:0;padding:18px 19px 17px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+    .stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .stat-label{color:#748398;font-size:11px;font-weight:750}
+    .stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:var(--blue-soft);color:var(--blue);font-size:16px}
+    .stat-card.green .stat-icon{background:var(--green-soft);color:var(--green)}
+    .stat-card.amber .stat-icon{background:var(--amber-soft);color:var(--amber)}
+    .stat-card.red .stat-icon{background:var(--red-soft);color:var(--red)}
+    .stat-card.purple .stat-icon{background:var(--purple-soft);color:var(--purple)}
+    .stat-value{margin-top:13px;color:var(--navy);font-size:31px;font-weight:850;letter-spacing:-1px;line-height:1.1}
+    .stat-foot{margin-top:7px;color:#94a0ae;font-size:10px}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:16px;margin-bottom:16px}
+    .panel{min-width:0;padding:19px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow)}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+    .panel-title{margin:0;color:var(--navy);font-size:14px;font-weight:850}
+    .panel-subtitle{margin:4px 0 0;color:#8794a4;font-size:10px}
+    .progress-row{margin:15px 0}
+    .progress-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;color:#526276;font-size:11px}
+    .progress-info strong{color:var(--navy);font-size:11px}
+    .progress-track{height:8px;border-radius:20px;background:#edf1f5;overflow:hidden}
+    .progress-fill{height:100%;border-radius:20px;transition:width .25s ease}
+    .fill-blue{background:#347db9}.fill-green{background:#22966b}.fill-amber{background:#e3a13b}.fill-red{background:#d75a5a}.fill-purple{background:#8065c2}
+    .deadline-list{display:grid}
+    .deadline-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef1f5}
+    .deadline-item:last-child{border-bottom:0}
+    .deadline-main{min-width:0}
+    .deadline-title{overflow:hidden;color:#29394c;font-size:11px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+    .deadline-client{margin-top:3px;color:#8794a4;font-size:10px}
+    .deadline-badge{flex-shrink:0;padding:5px 8px;border-radius:20px;background:#edf4fb;color:#316c9d;font-size:9px;font-weight:850;white-space:nowrap}
+    .deadline-badge.overdue{background:var(--red-soft);color:var(--red)}
+    .deadline-badge.today{background:var(--amber-soft);color:var(--amber)}
+    .empty-state{padding:18px 8px;color:#94a0ad;font-size:11px;text-align:center}
+    .table-wrap{width:100%;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:620px}
+    th{padding:11px 10px;border-bottom:1px solid var(--line);color:#8794a4;text-align:left;font-size:9px;font-weight:850;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}
+    td{padding:12px 10px;border-bottom:1px solid #eef1f5;color:#425267;text-align:left;font-size:11px;vertical-align:middle}
+    tbody tr:last-child td{border-bottom:0}
+    .table-primary{color:var(--navy);font-weight:800}
+    .table-secondary{margin-top:3px;color:#8b98a7;font-size:10px}
+    .status-pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#eef2f6;color:#617184;font-size:9px;font-weight:800;white-space:nowrap}
+    .status-pill.done{background:var(--green-soft);color:var(--green)}
+    .status-pill.running{background:var(--blue-soft);color:var(--blue)}
+    .status-pill.waiting{background:var(--amber-soft);color:var(--amber)}
+    .status-pill.review{background:var(--purple-soft);color:var(--purple)}
+    .status-pill.overdue{background:var(--red-soft);color:var(--red)}
 
-.dashboard-date {
-  background:#eaf4ff;
-  color:#102b50;
-  padding:9px 14px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:700;
-}
+    /* Lists and forms */
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+    .toolbar-left{display:flex;align-items:center;gap:9px;flex:1;flex-wrap:wrap}
+    .search{max-width:340px;min-width:190px}
+    .filter-select{max-width:170px}
+    .action-group{display:flex;gap:6px;flex-wrap:wrap}
+    .action-group .btn{padding:7px 9px;font-size:10px}
+    .record-count{color:#8996a5;font-size:10px}
+    .form-panel{padding:22px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+    .form-section-title{grid-column:1/-1;margin:7px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--navy);font-size:12px;font-weight:850}
+    .modal-backdrop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,25,43,.55)}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(760px,100%);max-height:92vh;overflow:auto;padding:23px;border:1px solid #e6ebf1;border-radius:17px;background:#fff;box-shadow:0 25px 80px rgba(0,0,0,.2)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .modal-head h2{margin:0;color:var(--navy);font-size:18px}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+    .backup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .backup-card{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .backup-card h3{margin:9px 0 5px;color:var(--navy);font-size:14px}
+    .backup-card p{margin:0 0 14px;color:var(--muted);font-size:11px}
+    .notice{padding:13px 15px;border:1px solid #f2dfb6;border-radius:11px;background:#fff9eb;color:#89631e;font-size:11px;line-height:1.6}
+    .footer{padding:22px 0 8px;color:#9aa5b1;font-size:10px;text-align:center}
 
-.dashboard-stats {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  margin-bottom:20px;
-}
-
-.stat-card {
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-  box-shadow:0 5px 18px rgba(16,43,80,.045);
-  position:relative;
-  overflow:hidden;
-}
-
-.stat-card::after {
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  width:4px;
-  height:100%;
-  background:var(--blue);
-}
-
-.stat-label {
-  color:var(--muted);
-  font-size:13px;
-  font-weight:600;
-}
-
-.stat-value {
-  font-size:32px;
-  font-weight:800;
-  color:var(--navy);
-  margin:9px 0 3px;
-}
-
-.stat-note {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.stat-card.warning::after {background:#e59a18}
-.stat-card.danger::after {background:#d64545}
-.stat-card.success::after {background:#16804a}
-
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:16px;
-  margin-bottom:18px;
-}
-
-.dashboard-panel {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-  min-width:0;
-  box-shadow:0 5px 18px rgba(16,43,80,.035);
-}
-
-.dashboard-panel h2 {
-  margin:0 0 17px;
-  color:var(--navy);
-  font-size:17px;
-}
-
-.dashboard-panel .panel-subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin:-10px 0 17px;
-}
-
-.progress-row {
-  margin-bottom:18px;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:13px;
-  margin-bottom:7px;
-}
-
-.progress-track {
-  width:100%;
-  height:9px;
-  background:#edf1f6;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  border-radius:20px;
-  transition:width .3s ease;
-}
-
-.progress-blue {background:#1674c8}
-.progress-green {background:#16804a}
-.progress-orange {background:#e59a18}
-.progress-red {background:#d64545}
-
-.deadline-item {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.deadline-item:last-child {border-bottom:0}
-
-.deadline-title {
-  font-weight:700;
-  font-size:13px;
-  color:var(--text);
-}
-
-.deadline-client {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.deadline-date {
-  font-size:11px;
-  font-weight:700;
-  white-space:nowrap;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#eaf4ff;
-  color:#1674c8;
-}
-
-.deadline-date.overdue {
-  background:#feecec;
-  color:#b42318;
-}
-
-.deadline-date.today {
-  background:#fff2d8;
-  color:#9a5b00;
-}
-
-.priority-item {
-  display:flex;
-  justify-content:space-between;
-  padding:11px 0;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-
-.priority-item:last-child {border-bottom:0}
-
-.dashboard-empty {
-  color:var(--muted);
-  font-size:13px;
-  padding:15px 0;
-}
-
-.recent-table {
-  width:100%;
-  border-collapse:collapse;
-}
-
-.recent-table td {
-  padding:12px 8px;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-
-.recent-table tr:last-child td {border-bottom:0}
-
-.dashboard-status {
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:20px;
-  background:#edf2f7;
-  font-size:11px;
-  font-weight:700;
-}
-
-@media(max-width:850px) {
-  .dashboard-stats {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .dashboard-grid {
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:480px) {
-  .dashboard-stats {
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-  .stat-card {
-    padding:13px;
-  }
-  .stat-value {
-    font-size:25px;
-  }
-  .dashboard-heading h1 {
-    font-size:22px;
-  }
-}
-
+    @media(max-width:1050px){.app-shell{grid-template-columns:218px minmax(0,1fr)}.content{padding:23px 20px}.topbar{padding:0 20px}.stats-grid{gap:11px}.stat-card{padding:15px}}
+    @media(max-width:760px){.app-shell{grid-template-columns:1fr}.sidebar{position:relative;width:100%;height:auto;padding:12px}.side-brand{padding:4px 5px 12px;margin-bottom:8px}.side-label{display:none}.nav-list{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{width:auto;flex:0 0 auto;padding:9px 11px;white-space:nowrap}.side-bottom{display:none}.topbar{height:60px;padding:0 14px}.content{padding:19px 14px}.dashboard-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-hide{display:none}}
+    @media(max-width:480px){.page-heading h1{font-size:22px}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:25px}.stat-label{font-size:10px}.stat-icon{width:31px;height:31px}.backup-grid,.field-grid,.form-grid{grid-template-columns:1fr}.field-full,.form-section-title{grid-column:auto}.login-card{padding:25px}.user-chip{padding-left:8px}.topbar-right{gap:7px}}
+  </style>
 </head>
 <body>
-<section id="loginView">
-  <div class="login-card">
-    <div class="brand">A.T.S. <span style="color:#1674c8">Consulting</span></div>
-    <div class="sub">Office Management · Admin access</div>
-    <form id="loginForm">
-      <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-      <button id="loginBtn" type="submit" style="width:100%">Sign in</button>
-      <div id="loginMessage" class="error"></div>
-    </form>
-    <div class="footer-note">Authorized ATS administrator access only.</div>
-  </div>
-</section>
-
-<div id="app" class="hidden">
-  <header class="top">
-    <div><strong>ATS Office Management</strong><small id="signedInAs">Admin dashboard</small></div>
-    <button class="secondary" id="logoutBtn">Log out</button>
-  </header>
-  <main class="wrap">
-    <nav class="nav">
-      <button class="active" data-tab="dashboard">Dashboard</button>
-      <button data-tab="clients">Clients</button>
-      <button data-tab="tasks">Tasks & Work</button>
-      <button data-tab="backup">Backup</button>
-    </nav>
-    <section id="dashboardTab">
-      
-<section id="dashboardTab">
-
-  <div class="dashboard-heading">
-    <div>
-      <h1>Good to see you, Admin.</h1>
-      <p>Here is your ATS office overview.</p>
+  <section id="loginView">
+    <div class="login-card">
+      <div class="brand-mark"><div class="brand-box">ATS</div><div>A.T.S. Consulting<div class="eyebrow" style="margin-top:2px">Office Management</div></div></div>
+      <h1>Welcome back</h1>
+      <p class="intro">Sign in to access your office workspace.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Admin email address</label><input id="email" type="email" autocomplete="username" required placeholder="name@company.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
+        <button class="btn" id="loginBtn" type="submit" style="width:100%;padding:12px">Sign in securely</button>
+        <div id="loginMessage" aria-live="polite"></div>
+      </form>
+      <div class="login-foot">Authorized ATS personnel only · Secure workspace</div>
     </div>
-    <div class="dashboard-date" id="dashboardDate">
-      Office Overview
-    </div>
-  </div>
+  </section>
 
-  <!-- MAIN STATISTICS -->
-  <div class="dashboard-stats">
+  <div id="app" class="hidden">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="side-brand"><div class="brand-box">ATS</div><div><strong>ATS CONSULTING</strong><small>OFFICE WORKSPACE</small></div></div>
+        <div class="side-label">Workspace</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-btn active" type="button" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+          <button class="nav-btn" type="button" data-page="clients"><span class="nav-icon">♙</span>Clients</button>
+          <button class="nav-btn" type="button" data-page="tasks"><span class="nav-icon">☷</span>Tasks & Work</button>
+          <button class="nav-btn" type="button" data-page="backup"><span class="nav-icon">▣</span>Backup</button>
+        </nav>
+        <div class="side-label">Coming next</div>
+        <div class="nav-list">
+          <button class="nav-btn" type="button" data-coming="Staff Management"><span class="nav-icon">♧</span>Staff Management</button>
+          <button class="nav-btn" type="button" data-coming="Document Management"><span class="nav-icon">▤</span>Documents</button>
+          <button class="nav-btn" type="button" data-coming="Daily Work Reports"><span class="nav-icon">▥</span>Daily Reports</button>
+          <button class="nav-btn" type="button" data-coming="Notifications"><span class="nav-icon">♢</span>Notifications</button>
+        </div>
+        <div class="side-bottom">ATS Office Management<br>Premium workspace · Phase 1</div>
+      </aside>
 
-    <div class="stat-card">
-      <div class="stat-label">Total Clients</div>
-      <div class="stat-value" id="mClients">0</div>
-      <div class="stat-note">Registered client records</div>
-    </div>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><div><div class="eyebrow">ATS CONSULTING</div><div class="crumb">Office workspace <span style="color:#bdc6d1">/</span> <strong id="currentPageLabel">Dashboard</strong></div></div></div>
+          <div class="topbar-right">
+            <button class="top-icon" id="topRefreshBtn" type="button" title="Refresh data" aria-label="Refresh data">↻</button>
+            <div class="user-chip"><div class="avatar" id="userAvatar">AD</div><div class="mobile-hide"><div class="user-name" id="userName">Administrator</div><div class="user-role">Admin access</div></div></div>
+            <button class="btn btn-outline" id="logoutBtn" type="button">Log out</button>
+          </div>
+        </header>
 
-    <div class="stat-card">
-      <div class="stat-label">Total Tasks</div>
-      <div class="stat-value" id="mTasks">0</div>
-      <div class="stat-note">All recorded office work</div>
-    </div>
+        <main class="content">
+          <!-- DASHBOARD -->
+          <section class="page active" id="dashboardPage">
+            <div class="page-heading">
+              <div><h1>Office Dashboard</h1><p>Welcome back. Here is the latest overview of your office work.</p></div>
+              <div class="heading-actions"><div class="date-chip">▦ <span id="dashboardDate">Today</span></div><button class="btn" type="button" id="dashboardNewTask">＋ Create task</button></div>
+            </div>
 
-    <div class="stat-card warning">
-      <div class="stat-label">Pending / Running</div>
-      <div class="stat-value" id="mPending">0</div>
-      <div class="stat-note">Work not yet completed</div>
-    </div>
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><div class="stat-label">Total clients</div><div class="stat-icon">♙</div></div><div class="stat-value" id="mClients">0</div><div class="stat-foot">Client records in the system</div></article>
+              <article class="stat-card purple"><div class="stat-top"><div class="stat-label">Total tasks</div><div class="stat-icon">☷</div></div><div class="stat-value" id="mTasks">0</div><div class="stat-foot">All recorded office work</div></article>
+              <article class="stat-card amber"><div class="stat-top"><div class="stat-label">Pending / active</div><div class="stat-icon">◷</div></div><div class="stat-value" id="mPending">0</div><div class="stat-foot">Work not yet completed</div></article>
+              <article class="stat-card green"><div class="stat-top"><div class="stat-label">Completed</div><div class="stat-icon">✓</div></div><div class="stat-value" id="mDone">0</div><div class="stat-foot">Successfully completed tasks</div></article>
+              <article class="stat-card red"><div class="stat-top"><div class="stat-label">Overdue tasks</div><div class="stat-icon">!</div></div><div class="stat-value" id="mOverdue">0</div><div class="stat-foot">Deadline has already passed</div></article>
+              <article class="stat-card"><div class="stat-top"><div class="stat-label">Due in next 7 days</div><div class="stat-icon">◷</div></div><div class="stat-value" id="mDueSoon">0</div><div class="stat-foot">Upcoming deadlines</div></article>
+            </div>
 
-    <div class="stat-card success">
-      <div class="stat-label">Completed Tasks</div>
-      <div class="stat-value" id="mDone">0</div>
-      <div class="stat-note">Successfully completed work</div>
-    </div>
+            <div class="dashboard-grid">
+              <section class="panel">
+                <div class="panel-head"><div><h2 class="panel-title">Work progress</h2><p class="panel-subtitle">Current task status distribution</p></div><span class="eyebrow">LIVE DATA</span></div>
+                <div id="statusBreakdown"><div class="empty-state">Loading task statistics…</div></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head"><div><h2 class="panel-title">Task priority</h2><p class="panel-subtitle">Distribution by priority level</p></div></div>
+                <div id="priorityBreakdown"><div class="empty-state">Loading priorities…</div></div>
+              </section>
+            </div>
 
-    <div class="stat-card danger">
-      <div class="stat-label">Overdue Tasks</div>
-      <div class="stat-value" id="mOverdue">0</div>
-      <div class="stat-note">Deadline has passed</div>
-    </div>
+            <div class="dashboard-grid">
+              <section class="panel">
+                <div class="panel-head"><div><h2 class="panel-title">Upcoming & overdue deadlines</h2><p class="panel-subtitle">Important work that needs attention</p></div><button class="btn btn-soft" type="button" data-go="tasks">View tasks →</button></div>
+                <div class="deadline-list" id="upcomingList"><div class="empty-state">Loading deadlines…</div></div>
+              </section>
+              <section class="panel">
+                <div class="panel-head"><div><h2 class="panel-title">Client overview</h2><p class="panel-subtitle">Current client records</p></div><button class="btn btn-soft" type="button" data-go="clients">View clients →</button></div>
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 12px"><div><div class="eyebrow">TOTAL CLIENTS</div><div class="stat-value" id="clientOverviewCount">0</div></div><div class="stat-icon">♙</div></div>
+                <p class="muted" style="font-size:11px;margin:0">Client records currently available in the ATS database.</p>
+              </section>
+            </div>
 
-    <div class="stat-card">
-      <div class="stat-label">Due Within 7 Days</div>
-      <div class="stat-value" id="mDueSoon">0</div>
-      <div class="stat-note">Upcoming task deadlines</div>
-    </div>
+            <section class="panel">
+              <div class="panel-head"><div><h2 class="panel-title">Recent office work</h2><p class="panel-subtitle">Latest task records from your workspace</p></div><button class="btn btn-outline" type="button" id="refreshBtn">↻ Refresh data</button></div>
+              <div class="table-wrap" id="recentList"><div class="empty-state">Loading recent work…</div></div>
+            </section>
+          </section>
 
-  </div>
+          <!-- CLIENTS -->
+          <section class="page" id="clientsPage">
+            <div class="page-heading"><div><h1>Client Management</h1><p>Manage client profiles, contact details and service information.</p></div><button class="btn" type="button" id="addClientBtn">＋ Add client</button></div>
+            <section class="panel">
+              <div class="toolbar"><div class="toolbar-left"><input class="search" id="clientSearch" type="search" placeholder="Search name, PAN, phone or service…"><span class="record-count" id="clientCountLabel">0 clients</span></div></div>
+              <div class="table-wrap"><table><thead><tr><th>Client / Business</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Tax due</th><th>Actions</th></tr></thead><tbody id="clientRows"><tr><td colspan="6" class="muted">Loading clients…</td></tr></tbody></table></div>
+            </section>
+          </section>
 
-  <!-- ANALYTICS -->
-  <div class="dashboard-grid">
+          <!-- TASKS -->
+          <section class="page" id="tasksPage">
+            <div class="page-heading"><div><h1>Tasks & Work</h1><p>Create, track and manage deadlines for office work.</p></div><button class="btn" type="button" id="addTaskBtn">＋ Add task</button></div>
+            <section class="panel">
+              <div class="toolbar"><div class="toolbar-left"><input class="search" id="taskSearch" type="search" placeholder="Search task, client or notes…"><select class="filter-select" id="taskStatusFilter"><option value="">All statuses</option><option value="Not started">Not started</option><option value="In progress">In progress</option><option value="Waiting for client">Waiting for client</option><option value="In review">In review</option><option value="Done">Done</option></select><select class="filter-select" id="taskPriorityFilter"><option value="">All priorities</option><option value="high">High</option><option value="medium">Normal</option><option value="low">Low</option></select></div><span class="record-count" id="taskCountLabel">0 tasks</span></div>
+              <div class="table-wrap"><table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"><tr><td colspan="6" class="muted">Loading tasks…</td></tr></tbody></table></div>
+            </section>
+          </section>
 
-    <div class="dashboard-panel">
-      <h2>Work Progress Overview</h2>
-      <p class="panel-subtitle">
-        Current task status distribution
-      </p>
+          <!-- BACKUP -->
+          <section class="page" id="backupPage">
+            <div class="page-heading"><div><h1>Backup & Export</h1><p>Download a copy of the client and task records currently loaded in this application.</p></div></div>
+            <div class="backup-grid">
+              <article class="backup-card"><div class="stat-icon">⇩</div><h3>Download JSON export</h3><p>Export the client and task records returned by the current Supabase queries into a JSON file.</p><button class="btn" id="exportBtn" type="button">Download JSON</button></article>
+              <article class="backup-card"><div class="stat-icon" style="background:var(--green-soft);color:var(--green)">▤</div><h3>Download CSV reports</h3><p>Download separate spreadsheet-friendly CSV files for client records and tasks.</p><button class="btn btn-outline" id="exportCsvBtn" type="button">Download CSV files</button></article>
+            </div>
+            <div class="notice" style="margin-top:16px"><strong>Important backup note:</strong> These buttons create export copies of records loaded by this page. They are not a complete Supabase database backup and do not include Storage files, Auth users, database policies or schema. Use Supabase's supported database backup/export process and maintain a separate backup of private Storage files. Test restoration before relying on a backup.</div>
+            <div class="panel" style="margin-top:16px"><h2 class="panel-title">Current export scope</h2><p class="muted" style="font-size:11px;margin-bottom:0">Clients: <strong id="backupClientCount">0</strong> records · Tasks: <strong id="backupTaskCount">0</strong> records. Refresh the application before exporting to retrieve the latest records allowed by your account's access policies.</p></div>
+          </section>
 
-      <div id="statusBreakdown">
-        <div class="dashboard-empty">Loading task statistics...</div>
+          <div id="appMessage" class="muted" style="margin-top:14px;font-size:11px" aria-live="polite"></div>
+          <div class="footer">ATS Consulting · Office Management Workspace</div>
+        </main>
       </div>
     </div>
-
-    <div class="dashboard-panel">
-      <h2>Task Priority</h2>
-      <p class="panel-subtitle">
-        Priority distribution of recorded work
-      </p>
-
-      <div id="priorityBreakdown">
-        <div class="dashboard-empty">Loading priorities...</div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- DEADLINES -->
-  <div class="dashboard-panel">
-    <h2>Upcoming & Overdue Deadlines</h2>
-    <p class="panel-subtitle">
-      Keep track of important office deadlines
-    </p>
-
-    <div id="upcomingList">
-      <div class="dashboard-empty">Loading deadlines...</div>
+  <!-- CLIENT MODAL -->
+  <div class="modal-backdrop" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">CLIENT RECORD</div><h2 id="clientModalTitle">Add client</h2></div><button class="icon-btn" type="button" data-close="clientModal" aria-label="Close">✕</button></div>
+      <form id="clientForm">
+        <input type="hidden" id="clientId">
+        <div class="form-grid">
+          <div class="form-section-title">Basic information</div>
+          <div class="field"><label for="cName">Client / Business name *</label><input id="cName" required></div>
+          <div class="field"><label for="cPan">PAN</label><input id="cPan"></div>
+          <div class="field"><label for="cPerson">Contact person</label><input id="cPerson"></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" inputmode="tel"></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email"></div>
+          <div class="field"><label for="cType">Business type</label><input id="cType" placeholder="Private Ltd., proprietorship, etc."></div>
+          <div class="field field-full"><label for="cAddress">Address</label><input id="cAddress"></div>
+          <div class="form-section-title">Services and filing information</div>
+          <div class="field"><label for="cServices">Services</label><input id="cServices" placeholder="VAT, tax, bookkeeping…"></div>
+          <div class="field"><label for="cVat">VAT status / number</label><input id="cVat"></div>
+          <div class="field"><label for="cTaxDue">Tax due date</label><input id="cTaxDue" type="date"></div>
+          <div class="field"><label for="cLoanDue">Loan due date</label><input id="cLoanDue" type="date"></div>
+          <div class="field"><label for="cVatUpto">VAT filed up to</label><input id="cVatUpto"></div>
+          <div class="field"><label for="cOcrUpto">OCR updated up to</label><input id="cOcrUpto"></div>
+          <div class="field"><label for="cTaxUpto">Tax filed up to</label><input id="cTaxUpto"></div>
+          <div class="field"><label for="cTdsUpto">TDS filed up to</label><input id="cTdsUpto"></div>
+          <div class="form-section-title">Portal references and notes</div>
+          <div class="field"><label for="cIrdUser">IRD username</label><input id="cIrdUser"></div>
+          <div class="field"><label for="cOcrUser">OCR username</label><input id="cOcrUser"></div>
+          <div class="field field-full"><label for="cIrdNote">IRD reference note (never enter password)</label><input id="cIrdNote"></div>
+          <div class="field field-full"><label for="cOcrNote">OCR reference note (never enter password)</label><input id="cOcrNote"></div>
+          <div class="field field-full"><label for="cNotes">Notes</label><textarea id="cNotes"></textarea></div>
+        </div>
+        <div id="clientMessage" aria-live="polite"></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button" data-close="clientModal">Cancel</button><button class="btn" id="saveClientBtn" type="submit">Save client</button></div>
+      </form>
     </div>
   </div>
 
-  <!-- RECENT WORK -->
-  <div class="dashboard-panel" style="margin-top:18px">
-
-    <div class="toolbar">
-      <div>
-        <h2 style="margin:0">Recent Office Work</h2>
-        <div class="muted">Latest recorded tasks</div>
-      </div>
-
-      <button class="secondary" id="refreshBtn">
-        Refresh Data
-      </button>
+  <!-- TASK MODAL -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">OFFICE WORK</div><h2 id="taskModalTitle">Add task</h2></div><button class="icon-btn" type="button" data-close="taskModal" aria-label="Close">✕</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-grid">
+          <div class="field field-full"><label for="tTitle">Task title *</label><input id="tTitle" required></div>
+          <div class="field"><label for="tClient">Client</label><select id="tClient"><option value="">No client selected</option></select></div>
+          <div class="field"><label for="tDeadline">Deadline</label><input id="tDeadline" type="date"></div>
+          <div class="field"><label for="tPriority">Priority</label><select id="tPriority"><option value="medium">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
+          <div class="field"><label for="tStatus">Status</label><select id="tStatus"><option>Not started</option><option>In progress</option><option>Waiting for client</option><option>In review</option><option>Done</option></select></div>
+          <div class="field field-full"><label for="tNotes">Work details / notes</label><textarea id="tNotes"></textarea></div>
+        </div>
+        <div id="taskMessage" aria-live="polite"></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button" data-close="taskModal">Cancel</button><button class="btn" id="saveTaskBtn" type="submit">Save task</button></div>
+      </form>
     </div>
+  </div>
 
-    <div id="recentList">
-      <div class="dashboard-empty">Loading recent work...</div>
-    </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // This is the Supabase publishable (client-side) key from the existing ATS app.
+    // Never put a service_role or secret key in this browser file.
+    const SUPABASE_URL = "https://bruyoolphfzexpwbfrvc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk";
 
-  
+    if (!window.supabase?.createClient) {
+      document.getElementById("loginMessage").textContent = "The Supabase library could not load. Check your internet connection and reload.";
+      throw new Error("Supabase JS library unavailable");
+    }
 
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUser = null;
+    let currentProfile = null;
+    let clients = [];
+    let tasks = [];
+    let busy = false;
 
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const show = (id, visible = true) => $(id).classList.toggle("hidden", !visible);
+    const setMessage = (id, text = "", type = "error") => {
+      const el = $(id);
+      el.textContent = text;
+      el.className = text ? `alert ${type === "success" ? "alert-success" : "alert-error"}` : "";
+    };
+    const localDateKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    const dateText = value => value ? new Date(`${value}T00:00:00`).toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"}) : "—";
+    const statusOf = task => {
+      if (task.workflow_status) return task.workflow_status;
+      if (task.status === "completed") return "Done";
+      if (task.status === "running") return "In progress";
+      return "Not started";
+    };
+    const statusEnum = status => status === "Done" ? "completed" : status === "In progress" ? "running" : "pending";
+    const priorityLabel = value => value === "high" ? "High" : value === "low" ? "Low" : "Normal";
+    const clientName = id => clients.find(client => client.id === id)?.name || "—";
+    const isOverdue = task => task.deadline && task.deadline < localDateKey() && statusOf(task) !== "Done";
 
-    </section>
-    <section id="clientsTab" class="hidden">
-      <div class="panel">
-        <div class="toolbar"><h2 style="margin:0">Client records</h2><button id="addClientBtn">+ Add client</button></div>
-        <input id="clientSearch" placeholder="Search by client name, PAN, phone or service">
-        <div class="table-wrap"><table><thead><tr><th>Client</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Actions</th></tr></thead><tbody id="clientRows"></tbody></table></div>
-      </div>
-    </section>
-    <section id="tasksTab" class="hidden">
-      <div class="panel">
-        <div class="toolbar"><h2 style="margin:0">Tasks & work tracking</h2><button id="addTaskBtn">+ Add task</button></div>
-        <input id="taskSearch" placeholder="Search tasks or client">
-        <div class="table-wrap"><table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
-      </div>
-    </section>
-    <section id="backupTab" class="hidden">
-      <div class="panel"><h2>Data backup</h2><p>Download a JSON copy of the client and task records currently loaded from Supabase.</p><button id="exportBtn">Download backup</button><p class="footer-note">This is an export copy only. It does not replace your Supabase database backup.</p></div>
-    </section>
-    <div id="appMessage" class="muted"></div>
-  </main>
-</div>
+    function loginView() { show("loginView", true); show("app", false); }
+    function appView() {
+      show("loginView", false); show("app", true);
+      const name = currentProfile?.full_name || currentProfile?.email || currentUser?.email || "Administrator";
+      $("userName").textContent = name;
+      $("userAvatar").textContent = name.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("") || "AD";
+    }
+    async function verifyAdmin(user) {
+      const { data, error } = await db.from("profiles").select("id,full_name,email,role,is_active").eq("id", user.id).single();
+      if (error) throw error;
+      if (!data || data.role !== "admin" || data.is_active !== true) throw new Error("This account is not an active ATS administrator.");
+      currentUser = user;
+      currentProfile = data;
+    }
+    function setPage(page) {
+      document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `${page}Page`));
+      document.querySelectorAll("[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+      const labels = { dashboard:"Dashboard", clients:"Clients", tasks:"Tasks & Work", backup:"Backup & Export" };
+      $("currentPageLabel").textContent = labels[page] || "Dashboard";
+    }
+    async function loadData() {
+      if (busy) return;
+      busy = true;
+      $("appMessage").textContent = "Syncing records with ATS cloud database…";
+      try {
+        const [clientResult, taskResult] = await Promise.all([
+          db.from("clients").select("*").order("name"),
+          db.from("tasks").select("*").order("created_at", { ascending: false })
+        ]);
+        if (clientResult.error) throw new Error(`Clients: ${clientResult.error.message}`);
+        if (taskResult.error) throw new Error(`Tasks: ${taskResult.error.message}`);
+        clients = clientResult.data || [];
+        tasks = taskResult.data || [];
+        renderAll();
+        $("appMessage").textContent = `Last synced: ${new Date().toLocaleTimeString()}`;
+      } catch (error) {
+        $("appMessage").textContent = `Could not load records: ${error.message}`;
+        console.error("ATS data loading error:", error);
+        throw error;
+      } finally {
+        busy = false;
+      }
+    }
+    function renderAll() {
+      $("mClients").textContent = clients.length;
+      $("mTasks").textContent = tasks.length;
+      $("mPending").textContent = tasks.filter(t => statusOf(t) !== "Done").length;
+      $("mDone").textContent = tasks.filter(t => statusOf(t) === "Done").length;
+      $("clientOverviewCount").textContent = clients.length;
+      $("backupClientCount").textContent = clients.length;
+      $("backupTaskCount").textContent = tasks.length;
+      renderDashboardInsights();
+      renderClients();
+      renderTasks();
+      fillClientOptions();
+    }
+    function renderDashboardInsights() {
+      const today = localDateKey();
+      const next = new Date(); next.setDate(next.getDate() + 7);
+      const nextWeek = localDateKey(next);
+      $("dashboardDate").textContent = new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+      const active = tasks.filter(t => statusOf(t) !== "Done");
+      const overdue = active.filter(t => t.deadline && t.deadline < today);
+      const dueSoon = active.filter(t => t.deadline && t.deadline >= today && t.deadline <= nextWeek);
+      $("mOverdue").textContent = overdue.length;
+      $("mDueSoon").textContent = dueSoon.length;
 
-<div class="modal-back" id="clientModal"><div class="modal">
-  <div class="modal-head"><h2 id="clientModalTitle">Add client</h2><button class="secondary" type="button" data-close="clientModal">Close</button></div>
-  <form id="clientForm">
-    <input type="hidden" id="clientId">
-    <div class="grid">
-      <div class="field"><label>Client / Business name *</label><input id="cName" required></div>
-      <div class="field"><label>PAN</label><input id="cPan"></div>
-      <div class="field"><label>Contact person</label><input id="cPerson"></div>
-      <div class="field"><label>Phone</label><input id="cPhone"></div>
-      <div class="field"><label>Email</label><input id="cEmail" type="email"></div>
-      <div class="field"><label>Business type</label><input id="cType" placeholder="Private Ltd., proprietorship, etc."></div>
-      <div class="field"><label>Services</label><input id="cServices" placeholder="VAT, tax, bookkeeping..."></div>
-      <div class="field"><label>VAT status / number</label><input id="cVat"></div>
-      <div class="field"><label>IRD username</label><input id="cIrdUser"></div>
-      <div class="field"><label>IRD credential note (not password)</label><input id="cIrdNote"></div>
-      <div class="field"><label>OCR username</label><input id="cOcrUser"></div>
-      <div class="field"><label>OCR credential note (not password)</label><input id="cOcrNote"></div>
-      <div class="field"><label>Tax due date</label><input id="cTaxDue" type="date"></div>
-      <div class="field"><label>Loan due date</label><input id="cLoanDue" type="date"></div>
-      <div class="field"><label>VAT filed up to</label><input id="cVatUpto"></div>
-      <div class="field"><label>OCR updated up to</label><input id="cOcrUpto"></div>
-      <div class="field"><label>Tax filed up to</label><input id="cTaxUpto"></div>
-      <div class="field"><label>TDS filed up to</label><input id="cTdsUpto"></div>
-      <div class="field wide"><label>Address</label><input id="cAddress"></div>
-      <div class="field wide"><label>Notes</label><textarea id="cNotes"></textarea></div>
-    </div>
-    <button id="saveClientBtn" type="submit">Save client</button><span id="clientMessage" class="error"></span>
-  </form>
-</div></div>
+      const total = tasks.length;
+      const statusGroups = [
+        { label:"Not started", count:tasks.filter(t=>statusOf(t)==="Not started").length, color:"fill-amber" },
+        { label:"In progress", count:tasks.filter(t=>statusOf(t)==="In progress").length, color:"fill-blue" },
+        { label:"Waiting for client", count:tasks.filter(t=>statusOf(t)==="Waiting for client").length, color:"fill-red" },
+        { label:"In review", count:tasks.filter(t=>statusOf(t)==="In review").length, color:"fill-purple" },
+        { label:"Completed", count:tasks.filter(t=>statusOf(t)==="Done").length, color:"fill-green" }
+      ];
+      $("statusBreakdown").innerHTML = total ? statusGroups.map(item => {
+        const percent = Math.round(item.count / total * 100);
+        return `<div class="progress-row"><div class="progress-info"><span>${esc(item.label)}</span><strong>${item.count} · ${percent}%</strong></div><div class="progress-track"><div class="progress-fill ${item.color}" style="width:${percent}%"></div></div></div>`;
+      }).join("") : '<div class="empty-state">No task records available yet.</div>';
 
-<div class="modal-back" id="taskModal"><div class="modal">
-  <div class="modal-head"><h2 id="taskModalTitle">Add task</h2><button class="secondary" type="button" data-close="taskModal">Close</button></div>
-  <form id="taskForm">
-    <input type="hidden" id="taskId">
-    <div class="grid">
-      <div class="field wide"><label>Task title *</label><input id="tTitle" required></div>
-      <div class="field"><label>Client</label><select id="tClient"><option value="">No client selected</option></select></div>
-      <div class="field"><label>Deadline</label><input id="tDeadline" type="date"></div>
-      <div class="field"><label>Priority</label><select id="tPriority"><option value="medium">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
-      <div class="field"><label>Status</label><select id="tStatus"><option>Not started</option><option>In progress</option><option>Waiting for client</option><option>In review</option><option>Done</option></select></div>
-      <div class="field wide"><label>Notes</label><textarea id="tNotes"></textarea></div>
-    </div>
-    <button id="saveTaskBtn" type="submit">Save task</button><span id="taskMessage" class="error"></span>
-  </form>
-</div></div>
+      const priorityGroups = [
+        { label:"High priority", value:"high", color:"fill-red" },
+        { label:"Normal priority", value:"medium", color:"fill-blue" },
+        { label:"Low priority", value:"low", color:"fill-green" }
+      ];
+      $("priorityBreakdown").innerHTML = priorityGroups.map(item => {
+        const count = tasks.filter(t => (t.priority || "medium") === item.value).length;
+        const percent = total ? Math.round(count / total * 100) : 0;
+        return `<div class="progress-row"><div class="progress-info"><span>${item.label}</span><strong>${count} · ${percent}%</strong></div><div class="progress-track"><div class="progress-fill ${item.color}" style="width:${percent}%"></div></div></div>`;
+      }).join("");
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://bruyoolphfzexpwbfrvc.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let currentUser = null, currentProfile = null, clients = [], tasks = [];
+      const deadlines = active.filter(t => t.deadline).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,8);
+      $("upcomingList").innerHTML = deadlines.length ? deadlines.map(t => {
+        const overdueTask = t.deadline < today;
+        const dueToday = t.deadline === today;
+        const label = overdueTask ? "OVERDUE" : dueToday ? "DUE TODAY" : dateText(t.deadline);
+        const badgeClass = overdueTask ? "overdue" : dueToday ? "today" : "";
+        return `<div class="deadline-item"><div class="deadline-main"><div class="deadline-title">${esc(t.title)}</div><div class="deadline-client">${esc(clientName(t.client_id))}</div></div><span class="deadline-badge ${badgeClass}">${esc(label)}</span></div>`;
+      }).join("") : '<div class="empty-state">No pending deadlines. You are all caught up.</div>';
 
-const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const show = (id,on=true) => $(id).classList.toggle("hidden",!on);
-const msg = (id,text,isError=true) => { $(id).textContent=text; $(id).className=isError?"error":"success"; };
-const dateText = d => d ? new Date(d+"T00:00:00").toLocaleDateString() : "—";
-function statusOf(t){ if(t.workflow_status) return t.workflow_status; return t.status==="completed"?"Done":t.status==="running"?"In progress":"Not started"; }
-function statusEnum(s){return s==="Done"?"completed":s==="In progress"?"running":"pending";}
-function priorityText(p){return p==="high"?"High":p==="low"?"Low":"Normal";}
+      const recent = tasks.slice(0,6);
+      $("recentList").innerHTML = recent.length ? `<table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Status</th></tr></thead><tbody>${recent.map(t=>`<tr><td><div class="table-primary">${esc(t.title)}</div><div class="table-secondary">${esc(t.notes||"")}</div></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}</td><td>${statusPill(t)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty-state">No tasks created yet.</div>';
+    }
+    function statusPill(task) {
+      const status = statusOf(task);
+      const cls = status === "Done" ? "done" : status === "In progress" ? "running" : status === "Waiting for client" ? "waiting" : status === "In review" ? "review" : "";
+      return `<span class="status-pill ${cls}">${esc(status)}</span>`;
+    }
+    function renderClients() {
+      const query = $("clientSearch").value.trim().toLowerCase();
+      const filtered = clients.filter(c => [c.name,c.pan,c.phone,c.services,c.email,c.person,c.business_type].join(" ").toLowerCase().includes(query));
+      $("clientCountLabel").textContent = `${filtered.length} of ${clients.length} clients`;
+      $("clientRows").innerHTML = filtered.length ? filtered.map(c => `<tr>
+        <td><div class="table-primary">${esc(c.name)}</div><div class="table-secondary">${esc(c.email||"")}</div></td>
+        <td>${esc(c.pan||"—")}<div class="table-secondary">${esc(c.business_type||"")}</div></td>
+        <td>${esc(c.person||"—")}<div class="table-secondary">${esc(c.phone||"")}</div></td>
+        <td>${esc(c.services||"—")}</td>
+        <td>${dateText(c.tax_due)}</td>
+        <td><div class="action-group"><button class="btn btn-soft" type="button" data-action="edit-client" data-id="${esc(c.id)}">Edit</button><button class="btn btn-danger" type="button" data-action="delete-client" data-id="${esc(c.id)}">Delete</button></div></td>
+      </tr>`).join("") : '<tr><td colspan="6"><div class="empty-state">No client records found.</div></td></tr>';
+    }
+    function renderTasks() {
+      const query = $("taskSearch").value.trim().toLowerCase();
+      const statusFilter = $("taskStatusFilter").value;
+      const priorityFilter = $("taskPriorityFilter").value;
+      const filtered = tasks.filter(t => {
+        const text = [t.title,clientName(t.client_id),t.notes].join(" ").toLowerCase();
+        return text.includes(query) && (!statusFilter || statusOf(t) === statusFilter) && (!priorityFilter || (t.priority||"medium") === priorityFilter);
+      });
+      $("taskCountLabel").textContent = `${filtered.length} of ${tasks.length} tasks`;
+      $("taskRows").innerHTML = filtered.length ? filtered.map(t => `<tr>
+        <td><div class="table-primary">${esc(t.title)}</div><div class="table-secondary">${esc(t.notes||"")}</div></td>
+        <td>${esc(clientName(t.client_id))}</td>
+        <td>${dateText(t.deadline)}${isOverdue(t)?'<div class="table-secondary" style="color:var(--red);font-weight:800">Overdue</div>':''}</td>
+        <td>${esc(priorityLabel(t.priority))}</td>
+        <td>${statusPill(t)}</td>
+        <td><div class="action-group"><button class="btn btn-soft" type="button" data-action="edit-task" data-id="${esc(t.id)}">Edit</button><button class="btn btn-danger" type="button" data-action="delete-task" data-id="${esc(t.id)}">Delete</button></div></td>
+      </tr>`).join("") : '<tr><td colspan="6"><div class="empty-state">No task records match your search.</div></td></tr>';
+    }
+    function fillClientOptions(selected = "") {
+      $("tClient").innerHTML = '<option value="">No client selected</option>' + clients.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+      $("tClient").value = selected;
+    }
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
+    function resetClientForm() {
+      $("clientForm").reset(); $("clientId").value = ""; $("clientModalTitle").textContent = "Add client"; setMessage("clientMessage");
+    }
+    function resetTaskForm() {
+      $("taskForm").reset(); $("taskId").value = ""; $("taskModalTitle").textContent = "Add task"; $("tPriority").value = "medium"; $("tStatus").value = "Not started"; setMessage("taskMessage");
+    }
+    function setClientForm(client) {
+      const map = {clientId:"id",cName:"name",cPan:"pan",cPerson:"person",cPhone:"phone",cEmail:"email",cType:"business_type",cServices:"services",cVat:"vat",cIrdUser:"ird_user",cIrdNote:"ird_credential_note",cOcrUser:"ocr_user",cOcrNote:"ocr_credential_note",cTaxDue:"tax_due",cLoanDue:"loan_due",cVatUpto:"vat_upto",cOcrUpto:"ocr_upto",cTaxUpto:"tax_upto",cTdsUpto:"tds_upto",cAddress:"address",cNotes:"notes"};
+      Object.entries(map).forEach(([elementId,key]) => { $(elementId).value = client[key] ?? ""; });
+    }
+    function setTaskForm(task) {
+      $("taskId").value = task.id;
+      $("tTitle").value = task.title || "";
+      $("tDeadline").value = task.deadline || "";
+      $("tPriority").value = task.priority || "medium";
+      $("tStatus").value = statusOf(task);
+      $("tNotes").value = task.notes || "";
+      fillClientOptions(task.client_id || "");
+    }
 
-async function verifyAdmin(user){
-  const {data,error}=await db.from("profiles").select("id,full_name,email,role,is_active").eq("id",user.id).single();
-  if(error) throw error;
-  if(data.role!=="admin" || data.is_active!==true) throw new Error("This account is not an active ATS administrator.");
-  currentUser=user; currentProfile=data;
-}
-function loginView(){show("loginView",true);show("app",false);}
-function appView(){show("loginView",false);show("app",true);$("signedInAs").textContent="Signed in: "+(currentProfile.full_name||currentProfile.email);}
-async function loadData(){
-  $("appMessage").textContent="Loading records...";
-  const [cr,tr]=await Promise.all([
-    db.from("clients").select("*").order("name"),
-    db.from("tasks").select("*").order("created_at",{ascending:false})
-  ]);
-  if(cr.error) throw cr.error;if(tr.error) throw tr.error;
-  clients=cr.data||[];tasks=tr.data||[];
-  renderAll();$("appMessage").textContent="Data synced with ATS cloud database.";
-}
-function renderAll(){
-  $("mClients").textContent=clients.length;$("mTasks").textContent=tasks.length;
-  $("mPending").textContent=tasks.filter(t=>statusOf(t)!=="Done").length;
-  $("mDone").textContent=tasks.filter(t=>statusOf(t)==="Done").length;
-  const upcoming=tasks.filter(t=>t.deadline&&statusOf(t)!=="Done").sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,8);
-  $("upcomingList").innerHTML=upcoming.length?upcoming.map(t=>`<p><b>${esc(t.title)}</b> — ${esc(clientName(t.client_id))} <span class="status">${dateText(t.deadline)}</span></p>`).join(""):"No pending deadlines.";
-  $("recentList").innerHTML=tasks.slice(0,6).map(t=>`<p><b>${esc(t.title)}</b> — ${esc(statusOf(t))} <span class="muted">· ${esc(clientName(t.client_id))}</span></p>`).join("")||"No tasks created yet.";
-  renderClients();renderTasks();fillClientOptions();
-}
-function clientName(id){return clients.find(c=>c.id===id)?.name||"—";}
-function renderClients(){
- const q=$("clientSearch").value.toLowerCase();
- const rows=clients.filter(c=>[c.name,c.pan,c.phone,c.services].join(" ").toLowerCase().includes(q));
- $("clientRows").innerHTML=rows.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.email||"")}</span></td><td>${esc(c.pan||"—")}<br><span class="muted">${esc(c.business_type||"")}</span></td><td>${esc(c.person||"")}<br>${esc(c.phone||"")}</td><td>${esc(c.services||"—")}</td><td><div class="actions"><button class="secondary" onclick="editClient('${c.id}')">Edit</button><button class="danger" onclick="deleteClient('${c.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">No client records found.</td></tr>';
-}
-function renderTasks(){
- const q=$("taskSearch").value.toLowerCase();
- const rows=tasks.filter(t=>(t.title+" "+clientName(t.client_id)+" "+(t.notes||"")).toLowerCase().includes(q));
- $("taskRows").innerHTML=rows.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||"")}</span></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}</td><td>${priorityText(t.priority)}</td><td><span class="status">${esc(statusOf(t))}</span></td><td><div class="actions"><button class="secondary" onclick="editTask('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6">No tasks found.</td></tr>';
-}
-function fillClientOptions(selected=""){
- $("tClient").innerHTML='<option value="">No client selected</option>'+clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
- $("tClient").value=selected;
-}
-function openModal(id){$(id).style.display="flex";}
-function closeModal(id){$(id).style.display="none";}
-function resetClientForm(){ $("clientForm").reset();$("clientId").value="";$("clientModalTitle").textContent="Add client";msg("clientMessage",""); }
-function resetTaskForm(){ $("taskForm").reset();$("taskId").value="";$("taskModalTitle").textContent="Add task";$("tPriority").value="medium";msg("taskMessage",""); }
-function setClientForm(c){
- const map={clientId:"id",cName:"name",cPan:"pan",cPerson:"person",cPhone:"phone",cEmail:"email",cType:"business_type",cServices:"services",cVat:"vat",cIrdUser:"ird_user",cIrdNote:"ird_credential_note",cOcrUser:"ocr_user",cOcrNote:"ocr_credential_note",cTaxDue:"tax_due",cLoanDue:"loan_due",cVatUpto:"vat_upto",cOcrUpto:"ocr_upto",cTaxUpto:"tax_upto",cTdsUpto:"tds_upto",cAddress:"address",cNotes:"notes"};
- Object.entries(map).forEach(([id,key])=>$(id).value=c[key]||"");
-}
-window.editClient=id=>{const c=clients.find(x=>x.id===id);if(!c)return;setClientForm(c);$("clientModalTitle").textContent="Edit client";openModal("clientModal");};
-window.deleteClient=async id=>{const c=clients.find(x=>x.id===id);if(!confirm(`Delete client "${c?.name||""}"?`))return;const {error}=await db.from("clients").delete().eq("id",id);if(error){alert(error.message);return;}await loadData();};
-window.editTask=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;resetTaskForm();$("taskId").value=t.id;$("tTitle").value=t.title||"";$("tDeadline").value=t.deadline||"";$("tPriority").value=t.priority||"medium";$("tStatus").value=statusOf(t);$("tNotes").value=t.notes||"";fillClientOptions(t.client_id||"");$("taskModalTitle").textContent="Edit task";openModal("taskModal");};
-window.deleteTask=async id=>{if(!confirm("Delete this task?"))return;const {error}=await db.from("tasks").delete().eq("id",id);if(error){alert(error.message);return;}await loadData();};
+    // Authentication
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("loginBtn");
+      button.disabled = true; button.textContent = "Signing in…";
+      setMessage("loginMessage", "Checking your account…", "success");
+      try {
+        const email = $("email").value.trim().toLowerCase();
+        const password = $("password").value;
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await verifyAdmin(data.user);
+        appView();
+        setPage("dashboard");
+        await loadData();
+        setMessage("loginMessage");
+      } catch (error) {
+        console.error("ATS login error:", error);
+        setMessage("loginMessage", error.message || "Sign in failed. Please check your account.");
+        try { await db.auth.signOut(); } catch (_) {}
+        loginView();
+      } finally {
+        button.disabled = false; button.textContent = "Sign in securely";
+      }
+    });
+    $("logoutBtn").addEventListener("click", async () => {
+      const { error } = await db.auth.signOut();
+      if (error) { alert(`Sign out failed: ${error.message}`); return; }
+      currentUser = null; currentProfile = null; loginView();
+    });
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginBtn").disabled=true;msg("loginMessage","Checking account...",false);
- const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error){msg("loginMessage",error.message);$("loginBtn").disabled=false;return;}
- try{await verifyAdmin(data.user);appView();await loadData();}catch(err){await db.auth.signOut();msg("loginMessage",err.message||"Admin verification failed.");loginView();}
- $("loginBtn").disabled=false;
-});
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;loginView();};
-$("addClientBtn").onclick=()=>{resetClientForm();openModal("clientModal");};
-$("addTaskBtn").onclick=()=>{resetTaskForm();fillClientOptions();openModal("taskModal");};
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
- ["dashboard","clients","tasks","backup"].forEach(t=>show(t+"Tab",t===b.dataset.tab));
-});
-$("clientSearch").oninput=renderClients;$("taskSearch").oninput=renderTasks;
-$("refreshBtn").onclick=()=>loadData().catch(e=>{$("appMessage").textContent=e.message;});
-$("clientForm").addEventListener("submit",async e=>{
- e.preventDefault();$("saveClientBtn").disabled=true;msg("clientMessage","Saving...",false);
- const payload={name:$("cName").value.trim(),pan:$("cPan").value,person:$("cPerson").value,phone:$("cPhone").value,email:$("cEmail").value,address:$("cAddress").value,business_type:$("cType").value,services:$("cServices").value,vat:$("cVat").value,ird_user:$("cIrdUser").value,ird_credential_note:$("cIrdNote").value,ocr_user:$("cOcrUser").value,ocr_credential_note:$("cOcrNote").value,tax_due:$("cTaxDue").value||null,loan_due:$("cLoanDue").value||null,vat_upto:$("cVatUpto").value,ocr_upto:$("cOcrUpto").value,tax_upto:$("cTaxUpto").value,tds_upto:$("cTdsUpto").value,notes:$("cNotes").value,updated_at:new Date().toISOString()};
- const id=$("clientId").value;const result=id?await db.from("clients").update(payload).eq("id",id):await db.from("clients").insert({...payload,created_by:currentUser.id});
- if(result.error)msg("clientMessage",result.error.message);else{closeModal("clientModal");await loadData();}
- $("saveClientBtn").disabled=false;
-});
-$("taskForm").addEventListener("submit",async e=>{
- e.preventDefault();$("saveTaskBtn").disabled=true;msg("taskMessage","Saving...",false);
- const s=$("tStatus").value;
- const payload={title:$("tTitle").value.trim(),client_id:$("tClient").value||null,deadline:$("tDeadline").value||null,priority:$("tPriority").value,workflow_status:s,status:statusEnum(s),notes:$("tNotes").value,updated_at:new Date().toISOString()};
- const id=$("taskId").value;const result=id?await db.from("tasks").update(payload).eq("id",id):await db.from("tasks").insert({...payload,created_by:currentUser.id});
- if(result.error)msg("taskMessage",result.error.message);else{closeModal("taskModal");await loadData();}
- $("saveTaskBtn").disabled=false;
-});
-$("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),clients,tasks},null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ATS-office-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);
-};
-async function start(){
- const {data,error}=await db.auth.getSession();
- if(error||!data.session){loginView();return;}
- try{await verifyAdmin(data.session.user);appView();await loadData();}
- catch(e){await db.auth.signOut();loginView();msg("loginMessage","Please sign in with an active admin account.");}
-}
-db.auth.onAuthStateChange((_event,session)=>{if(!session){loginView();}});
-start();
-</script>
+    // Navigation
+    document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => setPage(button.dataset.page)));
+    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => setPage(button.dataset.go)));
+    document.querySelectorAll("[data-coming]").forEach(button => button.addEventListener("click", () => alert(`${button.dataset.coming} will be developed in the next phase. It is not active yet.`)));
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(backdrop.id); }));
+
+    // Client actions
+    $("addClientBtn").addEventListener("click", () => { resetClientForm(); openModal("clientModal"); });
+    $("clientSearch").addEventListener("input", renderClients);
+    $("clientRows").addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]"); if (!button) return;
+      const client = clients.find(c => c.id === button.dataset.id); if (!client) return;
+      if (button.dataset.action === "edit-client") {
+        resetClientForm(); setClientForm(client); $("clientModalTitle").textContent = "Edit client"; openModal("clientModal");
+      }
+      if (button.dataset.action === "delete-client") {
+        if (!confirm(`Delete client “${client.name}”? This may also affect linked records depending on database rules.`)) return;
+        button.disabled = true;
+        const { error } = await db.from("clients").delete().eq("id", client.id);
+        if (error) { alert(`Could not delete client: ${error.message}`); button.disabled = false; return; }
+        await loadData();
+      }
+    });
+    $("clientForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("saveClientBtn"); button.disabled = true; button.textContent = "Saving…";
+      setMessage("clientMessage", "Saving client record…", "success");
+      const payload = {
+        name:$("cName").value.trim(), pan:$("cPan").value.trim(), person:$("cPerson").value.trim(),
+        phone:$("cPhone").value.trim(), email:$("cEmail").value.trim(), address:$("cAddress").value.trim(),
+        business_type:$("cType").value.trim(), services:$("cServices").value.trim(), vat:$("cVat").value.trim(),
+        ird_user:$("cIrdUser").value.trim(), ird_credential_note:$("cIrdNote").value.trim(),
+        ocr_user:$("cOcrUser").value.trim(), ocr_credential_note:$("cOcrNote").value.trim(),
+        tax_due:$("cTaxDue").value || null, loan_due:$("cLoanDue").value || null,
+        vat_upto:$("cVatUpto").value.trim(), ocr_upto:$("cOcrUpto").value.trim(),
+        tax_upto:$("cTaxUpto").value.trim(), tds_upto:$("cTdsUpto").value.trim(),
+        notes:$("cNotes").value.trim(), updated_at:new Date().toISOString()
+      };
+      try {
+        const id = $("clientId").value;
+        const result = id
+          ? await db.from("clients").update(payload).eq("id", id)
+          : await db.from("clients").insert({...payload, created_by:currentUser.id});
+        if (result.error) throw result.error;
+        closeModal("clientModal");
+        await loadData();
+      } catch (error) {
+        setMessage("clientMessage", error.message || "Could not save client.");
+      } finally {
+        button.disabled = false; button.textContent = "Save client";
+      }
+    });
+
+    // Task actions
+    $("addTaskBtn").addEventListener("click", () => { resetTaskForm(); fillClientOptions(); openModal("taskModal"); });
+    $("dashboardNewTask").addEventListener("click", () => { resetTaskForm(); fillClientOptions(); openModal("taskModal"); });
+    $("taskSearch").addEventListener("input", renderTasks);
+    $("taskStatusFilter").addEventListener("change", renderTasks);
+    $("taskPriorityFilter").addEventListener("change", renderTasks);
+    $("taskRows").addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]"); if (!button) return;
+      const task = tasks.find(t => t.id === button.dataset.id); if (!task) return;
+      if (button.dataset.action === "edit-task") {
+        resetTaskForm(); setTaskForm(task); $("taskModalTitle").textContent = "Edit task"; openModal("taskModal");
+      }
+      if (button.dataset.action === "delete-task") {
+        if (!confirm(`Delete task “${task.title}”?`)) return;
+        button.disabled = true;
+        const { error } = await db.from("tasks").delete().eq("id", task.id);
+        if (error) { alert(`Could not delete task: ${error.message}`); button.disabled = false; return; }
+        await loadData();
+      }
+    });
+    $("taskForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("saveTaskBtn"); button.disabled = true; button.textContent = "Saving…";
+      setMessage("taskMessage", "Saving task…", "success");
+      const workflowStatus = $("tStatus").value;
+      const payload = {
+        title:$("tTitle").value.trim(), client_id:$("tClient").value || null,
+        deadline:$("tDeadline").value || null, priority:$("tPriority").value,
+        workflow_status:workflowStatus, status:statusEnum(workflowStatus),
+        notes:$("tNotes").value.trim(), updated_at:new Date().toISOString()
+      };
+      try {
+        const id = $("taskId").value;
+        const result = id
+          ? await db.from("tasks").update(payload).eq("id", id)
+          : await db.from("tasks").insert({...payload, created_by:currentUser.id});
+        if (result.error) throw result.error;
+        closeModal("taskModal");
+        await loadData();
+      } catch (error) {
+        setMessage("taskMessage", error.message || "Could not save task.");
+      } finally {
+        button.disabled = false; button.textContent = "Save task";
+      }
+    });
+
+    // Refresh and exports
+    async function refreshSafely() {
+      const button = $("refreshBtn");
+      if (button) { button.disabled = true; button.textContent = "Refreshing…"; }
+      try { await loadData(); }
+      catch (error) { alert(`Refresh failed: ${error.message}`); }
+      finally { if (button) { button.disabled = false; button.textContent = "↻ Refresh data"; } }
+    }
+    $("refreshBtn").addEventListener("click", refreshSafely);
+    $("topRefreshBtn").addEventListener("click", refreshSafely);
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url; anchor.download = filename; document.body.appendChild(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    $("exportBtn").addEventListener("click", () => {
+      const payload = {exported_at:new Date().toISOString(), exported_by:currentUser?.email || null, clients, tasks};
+      downloadFile(`ATS-office-export-${localDateKey()}.json`, JSON.stringify(payload, null, 2), "application/json");
+    });
+    $("exportCsvBtn").addEventListener("click", () => {
+      const csv = rows => {
+        if (!rows.length) return "";
+        const headers = [...new Set(rows.flatMap(row => Object.keys(row)))];
+        const quote = value => `"${String(value ?? "").replace(/"/g,'""')}"`;
+        return [headers.map(quote).join(","), ...rows.map(row => headers.map(key => quote(row[key])).join(","))].join("\r\n");
+      };
+      downloadFile(`ATS-clients-${localDateKey()}.csv`, csv(clients), "text/csv;charset=utf-8");
+      downloadFile(`ATS-tasks-${localDateKey()}.csv`, csv(tasks), "text/csv;charset=utf-8");
+    });
+
+    // Initial session check
+    async function start() {
+      try {
+        const { data, error } = await db.auth.getSession();
+        if (error) throw error;
+        if (!data.session) { loginView(); return; }
+        await verifyAdmin(data.session.user);
+        appView();
+        await loadData();
+      } catch (error) {
+        console.error("ATS startup error:", error);
+        try { await db.auth.signOut(); } catch (_) {}
+        loginView();
+        setMessage("loginMessage", "Please sign in again. " + (error.message || "Account verification failed."));
+      }
+    }
+    db.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null; currentProfile = null; loginView();
+      }
+    });
+    start();
+  </script>
 </body>
 </html>
