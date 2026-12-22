@@ -3,371 +3,869 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>ATS Office Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#102b50;--blue:#1674c8;--sky:#eaf4ff;--bg:#f3f6fb;--text:#24364b;--muted:#718096;--line:#e1e8f0;--white:#fff;--red:#b42318;--green:#16804a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:600}
-button.secondary{background:#e8eef5;color:var(--navy)}button.danger{background:#b42318}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7e3;border-radius:8px;background:white;color:var(--text)}
-textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:#40536a}
-.field{margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wide{grid-column:1/-1}
-#loginView{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{background:white;width:min(420px,100%);padding:30px;border-radius:16px;box-shadow:0 10px 35px #18395b18}
-.brand{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.5px}.sub{color:var(--muted);margin:5px 0 24px}
-#app{display:block}.top{background:var(--navy);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top strong{font-size:19px}.top small{display:block;color:#c6d8eb}.wrap{max-width:1200px;margin:auto;padding:22px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav button{background:#e3edf8;color:var(--navy)}.nav button.active{background:var(--navy);color:white}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
-.metric{font-size:28px;font-weight:800;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
-.panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-.toolbar input{max-width:320px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;color:var(--muted)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:12px}
-.status{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf2f7;font-size:12px}
-.hidden{display:none!important}.error{color:var(--red);font-size:13px;margin-top:10px}.success{color:var(--green);font-size:13px;margin-top:10px}
-.modal-back{position:fixed;inset:0;background:#102b5070;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}
-.modal{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:14px;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.footer-note{font-size:12px;color:var(--muted);margin-top:18px}
-@media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:14px}.top{padding:14px}}
+/* ===== Theme ===== */
+:root{
+  --frame:#bfe3de;--panel:#e3f1ef;--card:#f1f9f7;--solid:#ffffff;--ink:#0e2421;--head:#0f5c50;--muted:#6f8b87;
+  --line:#d3e7e3;--teal:#12a58c;--deep:#0f5c50;--red:#c2382f;--amber:#b86e00;--green:#15854f;
+  --side:linear-gradient(170deg,#336b63 0%,#23877a 45%,#4ecdb0 100%);--shadow:0 10px 30px #0f5c5018;
+}
+body.dark{--frame:#081513;--panel:#0f211e;--card:#142a26;--solid:#183330;--ink:#e2f2ef;--head:#7fe0cc;--muted:#8aaaa4;--line:#22423d;--shadow:0 10px 30px #0006;--side:linear-gradient(170deg,#0d2a26,#0f4c42 60%,#146b5b)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:14px/1.5 Inter,system-ui,Arial,sans-serif;background:var(--frame);color:var(--ink);transition:background .3s,color .3s}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+i[data-i]{display:inline-flex;font-style:normal}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
-body{font-family:Inter,Arial,sans-serif}
-.top{background:linear-gradient(120deg,#0b1f3d,#1674c8);position:sticky;top:0;z-index:4}
-.card,.panel{border-radius:16px;box-shadow:0 6px 22px #102b5012}
-.card{border-top:4px solid var(--blue);transition:.2s}.card:hover{transform:translateY(-3px)}
-button:hover{filter:brightness(1.08)}tbody tr:hover{background:#1674c80d}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters>*{width:auto;flex:1;min-width:150px}
-.bar{height:10px;border-radius:9px;background:linear-gradient(90deg,#1674c8,#22b8a7)}
-#board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow:auto}
-.col{background:var(--bg);border-radius:12px;padding:8px}.tk{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
-.link{background:none;color:var(--blue);padding:0;text-align:left}
-@media(min-width:900px){#app{padding-left:210px}.nav{position:fixed;left:0;top:0;bottom:0;width:210px;flex-direction:column;background:#0b1f3d;padding:80px 12px;z-index:3;margin:0}.nav button{background:none;color:#c6d8eb;text-align:left}.nav button.active{background:var(--blue);color:#fff}.top{margin-left:0}}
-body.dark{--bg:#0d1520;--white:#16212f;--text:#dce6f2;--navy:#163a66;--line:#27364a;--muted:#93a4b8}
-body.dark :is(.card,.panel,.modal,.login-card,input,select,textarea){background:var(--white);color:var(--text)}
-body.dark :is(.metric,.panel h2,label,.brand){color:#8cc4ff}
-.cv{position:relative;height:230px}.card{cursor:pointer}.hit{display:block;width:100%;text-align:left;margin-top:6px}
+/* ===== Controls ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:12px;background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;font-weight:600;transition:transform .15s,box-shadow .2s,filter .2s}
+body.dark .btn{background:linear-gradient(135deg,#0f6c5c,#12a58c)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 18px #0f5c5033}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.btn.soft,body.dark .btn.soft{background:var(--solid);color:var(--head);border:1px solid var(--line)}
+.btn.red,body.dark .btn.red{background:var(--red)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:9px}
+.ico{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--solid);color:var(--head);position:relative;transition:transform .15s}
+.ico:hover{transform:translateY(-2px)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--solid)}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+
+/* ===== Login ===== */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 20%,#4ecdb055,transparent 45%),radial-gradient(circle at 85% 80%,#0f5c5044,transparent 45%)}
+.login-card{width:min(410px,100%);background:var(--solid);border-radius:24px;padding:34px;box-shadow:var(--shadow);animation:rise .6s both}
+.login-card .field{margin-top:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand b{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff;color:#0f5c50;box-shadow:0 4px 12px #0002}
+.msg{font-size:13px;margin-top:10px;color:var(--red);min-height:18px}
+
+/* ===== Layout ===== */
+#app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}
+.side{position:sticky;top:18px;height:calc(100vh - 36px);background:var(--side);border-radius:22px;padding:24px 18px;color:#fff;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.side .brand{margin:4px 4px 30px}
+.side nav{display:flex;flex-direction:column;gap:8px}
+.side button.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 15px;border-radius:13px;color:#d9f3ed;font-weight:600;text-align:left;transition:background .2s,transform .2s}
+.side button.nav:hover{background:#ffffff1a;transform:translateX(3px)}
+.side button.nav.on{background:#ffffff38;color:#fff;box-shadow:inset 0 0 0 1px #ffffff30}
+.side .foot{margin-top:auto}
+main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border-radius:20px;padding:18px 22px;position:sticky;top:8px;z-index:4;box-shadow:var(--shadow)}
+.top h1{font-size:26px;color:var(--head);line-height:1.15}
+.top .sub{color:var(--muted);font-size:13px}
+.search-btn{flex:1;min-width:180px;max-width:360px;margin-left:auto;display:flex;align-items:center;gap:9px;background:var(--solid);border-radius:30px;padding:10px 16px;color:var(--muted);text-align:left}
+.search-btn kbd{margin-left:auto;font:600 11px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 10px/18px Inter;padding:0 4px}
+.burger{display:none}
+
+/* ===== Cards ===== */
+.panel{background:var(--panel);border-radius:20px;padding:20px;min-width:0}
+.panel h2{font-size:17px;color:var(--head)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--card);border-radius:18px;border-top:3px solid var(--teal);padding:15px;text-align:left;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;position:relative}
+.stat:hover{transform:translateY(-6px);box-shadow:0 18px 34px #0f5c5030}
+.stat .t{display:flex;justify-content:space-between;gap:6px;min-height:36px;font-weight:500}
+.stat .t i{width:32px;height:32px;border-radius:9px;background:var(--deep);color:#fff;align-items:center;justify-content:center;flex:none}
+body.dark .stat .t i{background:#0f6c5c}
+.stat .n{font-size:28px;font-weight:800;margin:4px 0}
+.stat small{font-size:11px;color:var(--muted)}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}.warn{color:var(--amber);font-weight:700}
+.ring{--p:0;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;transition:--p 1s;position:absolute;right:14px;top:30px}
+.ring span{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 11px Inter;color:var(--teal)}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-weight:600;font-size:12px;transition:.2s}
+.chip b{color:var(--teal);margin-left:5px}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}.chip.on b{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}
+.cv{position:relative;height:230px}
+.seg{display:inline-flex;background:var(--card);border-radius:20px;padding:3px}
+.seg button{padding:4px 11px;border-radius:16px;font-size:12px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--teal);color:#fff}
+
+/* ===== Lists, calendar ===== */
+.item{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:12px;width:100%;text-align:left;transition:background .2s}
+.item:hover{background:var(--card)}
+.item .av{width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none}
+body.dark .item .av{background:#0f6c5c}
+.item .grow{flex:1;min-width:0}
+.item b{display:block;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--muted);font-size:12px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font:600 11px/1.6 Inter;background:#12a58c22;color:var(--green);white-space:nowrap}
+.badge.amber{background:#e6a10026;color:var(--amber)}.badge.red{background:#c2382f20;color:var(--red)}.badge.grey{background:#7d949422;color:var(--muted)}
+.cal{background:var(--card);border-radius:20px;padding:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-grid span{font-size:11px;color:var(--muted);padding:4px 0}
+.cal-grid button{aspect-ratio:1;border-radius:9px;font-size:12px;font-weight:600;position:relative;transition:.15s}
+.cal-grid button:hover{background:var(--line)}
+.cal-grid button.today{background:var(--deep);color:#fff}
+.cal-grid button.has::after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.cal-grid button.late::after{background:var(--red)}
+.up-card{display:block;width:100%;text-align:left;background:var(--card);border-radius:13px;padding:11px 15px;margin-top:9px;transition:transform .2s}
+.up-card:hover{transform:translateX(4px)}
+.up-card b{display:block;color:var(--head)}
+.promo{background:var(--side);color:#fff;border-radius:20px;padding:22px}
+.promo p{opacity:.85;margin:6px 0 18px;font-size:13px}
+.promo button{width:100%;padding:10px;border-radius:30px;background:#ffffff33;color:#fff;font-weight:700;margin-top:8px;transition:.2s}
+.promo button:hover{background:#ffffff55}
+
+/* ===== Tables, board ===== */
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px;align-items:center}
+.tools input[type=search]{flex:1;min-width:200px}
+.tools select{width:auto;max-width:220px}
+.scroll{overflow:auto;border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+tbody tr{transition:background .2s}tbody tr:hover{background:#12a58c12}
+.link{font-weight:700;color:var(--head);text-align:left;padding:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+.ccard{background:var(--card);border-radius:16px;padding:16px;text-align:left;transition:.25s}
+.ccard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.ccard .av{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.ccard b{display:block;color:var(--head)}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(205px,1fr));gap:11px;overflow:auto;padding-bottom:6px}
+.lane{background:var(--card);border-radius:15px;padding:10px;min-height:260px;border:2px dashed transparent;transition:.2s}
+.lane.over{border-color:var(--teal);background:#12a58c18}
+.lane h3{font-size:13px;color:var(--head);display:flex;justify-content:space-between}
+.tk{background:var(--solid);border-radius:12px;padding:11px;margin-top:9px;border-left:4px solid var(--teal);cursor:grab;box-shadow:0 3px 10px #0f5c5012;transition:transform .2s}
+.tk:hover{transform:translateY(-3px)}.tk.drag{opacity:.4}
+.tk.high{border-left-color:var(--red)}.tk.low{border-left-color:var(--muted)}
+.tk select{padding:4px 7px;font-size:12px;margin-top:8px}
+
+/* ===== Overlays ===== */
+.back{position:fixed;inset:0;background:#06201c80;backdrop-filter:blur(4px);z-index:20;display:flex;align-items:center;justify-content:center;padding:15px;animation:fade .2s}
+#confirmBox{z-index:30}
+.modal{background:var(--solid);border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px;animation:pop .28s both}
+.modal.small{width:min(440px,100%)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wide{grid-column:1/-1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--solid);z-index:15;box-shadow:-12px 0 40px #0004;padding:22px;overflow:auto;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kv div{background:var(--card);border-radius:11px;padding:9px 11px;overflow-wrap:anywhere}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:9px}
+.toast{background:var(--deep);color:#fff;border-radius:13px;padding:12px 18px;box-shadow:0 10px 25px #0004;animation:rise .35s both;max-width:340px}
+.toast.bad{background:var(--red)}
+#busy{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;background:linear-gradient(90deg,transparent,#12a58c,transparent);animation:slide 1s infinite linear}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+
+/* ===== Animation ===== */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.anim .stat,.anim .panel,.anim .cal,.anim .promo,.anim .chips,.anim .up-card{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+.anim .stat:nth-child(2){animation-delay:.07s}.anim .stat:nth-child(3){animation-delay:.14s}.anim .stat:nth-child(4){animation-delay:.21s}
+.anim .chips{animation-delay:.22s}.anim .two .panel{animation-delay:.28s}.anim .col>.panel:last-child{animation-delay:.36s}.anim .promo{animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Responsive ===== */
+@media(max-width:1250px){.dash{grid-template-columns:minmax(0,1fr)}.rail{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start}}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  #app{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+  .side{position:fixed;z-index:12;left:10px;top:10px;height:calc(100vh - 20px);width:240px;transform:translateX(-115%);transition:transform .3s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax #0007}
+  .burger{display:grid}.side.open~main{pointer-events:none}.top{padding:12px}.top h1{font-size:20px}.search-btn{order:5;max-width:none;flex-basis:100%}.search-btn kbd{display:none}.spacer{margin-left:auto}
+}
+@media(max-width:560px){.top{gap:8px}.top [data-act="theme"]{display:none}.ico{width:34px;height:34px}.form,.kv{grid-template-columns:1fr}.stat .n{font-size:23px}.ring{display:none}.panel{padding:14px}}
+@media print{
+  body{background:#fff;color:#000}.side,.top,.tools,#toasts,.btn{display:none!important}
+  #app{display:block;padding:0}.panel,.scroll{background:#fff;padding:0;overflow:visible}table{min-width:0;font-size:10px}th,td{padding:5px}
+}
 </style>
 </head>
 <body>
-<section id="loginView">
+<div id="busy" class="hidden"></div>
+
+<section id="login" class="hidden">
   <div class="login-card">
-    <div class="brand">A.T.S. <span style="color:#1674c8">Consulting</span></div>
-    <div class="sub">Office Management · Admin access</div>
+    <div class="brand"><b><i data-i="pulse"></i></b> A.T.S. Consulting</div>
+    <p class="muted" style="margin-top:8px">Office Management · Admin access</p>
     <form id="loginForm">
       <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-      <button id="loginBtn" type="submit" style="width:100%">Sign in</button>
-      <div id="loginMessage" class="error"></div>
+      <button class="btn" id="loginBtn" style="width:100%;margin-top:18px">Sign in</button>
+      <div class="msg" id="loginMsg" role="alert"></div>
     </form>
-    <div class="footer-note">Authorized ATS administrator access only.</div>
+    <p class="muted">Authorized ATS administrator access only.</p>
   </div>
 </section>
 
 <div id="app" class="hidden">
-  <header class="top">
-    <div><strong>ATS Office Management</strong><small id="signedInAs">Admin dashboard</small></div>
-    <span><button class="secondary" id="findBtn">🔍 Ctrl+K</button> <button class="secondary" id="bellBtn">🔔</button> <button class="secondary" id="themeBtn">🌓 Theme</button> <button class="secondary" id="logoutBtn">Log out</button></span>
-  </header>
-  <main class="wrap">
-    <nav class="nav">
-      <button class="active" data-tab="dashboard">Dashboard</button>
-      <button data-tab="clients">Clients</button>
-      <button data-tab="tasks">Tasks & Work</button>
-      <button data-tab="backup">Backup</button>
+  <aside class="side" id="side">
+    <div class="brand"><b><i data-i="pulse"></i></b> ATS Office</div>
+    <nav>
+      <button class="nav" data-tab="dashboard"><i data-i="grid"></i>Dashboard</button>
+      <button class="nav" data-tab="clients"><i data-i="users"></i>Clients</button>
+      <button class="nav" data-tab="work"><i data-i="check"></i>Tasks &amp; Work</button>
+      <button class="nav" data-tab="compliance"><i data-i="chart"></i>Compliance</button>
+      <button class="nav" data-tab="backup"><i data-i="file"></i>Backup</button>
     </nav>
-    <section id="dashboardTab">
-      <div class="cards">
-        <div class="card"><div class="muted">Total clients</div><div class="metric" id="mClients">0</div></div>
-        <div class="card"><div class="muted">Total tasks</div><div class="metric" id="mTasks">0</div></div>
-        <div class="card"><div class="muted">Pending / in progress</div><div class="metric" id="mPending">0</div></div>
-        <div class="card"><div class="muted">Completed</div><div class="metric" id="mDone">0</div></div>
-        <div class="card"><div class="muted">VAT registered clients</div><div class="metric" id="mVat">0</div></div>
-        <div class="card"><div class="muted">Private Limited</div><div class="metric" id="mPvt">0</div></div>
-        <div class="card"><div class="muted">Overdue tasks</div><div class="metric" id="mOverdue">0</div></div>
-        <div class="card"><div class="muted">Tax / Loan due (30 days)</div><div class="metric" id="mDue">0</div></div>
+    <nav class="foot">
+      <button class="nav" data-tab="settings"><i data-i="gear"></i>Settings</button>
+      <button class="nav" data-act="logout"><i data-i="logout"></i>Log out</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <button class="ico burger" data-act="menu" aria-label="Menu"><i data-i="menu"></i></button>
+      <div><h1 id="title">Dashboard</h1><p class="sub" id="welcome">Welcome</p></div>
+      <button class="search-btn" data-act="search"><i data-i="search"></i>Search clients or work... <kbd>Ctrl K</kbd></button>
+      <span class="spacer"></span>
+      <button class="ico" data-act="bell" aria-label="Notifications"><i data-i="bell"></i><span class="dot hidden" id="bellCount"></span></button>
+      <button class="ico" data-act="theme" aria-label="Toggle theme"><i data-i="moon"></i></button>
+      <button class="ico" data-act="refresh" aria-label="Refresh data"><i data-i="refresh"></i></button>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="v-dashboard" class="view">
+      <div class="dash">
+        <div class="col">
+          <div class="stats" id="stats"></div>
+          <div class="chips" id="chips"></div>
+          <div class="two">
+            <div class="panel"><div class="head"><h2>Work Trends</h2><div class="seg" id="range"><button data-r="week" class="on">Weekly</button><button data-r="6">6M</button><button data-r="12">12M</button></div></div><div class="cv"><canvas id="cTrend"></canvas></div></div>
+            <div class="panel"><div class="head"><h2>Services</h2></div><div class="cv"><canvas id="cService"></canvas></div></div>
+          </div>
+          <div class="two">
+            <div class="panel"><div class="head"><h2>Client Growth</h2></div><div class="cv"><canvas id="cGrowth"></canvas></div></div>
+            <div class="panel"><div class="head"><h2>Task Status</h2></div><div class="cv"><canvas id="cStatus"></canvas></div></div>
+          </div>
+          <div class="panel"><div class="head"><h2>Recent Activity</h2></div><div id="activity"></div></div>
+        </div>
+        <div class="col rail">
+          <div class="cal" id="calendar"></div>
+          <div><div class="head" style="margin:0"><h2 style="font-size:16px;color:var(--head)">Upcoming</h2></div><div id="upcoming"></div></div>
+          <div class="promo"><i data-i="spark"></i><h2 style="margin-top:8px">Quick Actions</h2><p>Naya client, naya kaam, wa data backup — ek click ma.</p><button data-act="addClient">+ Add client</button><button data-act="addTask">+ Add task</button><button data-act="exportJson">Download backup</button></div>
+        </div>
       </div>
-      <div class="panel"><h2>Client tax &amp; loan dates</h2><div id="dueList" class="muted"></div></div>
-      <select id="range" style="width:auto;margin-bottom:10px"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select><div class="grid"><div class="panel"><h2>Client growth</h2><div class="cv"><canvas id="gC"></canvas></div></div><div class="panel"><h2>Task status</h2><div class="cv"><canvas id="sC"></canvas></div></div><div class="panel"><h2>Monthly work</h2><div class="cv"><canvas id="mC"></canvas></div></div><div class="panel"><h2>Service distribution</h2><div class="cv"><canvas id="vC"></canvas></div></div></div>
-      <div class="panel"><h2>Upcoming deadlines</h2><div id="upcomingList" class="muted">No upcoming deadlines.</div></div>
-      <div class="panel"><div class="toolbar"><h2 style="margin:0">Recent work</h2><button class="secondary" id="refreshBtn">Refresh data</button></div><div id="recentList" class="muted">Loading...</div></div>
     </section>
-    <section id="clientsTab" class="hidden">
+
+    <!-- CLIENTS -->
+    <section id="v-clients" class="view hidden">
       <div class="panel">
-        <div class="toolbar"><h2 style="margin:0">Client records</h2><button id="addClientBtn">+ Add client</button></div>
-        <input id="clientSearch" placeholder="Search by client name, PAN, phone or service">
-        <div class="filters"><select id="clientFilter"><option value="">All clients</option><option value="vat">VAT registered</option><option value="pvt">Private Limited</option><option value="due">Due within 30 days / overdue</option></select><select id="clientSort"><option value="name">Sort: Name</option><option value="new">Sort: Newest</option><option value="due">Sort: Tax due</option></select><button class="secondary" id="csvClients">Export Excel (CSV)</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Client</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Actions</th></tr></thead><tbody id="clientRows"></tbody></table></div><div id="pager" class="toolbar"></div>
+        <div class="head"><h2>Client records</h2><div class="acts"><button class="btn soft" data-act="importCsv">Import CSV</button><button class="btn soft" data-act="csvClients">Export CSV</button><button class="btn" data-act="addClient">+ Add client</button></div></div>
+        <div class="tools">
+          <input type="search" id="cq" placeholder="Search name, PAN, phone, contact or service" aria-label="Search clients">
+          <select id="cSort" aria-label="Sort"><option value="name">Sort: Name</option><option value="new">Sort: Newest</option><option value="due">Sort: Tax due</option></select>
+          <div class="seg" id="cMode"><button data-m="table" class="on">Table</button><button data-m="cards">Cards</button></div>
+        </div>
+        <div class="chips" id="cChips" style="margin-bottom:13px"></div>
+        <div id="clientList"></div>
+        <div class="pager" id="pager"></div>
       </div>
+      <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden">
     </section>
-    <section id="tasksTab" class="hidden">
+
+    <!-- WORK -->
+    <section id="v-work" class="view hidden">
       <div class="panel">
-        <div class="toolbar"><h2 style="margin:0">Tasks & work tracking</h2><button id="addTaskBtn">+ Add task</button></div>
-        <input id="taskSearch" placeholder="Search tasks or client">
-        <div class="filters"><select id="fStatus"><option value="">All status</option><option value="open">Open</option><option value="overdue">Overdue</option><option value="Not started">Not started</option><option value="In progress">In progress</option><option value="Waiting for client">Waiting for client</option><option value="In review">In review</option><option value="Done">Done</option></select><select id="fPriority"><option value="">All priority</option><option value="high">High</option><option value="medium">Normal</option><option value="low">Low</option></select><button class="secondary" id="viewBtn">Board view</button><button class="secondary" id="csvTasks">Export Excel (CSV)</button></div>
-        <div id="board" class="hidden"></div>
-        <div class="table-wrap" id="taskTable"><table><thead><tr><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+        <div class="head"><h2>Tasks &amp; work tracking</h2><div class="acts"><button class="btn soft" data-act="bulkCreate">Monthly generator</button><button class="btn soft" data-act="csvTasks">Export CSV</button><button class="btn" data-act="addTask">+ Add task</button></div></div>
+        <div class="tools">
+          <input type="search" id="tq" placeholder="Search task, client or note" aria-label="Search tasks">
+          <select id="fStatus" aria-label="Status"></select>
+          <select id="fPriority" aria-label="Priority"><option value="">All priority</option><option value="high">High</option><option value="medium">Normal</option><option value="low">Low</option></select>
+          <select id="fClient" aria-label="Client"></select>
+          <div class="seg" id="tMode"><button data-m="board" class="on">Board</button><button data-m="table">Table</button></div>
+        </div>
+        <div id="workList"></div>
       </div>
     </section>
-    <section id="backupTab" class="hidden">
-      <div class="panel"><h2>Data backup</h2><p>Download a JSON copy of the client and task records currently loaded from Supabase.</p><button id="exportBtn">Download backup</button><p id="lastBackup" class="muted"></p><p class="footer-note">This is an export copy only. It does not replace your Supabase database backup.</p></div>
+
+    <!-- COMPLIANCE -->
+    <section id="v-compliance" class="view hidden">
+      <div class="panel">
+        <div class="head"><h2>VAT · OCR · Tax · TDS compliance</h2><div class="acts"><button class="btn soft" data-act="print">Print / PDF</button></div></div>
+        <div class="tools"><input type="search" id="pq" placeholder="Search client or PAN" aria-label="Search compliance"><select id="pFilter" aria-label="Filter"><option value="">All clients</option><option value="due">Due within 30 days / overdue</option><option value="vat">VAT registered</option><option value="pvt">Private Limited</option></select></div>
+        <div id="complianceList"></div>
+      </div>
     </section>
-    <div id="appMessage" class="muted"></div>
+
+    <!-- BACKUP -->
+    <section id="v-backup" class="view hidden">
+      <div class="col">
+        <div class="stats" id="backupStats"></div>
+        <div class="panel"><h2>Download backup</h2><p class="muted" style="margin:6px 0 14px" id="lastBackup"></p><div class="acts"><button class="btn" data-act="exportJson">Full backup (JSON)</button><button class="btn soft" data-act="csvClients">Clients (CSV)</button><button class="btn soft" data-act="csvTasks">Tasks (CSV)</button></div></div>
+        <div class="panel"><h2>Restore deleted records</h2><p class="muted" style="margin:6px 0 14px">Backup JSON bata database ma <b>nabhaeka</b> records matra thapincha. Bhaeko record overwrite hudaina.</p><button class="btn soft" data-act="restore">Choose backup file</button><input type="file" id="jsonFile" accept=".json,application/json" class="hidden"></div>
+        <p class="muted">This is an export copy only. It does not replace your Supabase database backup.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="v-settings" class="view hidden">
+      <div class="col" style="max-width:640px">
+        <div class="panel"><h2>Account</h2><div class="kv" id="account"></div></div>
+        <div class="panel"><h2>Change password</h2><form id="passForm" style="margin-top:12px"><div class="form"><div><label for="p1">New password (min 10)</label><input id="p1" type="password" minlength="10" autocomplete="new-password" required></div><div><label for="p2">Confirm password</label><input id="p2" type="password" minlength="10" autocomplete="new-password" required></div></div><button class="btn" style="margin-top:13px">Update password</button></form></div>
+        <div class="panel"><h2>Appearance</h2><p class="muted" style="margin:6px 0 12px">Light / dark theme.</p><button class="btn soft" data-act="theme">Toggle dark mode</button></div>
+      </div>
+    </section>
   </main>
 </div>
 
-<div class="modal-back" id="clientModal"><div class="modal">
-  <div class="modal-head"><h2 id="clientModalTitle">Add client</h2><button class="secondary" type="button" data-close="clientModal">Close</button></div>
-  <form id="clientForm">
-    <input type="hidden" id="clientId">
-    <div class="grid">
-      <div class="field"><label>Client / Business name *</label><input id="cName" required></div>
-      <div class="field"><label>PAN</label><input id="cPan"></div>
-      <div class="field"><label>Contact person</label><input id="cPerson"></div>
-      <div class="field"><label>Phone</label><input id="cPhone"></div>
-      <div class="field"><label>Email</label><input id="cEmail" type="email"></div>
-      <div class="field"><label>Business type</label><input id="cType" placeholder="Private Ltd., proprietorship, etc."></div>
-      <div class="field"><label>Services</label><input id="cServices" placeholder="VAT, tax, bookkeeping..."></div>
-      <div class="field"><label>VAT status / number</label><input id="cVat"></div>
-      <div class="field"><label>IRD username</label><input id="cIrdUser"></div>
-      <div class="field"><label>IRD credential note (not password)</label><input id="cIrdNote"></div>
-      <div class="field"><label>OCR username</label><input id="cOcrUser"></div>
-      <div class="field"><label>OCR credential note (not password)</label><input id="cOcrNote"></div>
-      <div class="field"><label>Tax due date</label><input id="cTaxDue" type="date"></div>
-      <div class="field"><label>Loan due date</label><input id="cLoanDue" type="date"></div>
-      <div class="field"><label>VAT filed up to</label><input id="cVatUpto"></div>
-      <div class="field"><label>OCR updated up to</label><input id="cOcrUpto"></div>
-      <div class="field"><label>Tax filed up to</label><input id="cTaxUpto"></div>
-      <div class="field"><label>TDS filed up to</label><input id="cTdsUpto"></div>
-      <div class="field wide"><label>Address</label><input id="cAddress"></div>
-      <div class="field wide"><label>Notes</label><textarea id="cNotes"></textarea></div>
-    </div>
-    <button id="saveClientBtn" type="submit">Save client</button><span id="clientMessage" class="error"></span>
-  </form>
-</div></div>
-
-<div class="modal-back" id="taskModal"><div class="modal">
-  <div class="modal-head"><h2 id="taskModalTitle">Add task</h2><button class="secondary" type="button" data-close="taskModal">Close</button></div>
-  <form id="taskForm">
-    <input type="hidden" id="taskId">
-    <div class="grid">
-      <div class="field wide"><label>Task title *</label><input id="tTitle" required></div>
-      <div class="field"><label>Client</label><select id="tClient"><option value="">No client selected</option></select></div>
-      <div class="field"><label>Deadline</label><input id="tDeadline" type="date"></div>
-      <div class="field"><label>Priority</label><select id="tPriority"><option value="medium">Normal</option><option value="high">High</option><option value="low">Low</option></select></div>
-      <div class="field"><label>Status</label><select id="tStatus"><option>Not started</option><option>In progress</option><option>Waiting for client</option><option>In review</option><option>Done</option></select></div>
-      <div class="field wide"><label>Notes</label><textarea id="tNotes"></textarea></div>
-    </div>
-    <button id="saveTaskBtn" type="submit">Save task</button><span id="taskMessage" class="error"></span>
-  </form>
-</div></div>
-
-<div class="modal-back" id="viewModal"><div class="modal"><div class="modal-head"><h2 id="viewTitle"></h2><button class="secondary" data-close="viewModal">Close</button></div><div id="viewBody"></div></div></div>
+<aside class="drawer" id="drawer" aria-label="Details"><div class="head"><h2 id="dTitle" style="color:var(--head)"></h2><button class="ico" data-act="closeDrawer" aria-label="Close"><i data-i="x"></i></button></div><div id="dBody"></div></aside>
+<div class="back hidden" id="modalBox"><div class="modal" role="dialog" aria-modal="true"><div class="head"><h2 id="mTitle" style="color:var(--head)"></h2><button class="ico" data-act="closeModal" aria-label="Close"><i data-i="x"></i></button></div><div id="mBody"></div></div></div>
+<div class="back hidden" id="confirmBox"><div class="modal small" role="alertdialog" aria-modal="true"><p id="confirmText" style="white-space:pre-line;margin-bottom:18px"></p><div class="acts" style="justify-content:flex-end"><button class="btn soft" id="confirmNo">Cancel</button><button class="btn" id="confirmYes">Confirm</button></div></div></div>
+<div id="toasts" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
+/* ================= CONFIG ================= */
 const SUPABASE_URL = "https://bruyoolphfzexpwbfrvc.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let currentUser = null, currentProfile = null, clients = [], tasks = [];
+const SUPABASE_ANON_KEY = "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk"; // public key: data is protected by RLS
+const IDLE_MINUTES = 30;
+const PAGE_SIZE = 25;
 
+const STAGES = ["Not started","In progress","Waiting for client","In review","Done"];
+const FIELDS = [ // [column, label, type]
+  ["name","Client / Business name *","text"],["pan","PAN","text"],["person","Contact person","text"],["phone","Phone","tel"],
+  ["email","Email","email"],["business_type","Business type","text"],["services","Services","text"],["vat","VAT status / number","text"],
+  ["ird_user","IRD username","text"],["ird_credential_note","IRD credential note (not password)","text"],
+  ["ocr_user","OCR username","text"],["ocr_credential_note","OCR credential note (not password)","text"],
+  ["tax_due","Tax due date","date"],["loan_due","Loan due date","date"],["vat_upto","VAT filed up to","text"],["ocr_upto","OCR updated up to","text"],
+  ["tax_upto","Tax filed up to","text"],["tds_upto","TDS filed up to","text"],["address","Address","wide"],["notes","Notes","area"]
+];
+
+/* ================= STATE + HELPERS ================= */
+let db, user, profile, clients = [], tasks = [];
+let tab = "dashboard", range = "week", cFilter = "", cMode = "table", tMode = "board", page = 0, calDate = new Date(), lastLoad = 0, idleTimer;
+const charts = {};
 const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const show = (id,on=true) => $(id).classList.toggle("hidden",!on);
-const msg = (id,text,isError=true) => { $(id).textContent=text; $(id).className=isError?"error":"success"; };
-const dateText = d => d ? new Date(d+"T00:00:00").toLocaleDateString() : "—";
-function statusOf(t){ if(t.workflow_status) return t.workflow_status; return t.status==="completed"?"Done":t.status==="running"?"In progress":"Not started"; }
-function statusEnum(s){return s==="Done"?"completed":s==="In progress"?"running":"pending";}
-function priorityText(p){return p==="high"?"High":p==="low"?"Low":"Normal";}
+const $$ = q => [...document.querySelectorAll(q)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const localDay = (add=0) => { const d = new Date(); d.setDate(d.getDate()+add); return iso(d); };
+const dateText = d => d ? new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}) : "—";
+const monthOf = v => v ? iso(new Date(v)).slice(0,7) : "";
+const dayOf = v => v ? iso(new Date(v)) : "";
+const statusOf = t => t.workflow_status || (t.status==="completed"?"Done":t.status==="running"?"In progress":"Not started");
+const statusEnum = s => s==="Done"?"completed":s==="In progress"?"running":"pending";
+const priorityText = p => p==="high"?"High":p==="low"?"Low":"Normal";
+const isDone = t => statusOf(t)==="Done";
+const late = t => !!t.deadline && t.deadline < localDay() && !isDone(t);
+const isVat = c => { const v=(c.vat||"").trim(); return !!v && !/^(no|non|n\/a|na$|-|छैन)/i.test(v); };
+const isPvt = c => /pvt|private/i.test(c.business_type||"");
+const isDue = c => [c.tax_due,c.loan_due].some(d => d && d <= localDay(30));
+const clientById = id => clients.find(c => String(c.id)===String(id));
+const taskById = id => tasks.find(t => String(t.id)===String(id));
+const clientName = id => clientById(id)?.name || "—";
+const initials = n => String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const ago = v => { const s=(Date.now()-new Date(v))/1000; return s<60?"just now":s<3600?`${s/60|0}m ago`:s<86400?`${s/3600|0}h ago`:s<2592000?`${s/86400|0}d ago`:dateText(dayOf(v)); };
+const statusBadge = s => `<span class="badge ${s==="Done"?"":s==="Not started"?"grey":"amber"}">${esc(s)}</span>`;
+const dueBadge = d => !d ? '<span class="muted">—</span>' : `<span class="badge ${d<localDay()?"red":d<=localDay(30)?"amber":"grey"}">${dateText(d)}</span>`;
 
-async function verifyAdmin(user){
-  const {data,error}=await db.from("profiles").select("id,full_name,email,role,is_active").eq("id",user.id).single();
+const ICONS = {
+  pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.4 3.4 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+  check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+  file:'<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+  logout:'<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',bell:'<path d="M6 16V10a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/>',refresh:'<path d="M20 7v5h-5M4 17v-5h5M6 9a7 7 0 0112-2l2 3M18 15a7 7 0 01-12 2l-2-3"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+function toast(text, bad){ const d=document.createElement("div"); d.className="toast"+(bad?" bad":""); d.textContent=text; $("toasts").appendChild(d); setTimeout(()=>d.remove(), bad?6000:3200); }
+function ask(text, yes="Confirm", danger=false){
+  return new Promise(done => {
+    $("confirmText").textContent=text; $("confirmYes").textContent=yes; $("confirmYes").className="btn"+(danger?" red":""); $("confirmBox").classList.remove("hidden");
+    const end = v => { $("confirmBox").classList.add("hidden"); done(v); };
+    $("confirmYes").onclick=()=>end(true); $("confirmNo").onclick=()=>end(false); $("confirmNo").focus();
+  });
+}
+const busy = on => $("busy").classList.toggle("hidden", !on);
+function openModal(title, html, small){ $("mTitle").textContent=title; $("mBody").innerHTML=html; $("modalBox").firstElementChild.classList.toggle("small",!!small); $("modalBox").classList.remove("hidden"); $("mBody").querySelector("input,select")?.focus(); }
+const closeModal = () => { $("modalBox").classList.add("hidden"); $("mBody").innerHTML=""; };
+function openDrawer(title, html){ $("dTitle").textContent=title; $("dBody").innerHTML=html; $("drawer").classList.add("open"); }
+const closeDrawer = () => $("drawer").classList.remove("open");
+
+/* ================= AUTH ================= */
+async function verifyAdmin(u){
+  const {data,error} = await db.from("profiles").select("id,full_name,email,role,is_active").eq("id",u.id).single();
   if(error) throw error;
   if(data.role!=="admin" || data.is_active!==true) throw new Error("This account is not an active ATS administrator.");
-  currentUser=user; currentProfile=data;
+  user=u; profile=data;
 }
-function loginView(){show("loginView",true);show("app",false);}
-function appView(){show("loginView",false);show("app",true);$("signedInAs").textContent="Signed in: "+(currentProfile.full_name||currentProfile.email);}
+function showLogin(){
+  user=profile=null; clients=[]; tasks=[]; clearTimeout(idleTimer); closeModal(); closeDrawer(); $("confirmBox").classList.add("hidden");
+  $("app").classList.add("hidden"); $("login").classList.remove("hidden"); $("password").value="";
+}
+async function enter(u){
+  await verifyAdmin(u);
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("welcome").textContent="Welcome, "+(profile.full_name||profile.email);
+  $("account").innerHTML=[["Name",profile.full_name],["Email",profile.email],["Role",profile.role]].map(([k,v])=>`<div><label>${k}</label>${esc(v||"—")}</div>`).join("");
+  resetIdle(); await loadData(); if(user) go("dashboard");
+}
+const logout = async () => { try{ await db.auth.signOut(); } finally { showLogin(); } };
+function resetIdle(){ clearTimeout(idleTimer); if(user) idleTimer=setTimeout(async()=>{ await logout(); $("loginMsg").textContent="Inactivity ko karan logout bhayo."; }, IDLE_MINUTES*60000); }
+
+/* ================= DATA ================= */
+async function fetchAll(table){ // Supabase returns limited rows per request, so read in pages
+  let out=[];
+  for(;;){
+    const {data,error} = await db.from(table).select("*").order("id").range(out.length, out.length+999);
+    if(error) throw error;
+    if(!data.length) return out;
+    out = out.concat(data);
+  }
+}
 async function loadData(){
-  $("appMessage").textContent="Loading records...";
-  const [cr,tr]=await Promise.all([
-    db.from("clients").select("*").order("name"),
-    db.from("tasks").select("*").order("created_at",{ascending:false})
+  busy(true);
+  try{
+    const [c,t] = await Promise.all([fetchAll("clients"),fetchAll("tasks")]);
+    if(!user) return;
+    clients=c; tasks=t.sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||"")); lastLoad=Date.now(); render();
+  }catch(e){ toast(e.message||"Could not load data.", true); }
+  finally{ busy(false); }
+}
+/* Writes use .select() so a change blocked by database rules is reported, not silently ignored */
+async function write(query, okText){
+  busy(true);
+  try{
+    const {data,error} = await query.select("id");
+    if(error) throw error;
+    if(!data?.length) throw new Error("No record changed. Check permission or refresh.");
+    if(okText) toast(okText);
+    await loadData(); return true;
+  }catch(e){ toast(e.message, true); return false; }
+  finally{ busy(false); }
+}
+
+/* ================= NAVIGATION + RENDER ================= */
+const TITLES = {dashboard:"Dashboard",clients:"Clients",work:"Tasks & Work",compliance:"Compliance",backup:"Backup",settings:"Settings"};
+function go(name){
+  tab=name; $("title").textContent=TITLES[name];
+  $$(".view").forEach(v=>v.classList.toggle("hidden", v.id!=="v-"+name));
+  $$("[data-tab]").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  const v=$("v-"+name); v.classList.remove("anim"); void v.offsetWidth; v.classList.add("anim");
+  clearTimeout(v._t); v._t=setTimeout(()=>v.classList.remove("anim"),1200);
+  $("side").classList.remove("open"); render(true); window.scrollTo(0,0);
+}
+function render(fresh){
+  if(!user) return;
+  const keep=$("fClient").value;
+  $("fClient").innerHTML='<option value="">All clients</option>'+sortedClients().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  $("fClient").value=keep;
+  renderBell();
+  ({dashboard:renderDashboard,clients:renderClients,work:renderWork,compliance:renderCompliance,backup:renderBackup,settings:()=>{}})[tab](fresh);
+}
+const sortedClients = () => clients.slice().sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+
+/* ================= DASHBOARD ================= */
+function countUp(el, to, suffix=""){
+  const from = +el.dataset.v || 0; el.dataset.v=to;
+  if(from===to || matchMedia("(prefers-reduced-motion:reduce)").matches){ el.textContent=to.toLocaleString()+suffix; return; }
+  const start=performance.now();
+  (function step(now){ const p=Math.min(1,Math.max(0,(now-start)/900)); el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString()+suffix; if(p<1) requestAnimationFrame(step); })(start);
+}
+function compare(list,key){
+  const n=new Date(), cur=monthOf(n), prev=monthOf(new Date(n.getFullYear(),n.getMonth()-1,1));
+  const a=list.filter(x=>monthOf(x[key])===cur).length, b=list.filter(x=>monthOf(x[key])===prev).length;
+  if(!b) return `<span class="${a?"up":""}">+${a}</span> this month`;
+  const p=Math.round((a-b)/b*100);
+  return `<span class="${p>0?"up":p<0?"down":""}">${p>0?"↗ +":p<0?"↘ ":""}${p}%</span> vs last month`;
+}
+function statCards(el, list){
+  if(el.children.length!==list.length) el.innerHTML=list.map(()=>'<button class="stat"></button>').join("");
+  list.forEach((s,i)=>{
+    const b=el.children[i], old=b.querySelector(".n")?.dataset.v||0;
+    Object.assign(b.dataset, s.go||{});
+    b.innerHTML=`<span class="t">${s.label}${s.ring!=null?"":`<i data-i>${icon(s.icon)}</i>`}</span><div class="n" data-v="${old}">${old}</div><small>${s.note}</small>${s.ring!=null?`<span class="ring" style="--p:${s.ring}"><span>${s.ring}%</span></span>`:""}`;
+    countUp(b.querySelector(".n"), s.value, s.suffix||"");
+  });
+}
+function renderDashboard(){
+  const open=tasks.filter(t=>!isDone(t)), done=tasks.filter(isDone), over=tasks.filter(late);
+  const health=open.length?Math.round((open.length-over.length)/open.length*100):100;
+  statCards($("stats"),[
+    {label:"Active Clients",icon:"users",value:clients.length,note:compare(clients,"created_at"),go:{goto:"clients"}},
+    {label:"Open Work",icon:"clock",value:open.length,note:compare(tasks,"created_at"),go:{goto:"work",status:"open"}},
+    {label:"Tasks Done",icon:"check",value:done.length,note:compare(done,"updated_at"),go:{goto:"work",status:"Done"}},
+    {label:"Work Health",icon:"pulse",value:health,suffix:"%",ring:health,note:health>=90?'<span class="up">Optimal</span>':health>=70?'<span class="warn">Needs attention</span>':'<span class="down">Critical</span>',go:{goto:"work",status:"overdue"}}
   ]);
-  if(cr.error) throw cr.error;if(tr.error) throw tr.error;
-  clients=cr.data||[];tasks=tr.data||[];
-  renderAll();$("appMessage").textContent="Data synced with ATS cloud database.";
+  const chip=(label,n,attrs)=>`<button class="chip" ${attrs}>${label}<b>${n}</b></button>`;
+  $("chips").innerHTML=chip("Total tasks",tasks.length,'data-goto="work" data-status=""')+chip("Overdue",over.length,'data-goto="work" data-status="overdue"')+
+    chip("VAT registered",clients.filter(isVat).length,'data-goto="clients" data-filter="vat"')+chip("Private Limited",clients.filter(isPvt).length,'data-goto="clients" data-filter="pvt"')+
+    chip("Tax / Loan due (30 days)",dates().filter(x=>x.kind!=="Task"&&x.date>=localDay()&&x.date<=localDay(30)).length,'data-goto="clients" data-filter="due"');
+  renderActivity(); renderCalendar(); renderUpcoming(); renderCharts();
 }
-function localDay(add=0){const d=new Date();d.setDate(d.getDate()+add);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
-function renderExtra(){
-  const now=localDay(),limit=localDay(30);
-  $("mVat").textContent=clients.filter(c=>{const v=(c.vat||"").trim();return v&&!/^(no|non|n\/a|na$|-|छैन)/i.test(v);}).length;
-  $("mPvt").textContent=clients.filter(c=>/pvt|private/i.test(c.business_type||"")).length;
-  $("mOverdue").textContent=tasks.filter(t=>t.deadline&&t.deadline<now&&statusOf(t)!=="Done").length;
-  const dues=clients.flatMap(c=>[["Tax",c.tax_due],["Loan",c.loan_due]].filter(([,d])=>d&&d<=limit).map(([k,d])=>({k,d,n:c.name}))).sort((a,b)=>a.d.localeCompare(b.d));
-  $("mDue").textContent=dues.filter(x=>x.d>=now).length;
-  $("dueList").innerHTML=dues.map(x=>`<p><b>${esc(x.n)}</b> — ${x.k} <span class="status">${dateText(x.d)}</span>${x.d<now?' <span class="error">Overdue</span>':""}</p>`).join("")||"No dates due in the next 30 days.";
+function dates(){ // every open deadline: tasks + tax + loan
+  return [
+    ...tasks.filter(t=>t.deadline&&!isDone(t)).map(t=>({kind:"Task",date:t.deadline,title:t.title,sub:clientName(t.client_id),act:"editTask",id:t.id,key:"t"+t.id+t.deadline})),
+    ...clients.flatMap(c=>[["Tax",c.tax_due],["Loan",c.loan_due]].filter(x=>x[1]).map(([k,d])=>({kind:k,date:d,title:k+" due",sub:c.name,act:"viewClient",id:c.id,key:k+c.id+d})))
+  ].sort((a,b)=>a.date.localeCompare(b.date));
 }
-function renderAll(){
-  renderExtra();
-  $("mClients").textContent=clients.length;$("mTasks").textContent=tasks.length;
-  $("mPending").textContent=tasks.filter(t=>statusOf(t)!=="Done").length;
-  $("mDone").textContent=tasks.filter(t=>statusOf(t)==="Done").length;
-  const upcoming=tasks.filter(t=>t.deadline&&statusOf(t)!=="Done").sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,8);
-  $("upcomingList").innerHTML=upcoming.length?upcoming.map(t=>`<p><b>${esc(t.title)}</b> — ${esc(clientName(t.client_id))} <span class="status">${dateText(t.deadline)}</span></p>`).join(""):"No pending deadlines.";
-  $("recentList").innerHTML=tasks.slice(0,6).map(t=>`<p><b>${esc(t.title)}</b> — ${esc(statusOf(t))} <span class="muted">· ${esc(clientName(t.client_id))}</span></p>`).join("")||"No tasks created yet.";
-  renderClients();renderTasks();fillClientOptions();
+const upCard = x => `<button class="up-card" data-act="${x.act}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span class="muted">${esc(x.sub)} · ${dateText(x.date)}</span> ${x.date<localDay()?'<span class="badge red">Overdue</span>':x.date===localDay()?'<span class="badge amber">Today</span>':""}</button>`;
+function renderUpcoming(){ const list=dates().slice(0,5); $("upcoming").innerHTML=list.map(upCard).join("")||'<p class="empty">No upcoming deadlines.</p>'; }
+function renderCalendar(){
+  const y=calDate.getFullYear(), m=calDate.getMonth(), lead=(new Date(y,m,1).getDay()+6)%7, last=new Date(y,m+1,0).getDate(), all=dates(), today=localDay();
+  let cells=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<span>${d}</span>`).join("")+"<span></span>".repeat(lead);
+  for(let d=1;d<=last;d++){
+    const key=iso(new Date(y,m,d)), has=all.some(x=>x.date===key);
+    cells+=`<button data-act="day" data-day="${key}" class="${key===today?"today ":""}${has?"has":""}${has&&key<today?" late":""}" aria-label="${dateText(key)}${has?", has deadlines":""}">${d}</button>`;
+  }
+  $("calendar").innerHTML=`<div class="head"><h2 style="font-size:15px;color:var(--head)">${calDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</h2><div><button class="btn soft sm" data-act="month" data-n="-1" aria-label="Previous month">‹</button> <button class="btn soft sm" data-act="month" data-n="1" aria-label="Next month">›</button></div></div><div class="cal-grid">${cells}</div>`;
 }
-function clientName(id){return clients.find(c=>c.id===id)?.name||"—";}
-const STAGES=["Not started","In progress","Waiting for client","In review","Done"];
-let board=false;
-const isVat=c=>{const v=(c.vat||"").trim();return !!v&&!/^(no|non|n\/a|na$|-|छैन)/i.test(v);};
-const isPvt=c=>/pvt|private/i.test(c.business_type||"");
-const isDue=c=>[c.tax_due,c.loan_due].some(d=>d&&d<=localDay(30));
-const late=t=>t.deadline&&t.deadline<localDay()&&statusOf(t)!=="Done";
+function renderActivity(){
+  const ev=[
+    ...clients.filter(c=>c.created_at).map(c=>({at:c.created_at,ic:"users",title:"Client onboarded",sub:c.name,badge:'<span class="badge">New</span>',act:"viewClient",id:c.id})),
+    ...tasks.map(t=>{ const edited=t.updated_at&&new Date(t.updated_at)-new Date(t.created_at)>60000;
+      return {at:edited?t.updated_at:t.created_at,ic:isDone(t)?"check":edited?"refresh":"plus",title:t.title,sub:clientName(t.client_id),badge:statusBadge(statusOf(t)),act:"editTask",id:t.id}; })
+  ].filter(e=>e.at).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,6);
+  $("activity").innerHTML=ev.map(e=>`<button class="item" data-act="${e.act}" data-id="${esc(e.id)}"><span class="av">${icon(e.ic)}</span><span class="grow"><b>${esc(e.title)}</b><span class="muted">${esc(e.sub)}</span> ${e.badge}</span><span class="muted">${ago(e.at)}</span></button>`).join("")||'<p class="empty">No activity yet.</p>';
+}
+function chart(id, config){
+  if(!window.Chart) return;
+  if(charts[id]){ charts[id].data=config.data; charts[id].options=config.options; charts[id].update(); }
+  else charts[id]=new Chart($(id), config);
+}
+const fade = (hex) => ctx => { const {chartArea:a,ctx:g}=ctx.chart; if(!a) return hex+"33"; const gr=g.createLinearGradient(0,a.top,0,a.bottom); gr.addColorStop(0,hex+"66"); gr.addColorStop(1,hex+"05"); return gr; };
+function renderCharts(){
+  if(!window.Chart) return;
+  const dark=document.body.classList.contains("dark"), text=dark?"#9bbdb7":"#5f7d79", grid=dark?"#ffffff12":"#0f5c5012";
+  Chart.defaults.color=text; Chart.defaults.font.family="Inter, Arial";
+  const axes={x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:grid},ticks:{precision:0}}};
+  const base=(legend,scales=axes)=>({maintainAspectRatio:false,animation:{duration:900,easing:"easeOutQuart"},interaction:{intersect:false,mode:"index"},plugins:{legend:{display:legend,position:"bottom",labels:{usePointStyle:true,boxWidth:8}}},scales});
+  const now=new Date();
+  const months=n=>[...Array(n)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-n+1+i,1));
+  const weekly=range==="week";
+  const buckets=weekly?[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i)):months(+range);
+  const keyOf=weekly?dayOf:monthOf, keys=buckets.map(d=>keyOf(d));
+  const labels=buckets.map(d=>d.toLocaleDateString("en-GB",weekly?{weekday:"short"}:{month:"short"}));
+  const count=(list,field)=>keys.map(k=>list.filter(r=>keyOf(r[field])===k).length);
+  const line=(label,data,color)=>({label,data,borderColor:color,backgroundColor:fade(color),fill:true,cubicInterpolationMode:"monotone",tension:.4,borderWidth:2.5,pointRadius:0,pointHoverRadius:5});
+  chart("cTrend",{type:"line",data:{labels,datasets:[line("Created",count(tasks,"created_at"),"#12a58c"),line("Completed",count(tasks.filter(isDone),"updated_at"),"#0f5c50")]},options:base(true)});
+
+  const SV={VAT:/vat/i,Tax:/tax/i,Books:/book|account/i,TDS:/tds/i,OCR:/ocr/i};
+  const sv=Object.values(SV).map(r=>clients.filter(c=>r.test(c.services||"")).length);
+  sv.push(clients.filter(c=>c.services&&!Object.values(SV).some(r=>r.test(c.services))).length);
+  chart("cService",{type:"bar",data:{labels:[...Object.keys(SV),"Other"],datasets:[{label:"Clients",data:sv,backgroundColor:sv.map((_,i)=>i%2?"#12a58c":"#0f5c50"),borderRadius:8,maxBarThickness:24}]},options:base(false)});
+
+  const ms=months(12), mk=ms.map(monthOf);
+  chart("cGrowth",{type:"line",data:{labels:ms.map(d=>d.toLocaleDateString("en-GB",{month:"short"})),datasets:[line("Total clients",mk.map(k=>clients.filter(c=>!c.created_at||monthOf(c.created_at)<=k).length),"#12a58c")]},options:base(false)});
+
+  const st=STAGES.map(s=>tasks.filter(t=>statusOf(t)===s).length), any=st.some(Boolean);
+  chart("cStatus",{type:"doughnut",data:{labels:any?STAGES:["No tasks"],datasets:[{data:any?st:[1],backgroundColor:any?["#94b3ae","#12a58c","#e8a23a","#5b8def","#0f5c50"]:["#cfe3df"],borderWidth:0,hoverOffset:8}]},options:{...base(true,{}),cutout:"68%",interaction:{mode:"nearest",intersect:true}}});
+}
+
+/* ================= CLIENTS ================= */
 function filteredClients(){
- const q=$("clientSearch").value.toLowerCase(),f=$("clientFilter").value;
- return clients.filter(c=>[c.name,c.pan,c.phone,c.services].join(" ").toLowerCase().includes(q)&&(!f||{vat:isVat,pvt:isPvt,due:isDue}[f](c)));
+  const q=$("cq").value.trim().toLowerCase(), sort=$("cSort").value;
+  return clients.filter(c=>[c.name,c.pan,c.phone,c.person,c.services].join(" ").toLowerCase().includes(q) && (!cFilter||{vat:isVat,pvt:isPvt,due:isDue}[cFilter](c)))
+    .sort((a,b)=>sort==="new"?(b.created_at||"").localeCompare(a.created_at||""):sort==="due"?(a.tax_due||"9").localeCompare(b.tax_due||"9"):(a.name||"").localeCompare(b.name||""));
 }
 function renderClients(){
- const k=$("clientSort").value,all=filteredClients().slice().sort((a,b)=>k==="new"?(b.created_at||"").localeCompare(a.created_at||""):k==="due"?(a.tax_due||"9").localeCompare(b.tax_due||"9"):(a.name||"").localeCompare(b.name||""));
- const pages=Math.max(1,Math.ceil(all.length/25));page=Math.min(page,pages-1);
- $("pager").innerHTML=`<button class="secondary" onclick="turn(-1)" ${page?"":"disabled"}>← Prev</button><span class="muted">${all.length} clients · page ${page+1}/${pages}</span><button class="secondary" onclick="turn(1)" ${page<pages-1?"":"disabled"}>Next →</button>`;
- $("clientRows").innerHTML=all.slice(page*25,page*25+25).map(c=>`<tr><td><button class="link" onclick="viewClient('${c.id}')">${esc(c.name)}</button><br><span class="muted">${esc(c.email||"")}</span></td><td>${esc(c.pan||"—")}<br><span class="muted">${esc(c.business_type||"")}</span></td><td>${esc(c.person||"")}<br>${esc(c.phone||"")}</td><td>${esc(c.services||"—")}</td><td><div class="actions"><button class="secondary" onclick="editClient('${c.id}')">Edit</button><button class="danger" onclick="deleteClient('${c.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="5">No client records found.</td></tr>';
+  $("cChips").innerHTML=[["","All",clients.length],["vat","VAT registered",clients.filter(isVat).length],["pvt","Private Limited",clients.filter(isPvt).length],["due","Due / Overdue",clients.filter(isDue).length]]
+    .map(([v,l,n])=>`<button class="chip ${cFilter===v?"on":""}" data-act="cFilter" data-v="${v}">${l}<b>${n}</b></button>`).join("");
+  const all=filteredClients(), pages=Math.max(1,Math.ceil(all.length/PAGE_SIZE)); page=Math.min(page,pages-1);
+  const rows=all.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+  if(!rows.length) $("clientList").innerHTML='<p class="empty">No client records found.</p>';
+  else if(cMode==="cards") $("clientList").innerHTML=`<div class="grid-cards">${rows.map(c=>`<button class="ccard" data-act="viewClient" data-id="${esc(c.id)}"><span class="av">${esc(initials(c.name))}</span><b>${esc(c.name)}</b><span class="muted">PAN ${esc(c.pan||"—")} · ${esc(c.phone||"")}</span><p class="muted">${esc(c.services||"No services")}</p>${isDue(c)?'<span class="badge amber">Due soon / overdue</span>':'<span class="badge">OK</span>'}</button>`).join("")}</div>`;
+  else $("clientList").innerHTML=`<div class="scroll"><table><thead><tr><th>Client</th><th>PAN / Type</th><th>Contact</th><th>Services</th><th>Actions</th></tr></thead><tbody>${rows.map(c=>`<tr><td><button class="link" data-act="viewClient" data-id="${esc(c.id)}">${esc(c.name)}</button><br><span class="muted">${esc(c.email||"")}</span></td><td>${esc(c.pan||"—")}<br><span class="muted">${esc(c.business_type||"")}</span></td><td>${esc(c.person||"")}<br><span class="muted">${esc(c.phone||"")}</span></td><td>${esc(c.services||"—")}</td><td><div class="acts"><button class="btn soft sm" data-act="editClient" data-id="${esc(c.id)}">Edit</button><button class="btn red sm" data-act="delClient" data-id="${esc(c.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
+  $("pager").innerHTML=`<button class="btn soft sm" data-act="page" data-n="-1" ${page?"":"disabled"}>← Prev</button><span class="muted">${all.length} clients · page ${page+1}/${pages}</span><button class="btn soft sm" data-act="page" data-n="1" ${page<pages-1?"":"disabled"}>Next →</button>`;
 }
-window.viewClient=id=>{
- const c=clients.find(x=>String(x.id)===String(id));if(!c)return;setClientForm(c);
- $("viewTitle").textContent=c.name;
- const info=[...document.querySelectorAll("#clientForm .field")].map(f=>{const v=f.querySelector("input,textarea").value;return v?`<div><label>${esc(f.querySelector("label").textContent.replace(" *",""))}</label>${esc(v)}</div>`:"";}).join("");
- const work=tasks.filter(t=>t.client_id===c.id).map(t=>`<p>${esc(t.title)} <span class="status">${esc(statusOf(t))}</span></p>`).join("")||"No tasks.";
- $("viewBody").innerHTML=`<div class="grid">${info}</div><h3>Work</h3>${work}`;openModal("viewModal");
-};
-function filteredTasks(){
- const q=$("taskSearch").value.toLowerCase(),s=$("fStatus").value,p=$("fPriority").value;
- return tasks.filter(t=>(t.title+" "+clientName(t.client_id)+" "+(t.notes||"")).toLowerCase().includes(q)&&(!s||(s==="open"?statusOf(t)!=="Done":s==="overdue"?late(t):statusOf(t)===s))&&(!p||(t.priority||"medium")===p));
+function viewClient(id){
+  const c=clientById(id); if(!c) return;
+  const info=FIELDS.slice(1).filter(f=>c[f[0]]).map(([k,l,type])=>`<div><label>${esc(l)}</label>${esc(type==="date"?dateText(c[k]):c[k])}</div>`).join("");
+  const work=tasks.filter(t=>String(t.client_id)===String(id));
+  const tel=String(c.phone||"").replace(/[^\d+]/g,"");
+  openDrawer(c.name,`<div class="acts"><button class="btn sm" data-act="addTask" data-client="${esc(c.id)}">+ Add task</button><button class="btn soft sm" data-act="editClient" data-id="${esc(c.id)}">Edit</button>${tel?`<a class="btn soft sm" style="text-decoration:none" href="tel:${tel}">Call</a>`:""}${c.email?`<a class="btn soft sm" style="text-decoration:none" href="mailto:${encodeURIComponent(c.email).replace("%40","@")}">Email</a>`:""}</div>
+    <div class="kv">${info||'<p class="muted">No extra details.</p>'}</div><h2 style="font-size:15px;color:var(--head)">Work history (${work.filter(isDone).length}/${work.length} done)</h2>
+    ${work.map(t=>`<button class="item" data-act="editTask" data-id="${esc(t.id)}"><span class="grow"><b>${esc(t.title)}</b><span class="muted">${dateText(t.deadline)}</span></span>${statusBadge(statusOf(t))}</button>`).join("")||'<p class="empty">No tasks.</p>'}`);
 }
-function renderTasks(){
- const rows=filteredTasks();
- show("board",board);show("taskTable",!board);
- $("taskRows").innerHTML=rows.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||"")}</span></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}${late(t)?'<br><span class="error">Overdue</span>':""}</td><td>${priorityText(t.priority)}</td><td><span class="status">${esc(statusOf(t))}</span></td><td><div class="actions">${statusOf(t)!=="Done"?`<button onclick="moveTask('${t.id}','Done')">✓ Done</button>`:""}<button class="secondary" onclick="editTask('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6">No tasks found.</td></tr>';
- $("board").innerHTML=STAGES.map(s=>{const l=rows.filter(t=>statusOf(t)===s);return `<div class="col"><b>${s} (${l.length})</b>${l.map(t=>`<div class="tk"><b>${esc(t.title)}</b><div class="muted">${esc(clientName(t.client_id))} · ${dateText(t.deadline)}</div><select onchange="moveTask('${t.id}',this.value)">${STAGES.map(x=>`<option${x===s?" selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>`;}).join("");
+function clientForm(id){
+  const c=id?clientById(id):{}; if(!c) return; closeDrawer();
+  openModal(id?"Edit client":"Add client",`<form id="clientForm" data-id="${esc(id||"")}"><div class="form">${FIELDS.map(([k,l,type])=>`<div class="${type==="area"||type==="wide"?"wide":""}"><label for="f_${k}">${l}</label>${type==="area"?`<textarea id="f_${k}" name="${k}">${esc(c[k])}</textarea>`:`<input id="f_${k}" name="${k}" type="${type==="wide"?"text":type}" value="${esc(c[k])}" ${k==="name"?"required":""}>`}</div>`).join("")}</div><button class="btn" style="margin-top:16px">Save client</button></form>`);
 }
-window.moveTask=async(id,s)=>{const {error}=await db.from("tasks").update({workflow_status:s,status:statusEnum(s),updated_at:new Date().toISOString()}).eq("id",id);if(error){alert(error.message);return;}await loadData();};
-function downloadFile(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function csv(name,head,rows){const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};downloadFile(name+"-"+localDay()+".csv","\ufeff"+[head,...rows].map(r=>r.map(cell).join(",")).join("\n"),"text/csv");}
-function fillClientOptions(selected=""){
- $("tClient").innerHTML='<option value="">No client selected</option>'+clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
- $("tClient").value=selected;
+async function saveClient(form){
+  const id=form.dataset.id, payload={updated_at:new Date().toISOString()};
+  FIELDS.forEach(([k,,type])=>{ const v=form.elements.namedItem(k).value; payload[k]=type==="date"?(v||null):v.trim(); });
+  if(!payload.name) return toast("Client name is required.",true);
+  const dup=payload.pan&&clients.find(c=>(c.pan||"").trim()===payload.pan&&String(c.id)!==id);
+  if(dup) return toast("This PAN already belongs to "+dup.name,true);
+  const q=id?db.from("clients").update(payload).eq("id",id):db.from("clients").insert({...payload,created_by:user.id});
+  if(await write(q,"Client saved")) closeModal();
 }
-function openModal(id){$(id).style.display="flex";}
-function closeModal(id){$(id).style.display="none";}
-function resetClientForm(){ $("clientForm").reset();$("clientId").value="";$("clientModalTitle").textContent="Add client";msg("clientMessage",""); }
-function resetTaskForm(){ $("taskForm").reset();$("taskId").value="";$("taskModalTitle").textContent="Add task";$("tPriority").value="medium";msg("taskMessage",""); }
-function setClientForm(c){
- const map={clientId:"id",cName:"name",cPan:"pan",cPerson:"person",cPhone:"phone",cEmail:"email",cType:"business_type",cServices:"services",cVat:"vat",cIrdUser:"ird_user",cIrdNote:"ird_credential_note",cOcrUser:"ocr_user",cOcrNote:"ocr_credential_note",cTaxDue:"tax_due",cLoanDue:"loan_due",cVatUpto:"vat_upto",cOcrUpto:"ocr_upto",cTaxUpto:"tax_upto",cTdsUpto:"tds_upto",cAddress:"address",cNotes:"notes"};
- Object.entries(map).forEach(([id,key])=>$(id).value=c[key]||"");
+async function deleteClient(id){
+  const c=clientById(id); if(!c) return;
+  const n=tasks.filter(t=>String(t.client_id)===String(id)).length;
+  if(await ask(`Delete client "${c.name}"?${n?`\nThis client has ${n} linked task(s).`:""}\nDownload a backup first if unsure.`,"Delete",true)) await write(db.from("clients").delete().eq("id",id),"Client deleted");
 }
-window.editClient=id=>{const c=clients.find(x=>x.id===id);if(!c)return;setClientForm(c);$("clientModalTitle").textContent="Edit client";openModal("clientModal");};
-window.deleteClient=async id=>{const c=clients.find(x=>x.id===id);if(!confirm(`Delete client "${c?.name||""}"?`))return;const {error}=await db.from("clients").delete().eq("id",id);if(error){alert(error.message);return;}await loadData();};
-window.editTask=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;resetTaskForm();$("taskId").value=t.id;$("tTitle").value=t.title||"";$("tDeadline").value=t.deadline||"";$("tPriority").value=t.priority||"medium";$("tStatus").value=statusOf(t);$("tNotes").value=t.notes||"";fillClientOptions(t.client_id||"");$("taskModalTitle").textContent="Edit task";openModal("taskModal");};
-window.deleteTask=async id=>{if(!confirm("Delete this task?"))return;const {error}=await db.from("tasks").delete().eq("id",id);if(error){alert(error.message);return;}await loadData();};
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginBtn").disabled=true;msg("loginMessage","Checking account...",false);
- const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error){msg("loginMessage",error.message);$("loginBtn").disabled=false;return;}
- try{await verifyAdmin(data.user);appView();await loadData();}catch(err){await db.auth.signOut();msg("loginMessage",err.message||"Admin verification failed.");loginView();}
- $("loginBtn").disabled=false;
-});
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;loginView();};
-$("addClientBtn").onclick=()=>{resetClientForm();openModal("clientModal");};
-$("addTaskBtn").onclick=()=>{resetTaskForm();fillClientOptions();openModal("taskModal");};
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
- ["dashboard","clients","tasks","backup"].forEach(t=>show(t+"Tab",t===b.dataset.tab));
-});
-$("clientSearch").oninput=renderClients;$("taskSearch").oninput=renderTasks;
-$("refreshBtn").onclick=()=>loadData().catch(e=>{$("appMessage").textContent=e.message;});
-$("clientForm").addEventListener("submit",async e=>{
- e.preventDefault();$("saveClientBtn").disabled=true;msg("clientMessage","Saving...",false);
- const payload={name:$("cName").value.trim(),pan:$("cPan").value,person:$("cPerson").value,phone:$("cPhone").value,email:$("cEmail").value,address:$("cAddress").value,business_type:$("cType").value,services:$("cServices").value,vat:$("cVat").value,ird_user:$("cIrdUser").value,ird_credential_note:$("cIrdNote").value,ocr_user:$("cOcrUser").value,ocr_credential_note:$("cOcrNote").value,tax_due:$("cTaxDue").value||null,loan_due:$("cLoanDue").value||null,vat_upto:$("cVatUpto").value,ocr_upto:$("cOcrUpto").value,tax_upto:$("cTaxUpto").value,tds_upto:$("cTdsUpto").value,notes:$("cNotes").value,updated_at:new Date().toISOString()};
- const id=$("clientId").value;
- const dup=payload.pan.trim()&&clients.find(c=>(c.pan||"").trim()===payload.pan.trim()&&String(c.id)!==id);
- if(dup){msg("clientMessage","This PAN already belongs to "+dup.name);$("saveClientBtn").disabled=false;return;}
- const result=id?await db.from("clients").update(payload).eq("id",id):await db.from("clients").insert({...payload,created_by:currentUser.id});
- if(result.error)msg("clientMessage",result.error.message);else{closeModal("clientModal");await loadData();}
- $("saveClientBtn").disabled=false;
-});
-$("taskForm").addEventListener("submit",async e=>{
- e.preventDefault();$("saveTaskBtn").disabled=true;msg("taskMessage","Saving...",false);
- const s=$("tStatus").value;
- const payload={title:$("tTitle").value.trim(),client_id:$("tClient").value||null,deadline:$("tDeadline").value||null,priority:$("tPriority").value,workflow_status:s,status:statusEnum(s),notes:$("tNotes").value,updated_at:new Date().toISOString()};
- const id=$("taskId").value;const result=id?await db.from("tasks").update(payload).eq("id",id):await db.from("tasks").insert({...payload,created_by:currentUser.id});
- if(result.error)msg("taskMessage",result.error.message);else{closeModal("taskModal");await loadData();}
- $("saveTaskBtn").disabled=false;
-});
-$("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),clients,tasks},null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ATS-office-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);
- try{localStorage.setItem("atsBackup",new Date().toLocaleString());}catch(e){}showBackup();
+/* ================= WORK ================= */
+function filteredTasks(){
+  const q=$("tq").value.trim().toLowerCase(), s=$("fStatus").value, p=$("fPriority").value, cl=$("fClient").value;
+  return tasks.filter(t=>[t.title,clientName(t.client_id),t.notes].join(" ").toLowerCase().includes(q)
+    && (!s||(s==="open"?!isDone(t):s==="overdue"?late(t):statusOf(t)===s)) && (!p||(t.priority||"medium")===p) && (!cl||String(t.client_id)===cl))
+    .sort((a,b)=>(a.deadline||"9").localeCompare(b.deadline||"9"));
+}
+function renderWork(){
+  const rows=filteredTasks();
+  if(tMode==="board"){
+    $("workList").innerHTML=`<div class="board">${STAGES.map(s=>{ const l=rows.filter(t=>statusOf(t)===s);
+      return `<div class="lane" data-stage="${s}"><h3>${s}<span>${l.length}</span></h3>${l.map(t=>`<div class="tk ${esc(t.priority)}" draggable="true" data-id="${esc(t.id)}"><button class="link" data-act="editTask" data-id="${esc(t.id)}">${esc(t.title)}</button><div class="muted">${esc(clientName(t.client_id))}</div>${t.deadline?`<span class="badge ${late(t)?"red":"grey"}">${dateText(t.deadline)}</span> `:""}<span class="badge ${t.priority==="high"?"red":"grey"}">${priorityText(t.priority)}</span><select data-move="${esc(t.id)}" aria-label="Status">${STAGES.map(x=>`<option${x===s?" selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>`; }).join("")}</div>`;
+  }else{
+    $("workList").innerHTML=rows.length?`<div class="acts" style="margin-bottom:9px"><button class="btn sm" data-act="bulkDone">✓ Mark selected done</button></div><div class="scroll"><table><thead><tr><th><input type="checkbox" id="pickAll" aria-label="Select all"></th><th>Task</th><th>Client</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(t=>`<tr><td><input type="checkbox" class="pick" value="${esc(t.id)}" aria-label="Select task"></td><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.notes||"")}</span></td><td>${esc(clientName(t.client_id))}</td><td>${dateText(t.deadline)}${late(t)?'<br><span class="badge red">Overdue</span>':""}</td><td>${priorityText(t.priority)}</td><td>${statusBadge(statusOf(t))}</td><td><div class="acts">${isDone(t)?"":`<button class="btn sm" data-act="done" data-id="${esc(t.id)}">✓ Done</button>`}<button class="btn soft sm" data-act="editTask" data-id="${esc(t.id)}">Edit</button><button class="btn soft sm" data-act="repeat" data-id="${esc(t.id)}" title="Copy to next month">↻ Next month</button><button class="btn red sm" data-act="delTask" data-id="${esc(t.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">No tasks found.</p>';
+  }
+}
+const moveTask = (id,s) => write(db.from("tasks").update({workflow_status:s,status:statusEnum(s),updated_at:new Date().toISOString()}).eq("id",id), "Moved to "+s);
+function taskForm(id, clientId){
+  const t=id?taskById(id):{client_id:clientId,priority:"medium"}; if(!t) return; closeDrawer();
+  const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel??"")?" selected":""}>${esc(l)}</option>`;
+  openModal(id?"Edit task":"Add task",`<form id="taskForm" data-id="${esc(id||"")}"><div class="form">
+    <div class="wide"><label for="t_title">Task title *</label><input id="t_title" name="title" required value="${esc(t.title)}"></div>
+    <div><label>Client</label><select name="client_id">${opt("","No client selected",t.client_id||"")}${sortedClients().map(c=>opt(c.id,c.name,t.client_id)).join("")}</select></div>
+    <div><label>Deadline</label><input name="deadline" type="date" value="${esc(t.deadline)}"></div>
+    <div><label>Priority</label><select name="priority">${opt("medium","Normal",t.priority)}${opt("high","High",t.priority)}${opt("low","Low",t.priority)}</select></div>
+    <div><label>Status</label><select name="status">${STAGES.map(s=>opt(s,s,statusOf(t))).join("")}</select></div>
+    <div class="wide"><label>Notes</label><textarea name="notes">${esc(t.notes)}</textarea></div></div>
+    <div class="acts" style="margin-top:16px"><button class="btn">Save task</button>${id?`<button type="button" class="btn soft" data-act="repeat" data-id="${esc(id)}">↻ Next month</button><button type="button" class="btn red" data-act="delTask" data-id="${esc(id)}">Delete</button>`:""}</div></form>`);
+}
+async function saveTask(form){
+  const f=n=>form.elements.namedItem(n).value, id=form.dataset.id, s=f("status");
+  const payload={title:f("title").trim(),client_id:f("client_id")||null,deadline:f("deadline")||null,priority:f("priority"),workflow_status:s,status:statusEnum(s),notes:f("notes"),updated_at:new Date().toISOString()};
+  if(!payload.title) return toast("Task title is required.",true);
+  const q=id?db.from("tasks").update(payload).eq("id",id):db.from("tasks").insert({...payload,created_by:user.id});
+  if(await write(q,"Task saved")) closeModal();
+}
+async function deleteTask(id){ if(await ask("Delete this task?","Delete",true) && await write(db.from("tasks").delete().eq("id",id),"Task deleted")) closeModal(); }
+function nextMonth(d){ if(!d) return null; const [y,m,day]=d.split("-").map(Number); return iso(new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate()))); }
+async function repeatTask(id){
+  const t=taskById(id); if(!t) return; const deadline=nextMonth(t.deadline);
+  if(!await ask(`Copy "${t.title}" as a new task${deadline?" due "+dateText(deadline):""}?`,"Create")) return;
+  if(await write(db.from("tasks").insert({title:t.title,client_id:t.client_id,deadline,priority:t.priority||"medium",workflow_status:"Not started",status:"pending",notes:t.notes||"",updated_at:new Date().toISOString(),created_by:user.id}),"Task created")) closeModal();
+}
+function bulkForm(){
+  openModal("Monthly work generator",`<form id="bulkForm"><p class="muted" style="margin-bottom:12px">Ek patak ma dherai client ko lagi same task banaunuhos (e.g. monthly VAT return).</p><div class="form">
+    <div class="wide"><label>Task title *</label><input name="title" required placeholder="VAT return - Poush"></div>
+    <div><label>For</label><select name="group"><option value="vat">VAT registered clients</option><option value="pvt">Private Limited clients</option><option value="all">All clients</option></select></div>
+    <div><label>Deadline *</label><input name="deadline" type="date" required></div>
+    <div><label>Priority</label><select name="priority"><option value="medium">Normal</option><option value="high">High</option><option value="low">Low</option></select></div></div><button class="btn" style="margin-top:16px">Create tasks</button></form>`);
+}
+async function bulkCreate(form){
+  const f=n=>form.elements.namedItem(n).value, title=f("title").trim(), deadline=f("deadline"), g=f("group");
+  const list=clients.filter(c=>g==="all"||(g==="vat"?isVat(c):isPvt(c)))
+    .filter(c=>!tasks.some(t=>String(t.client_id)===String(c.id)&&t.title===title&&t.deadline===deadline));
+  if(!title||!list.length) return toast("No new tasks to create.",true);
+  if(!await ask(`Create ${list.length} task(s) "${title}" due ${dateText(deadline)}?`,"Create")) return;
+  const now=new Date().toISOString();
+  const rows=list.map(c=>({title,client_id:c.id,deadline,priority:f("priority"),workflow_status:"Not started",status:"pending",notes:"",updated_at:now,created_by:user.id}));
+  if(await write(db.from("tasks").insert(rows),`${rows.length} tasks created`)) closeModal();
+}
+
+/* ================= COMPLIANCE ================= */
+function renderCompliance(){
+  const q=$("pq").value.trim().toLowerCase(), f=$("pFilter").value;
+  const rows=sortedClients().filter(c=>[c.name,c.pan].join(" ").toLowerCase().includes(q)&&(!f||{vat:isVat,pvt:isPvt,due:isDue}[f](c)));
+  $("complianceList").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>Client</th><th>PAN</th><th>VAT upto</th><th>OCR upto</th><th>Tax upto</th><th>TDS upto</th><th>Tax due</th><th>Loan due</th></tr></thead><tbody>${rows.map(c=>`<tr><td><button class="link" data-act="viewClient" data-id="${esc(c.id)}">${esc(c.name)}</button></td><td>${esc(c.pan||"—")}</td><td>${esc(c.vat_upto||"—")}</td><td>${esc(c.ocr_upto||"—")}</td><td>${esc(c.tax_upto||"—")}</td><td>${esc(c.tds_upto||"—")}</td><td>${dueBadge(c.tax_due)}</td><td>${dueBadge(c.loan_due)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">No clients found.</p>';
+}
+
+/* ================= BACKUP + CSV ================= */
+function renderBackup(){
+  statCards($("backupStats"),[
+    {label:"Clients",icon:"users",value:clients.length,note:"records loaded",go:{goto:"clients"}},
+    {label:"Tasks",icon:"check",value:tasks.length,note:"records loaded",go:{goto:"work",status:""}}
+  ]);
+  const v=store.get("atsBackupAt"), days=v?Math.floor((Date.now()-v)/864e5):null;
+  $("lastBackup").innerHTML=`Last backup on this computer: <b>${v?new Date(+v).toLocaleString():"never"}</b> ${days===null||days>=7?'<span class="badge amber">Backup recommended</span>':'<span class="badge">Up to date</span>'}`;
+}
+function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+function exportJson(){
+  if(!lastLoad) return toast("Data is still loading.",true);
+  download(`ATS-office-backup-${localDay()}.json`, JSON.stringify({exported_at:new Date().toISOString(),clients,tasks},null,2), "application/json");
+  store.set("atsBackupAt",Date.now()); toast("Backup downloaded"); if(tab==="backup") renderBackup();
+}
+function csv(name,head,rows){
+  const cell=v=>{ v=String(v??""); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }; // blocks Excel formula injection
+  download(`${name}-${localDay()}.csv`, "\ufeff"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+}
+const headerOf = f => f[1].replace(" *","");
+const csvClients = () => csv("clients", FIELDS.map(headerOf), filteredClients().map(c=>FIELDS.map(f=>c[f[0]])));
+const csvTasks = () => csv("tasks",["Task","Client","Deadline","Priority","Status","Notes"], filteredTasks().map(t=>[t.title,clientName(t.client_id),t.deadline,priorityText(t.priority),statusOf(t),t.notes]));
+function parseCsv(text){
+  const out=[]; let row=[], v="", q=false;
+  text=text.replace(/^\ufeff/,"");
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){v+='"';i++;} else q=false; } else v+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===","){ row.push(v); v=""; }
+    else if(ch==="\n"){ row.push(v.replace(/\r$/,"")); out.push(row); row=[]; v=""; }
+    else v+=ch;
+  }
+  if(v||row.length){ row.push(v); out.push(row); }
+  return out.filter(r=>r.some(x=>x.trim()));
+}
+async function importCsv(file){
+  const [head,...body]=parseCsv(await file.text());
+  if(!head) return toast("Empty file.",true);
+  const norm=s=>s.trim().toLowerCase();
+  const alias={name:"name","client":"name",type:"business_type",contact:"person",vat:"vat","tax due":"tax_due","loan due":"loan_due"};
+  const keys=head.map(h=>FIELDS.find(f=>norm(headerOf(f))===norm(h)||f[0]===norm(h))?.[0]||alias[norm(h)]);
+  if(!keys.includes("name")) return toast('CSV needs a "Client / Business name" column. Use Export CSV as a template.',true);
+  const seen=new Set(clients.map(c=>(c.pan||"").trim()).filter(Boolean)), names=new Set(clients.map(c=>norm(c.name||"")));
+  const rows=[]; let skipped=0, badDates=0; const now=new Date().toISOString();
+  for(const r of body){
+    const o={}; FIELDS.forEach(([k,,type])=>o[k]=type==="date"?null:"");
+    keys.forEach((k,i)=>{ if(!k) return; let v=(r[i]||"").trim().replace(/^'(?=[=+\-@])/,"");
+      if(FIELDS.find(f=>f[0]===k)[2]==="date"){ if(v&&!(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v)))){ badDates++; v=""; } o[k]=v||null; } else o[k]=v; });
+    if(!o.name || (o.pan?seen.has(o.pan):names.has(norm(o.name)))){ skipped++; continue; }
+    if(o.pan) seen.add(o.pan); names.add(norm(o.name));
+    rows.push({...o,updated_at:now,created_by:user.id});
+  }
+  if(!rows.length) return toast(`Nothing to import (${skipped} duplicate or empty rows).`,true);
+  if(await ask(`Import ${rows.length} new client(s)?\nSkipped (duplicate/empty): ${skipped}${badDates?`\n${badDates} date(s) are not YYYY-MM-DD and will be left empty.`:""}`,"Import"))
+    await write(db.from("clients").insert(rows),`${rows.length} clients imported`);
+}
+async function restore(file){
+  let data; try{ data=JSON.parse(await file.text()); }catch(e){ return toast("This is not a valid JSON file.",true); }
+  if(!Array.isArray(data.clients)||!Array.isArray(data.tasks)) return toast("This is not an ATS backup file.",true);
+  const c=data.clients.filter(x=>!clientById(x.id)), t=data.tasks.filter(x=>!taskById(x.id));
+  if(!c.length&&!t.length) return toast("Nothing is missing. Database already has all records.");
+  if(!await ask(`Restore ${c.length} client(s) and ${t.length} task(s)?\nExisting records will not be changed.`,"Restore")) return;
+  busy(true);
+  try{
+    for(const [table,rows] of [["clients",c],["tasks",t]]){
+      if(!rows.length) continue;
+      const {error}=await db.from(table).upsert(rows,{onConflict:"id",ignoreDuplicates:true});
+      if(error) throw error;
+    }
+    toast("Restore complete");
+  }catch(e){ toast("Restore failed: "+e.message,true); }
+  finally{ await loadData(); busy(false); }
+}
+
+/* ================= NOTIFICATIONS + SEARCH ================= */
+const alerts = () => dates().filter(x=>x.date<=localDay(x.kind==="Task"?7:30));
+const readKeys = () => { try{ return JSON.parse(store.get("atsRead"))||[]; }catch(e){ return []; } };
+function renderBell(){ const r=new Set(readKeys()), n=alerts().filter(a=>!r.has(a.key)).length; $("bellCount").textContent=n>99?"99+":n; $("bellCount").classList.toggle("hidden",!n); }
+function openBell(){
+  const list=alerts(); openDrawer("Notifications", list.map(upCard).join("")||'<p class="empty">Nothing due.</p>');
+  store.set("atsRead",JSON.stringify(list.map(a=>a.key))); renderBell();
+}
+function openSearch(){
+  openModal("Search",'<input type="search" id="gq" placeholder="Client, PAN, phone, service or task" autocomplete="off"><div id="gr" style="margin-top:10px"></div>',true);
+  $("gq").oninput=()=>{
+    const q=$("gq").value.trim().toLowerCase(), has=a=>a.join(" ").toLowerCase().includes(q);
+    if(!q){ $("gr").innerHTML=""; return; }
+    const c=clients.filter(c=>has([c.name,c.pan,c.phone,c.services])).slice(0,8), t=tasks.filter(t=>has([t.title,t.notes,clientName(t.client_id)])).slice(0,8);
+    const row=(act,id,title,sub)=>`<button class="item" data-act="${act}" data-id="${esc(id)}"><span class="grow"><b>${esc(title)}</b><span class="muted">${esc(sub)}</span></span></button>`;
+    $("gr").innerHTML=c.map(x=>row("viewClient",x.id,x.name,"Client · PAN "+(x.pan||"—"))).join("")+t.map(x=>row("editTask",x.id,x.title,"Task · "+clientName(x.client_id))).join("")||'<p class="empty">No results.</p>';
+  };
+}
+function toggleTheme(){ const d=document.body.classList.toggle("dark"); store.set("atsDark",d?"1":""); if(tab==="dashboard") renderCharts(); }
+
+/* ================= EVENTS ================= */
+const ACTIONS = {
+  logout, menu:()=>$("side").classList.toggle("open"), search:openSearch, bell:openBell, theme:toggleTheme,
+  refresh:()=>loadData(), closeModal, closeDrawer, print:()=>window.print(), exportJson, csvClients, csvTasks, bulkCreate:bulkForm,
+  addClient:()=>clientForm(), addTask:el=>taskForm(null,el.dataset.client),
+  viewClient:el=>{closeModal();viewClient(el.dataset.id)}, editClient:el=>clientForm(el.dataset.id), delClient:el=>deleteClient(el.dataset.id),
+  editTask:el=>{closeModal();taskForm(el.dataset.id)}, delTask:el=>deleteTask(el.dataset.id), repeat:el=>repeatTask(el.dataset.id), done:el=>moveTask(el.dataset.id,"Done"),
+  bulkDone:async()=>{ const ids=$$(".pick:checked").map(x=>x.value); if(!ids.length) return toast("Select tasks first.",true);
+    if(await ask(`Mark ${ids.length} task(s) as Done?`,"Mark done")) await write(db.from("tasks").update({workflow_status:"Done",status:"completed",updated_at:new Date().toISOString()}).in("id",ids),"Tasks completed"); },
+  importCsv:()=>$("csvFile").click(), restore:()=>$("jsonFile").click(),
+  cFilter:el=>{cFilter=el.dataset.v;page=0;renderClients()}, page:el=>{page+=+el.dataset.n;renderClients()},
+  month:el=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()+ +el.dataset.n,1);renderCalendar()},
+  day:el=>openDrawer(dateText(el.dataset.day), dates().filter(x=>x.date===el.dataset.day).map(upCard).join("")||'<p class="empty">No deadlines on this day.</p>')
 };
-function showBackup(){let v;try{v=localStorage.getItem("atsBackup");}catch(e){}$("lastBackup").textContent="Last backup on this computer: "+(v||"never");}
-showBackup();
-$("clientFilter").onchange=renderClients;$("fStatus").onchange=$("fPriority").onchange=renderTasks;
-$("viewBtn").onclick=()=>{board=!board;$("viewBtn").textContent=board?"Table view":"Board view";renderTasks();};
-$("csvClients").onclick=()=>csv("clients",["Name","PAN","Type","Contact","Phone","Email","Services","VAT","Tax due","Loan due"],filteredClients().map(c=>[c.name,c.pan,c.business_type,c.person,c.phone,c.email,c.services,c.vat,c.tax_due,c.loan_due]));
-$("csvTasks").onclick=()=>csv("tasks",["Task","Client","Deadline","Priority","Status","Notes"],filteredTasks().map(t=>[t.title,clientName(t.client_id),t.deadline,priorityText(t.priority),statusOf(t),t.notes]));
-$("themeBtn").onclick=()=>{const d=document.body.classList.toggle("dark");try{localStorage.setItem("atsDark",d?"1":"");}catch(e){}};
-try{if(localStorage.getItem("atsDark"))document.body.classList.add("dark");}catch(e){}
-let page=0;const graphs={};
-window.turn=n=>{page+=n;renderClients();};
-function draw(id,type,labels,sets){if(!window.Chart)return;graphs[id]?.destroy();const has=sets.some(x=>x.data.some(Boolean));$(id).parentNode.dataset.empty=has?"":"1";graphs[id]=new Chart($(id),{type,data:{labels:has?labels:["No data"],datasets:has?sets:[{data:[type==="doughnut"?1:0],backgroundColor:"#ccd7e3",label:"No data"}]},options:{maintainAspectRatio:false}});}
-const monthOf=d=>{if(!d)return"";const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
-function charts(){
- const n=+$("range").value,now=new Date(),m=[...Array(n)].map((_,i)=>monthOf(new Date(now.getFullYear(),now.getMonth()-n+1+i,1)));
- const count=(list,key)=>m.map(x=>list.filter(r=>monthOf(r[key])===x).length);
- draw("gC","line",m,[{label:"New clients",data:count(clients,"created_at"),borderColor:"#1674c8",tension:.3}]);
- draw("mC","bar",m,[{label:"Created",data:count(tasks,"created_at"),backgroundColor:"#1674c8"},{label:"Completed (by last update)",data:count(tasks.filter(t=>statusOf(t)==="Done"),"updated_at"),backgroundColor:"#22b8a7"}]);
- draw("sC","doughnut",STAGES,[{data:STAGES.map(x=>tasks.filter(t=>statusOf(t)===x).length),backgroundColor:["#94a3b8","#1674c8","#f59e0b","#8b5cf6","#16a34a"]}]);
- const sv={VAT:/vat/i,Tax:/tax/i,Bookkeeping:/book|account/i,TDS:/tds/i,OCR:/ocr/i};
- const d=Object.values(sv).map(r=>clients.filter(c=>r.test(c.services||"")).length);
- d.push(clients.filter(c=>c.services&&!Object.values(sv).some(r=>r.test(c.services))).length);
- draw("vC","bar",[...Object.keys(sv),"Other"],[{label:"Clients",data:d,backgroundColor:"#1674c8"}]);
-}
-function alerts(){
- const t=tasks.filter(t=>t.deadline&&t.deadline<=localDay(7)&&statusOf(t)!=="Done").map(t=>({k:"t"+t.id+t.deadline,d:t.deadline,x:"Task: "+t.title}));
- const c=clients.flatMap(c=>[["Tax",c.tax_due],["Loan",c.loan_due]].filter(([,d])=>d&&d<=localDay(30)).map(([n,d])=>({k:n+c.id+d,d,x:n+" due: "+c.name})));
- return [...t,...c].sort((a,b)=>a.d.localeCompare(b.d));
-}
-const seen=()=>{try{return JSON.parse(localStorage.getItem("atsRead"))||[];}catch(e){return[];}};
-function bell(){const r=seen(),n=alerts().filter(a=>!r.includes(a.k)).length;$("bellBtn").textContent="🔔 "+n;}
-function popup(title,html){$("viewTitle").textContent=title;$("viewBody").innerHTML=html;openModal("viewModal");}
-$("bellBtn").onclick=()=>{const r=seen();popup("Notifications",alerts().map(a=>`<p${r.includes(a.k)?' class="muted"':""}>${r.includes(a.k)?"":"● "}${esc(a.x)} — ${dateText(a.d)}${a.d<localDay()?' <span class="error">Overdue</span>':""}</p>`).join("")||"Nothing due.");try{localStorage.setItem("atsRead",JSON.stringify(alerts().map(a=>a.k)));}catch(e){}bell();};
-function find(){
- popup("Search",'<input id="gq" placeholder="Client, PAN, phone, service or task"><div id="gr"></div>');
- $("gq").oninput=()=>{const q=$("gq").value.trim().toLowerCase(),has=a=>a.join(" ").toLowerCase().includes(q);
-  const c=q?clients.filter(c=>has([c.name,c.pan,c.phone,c.services])).slice(0,8):[],t=q?tasks.filter(t=>has([t.title,t.notes,clientName(t.client_id),t.deadline])).slice(0,8):[];
-  $("gr").innerHTML=(c.length?"<h3>Clients</h3>":"")+c.map(c=>`<button class="secondary hit" onclick="viewClient('${c.id}')">${esc(c.name)}</button>`).join("")+(t.length?"<h3>Tasks</h3>":"")+t.map(t=>`<button class="secondary hit" onclick="closeModal('viewModal');editTask('${t.id}')">${esc(t.title)}</button>`).join("");};
- $("gq").focus();
-}
-$("findBtn").onclick=find;
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&currentUser){e.preventDefault();find();}if(e.key==="Escape")["viewModal","clientModal","taskModal"].forEach(closeModal);});
-const baseAll=renderAll;renderAll=function(){baseAll();charts();bell();};
-$("range").onchange=charts;
-$("clientSearch").oninput=$("clientFilter").onchange=$("clientSort").onchange=()=>{page=0;renderClients();};
-function go(tab,id,val){document.querySelector(`.nav button[data-tab="${tab}"]`).click();if(id){$(id).value=val;page=0;tab==="tasks"?renderTasks():renderClients();}}
-[["mClients","clients","clientFilter",""],["mTasks","tasks","fStatus",""],["mPending","tasks","fStatus","open"],["mDone","tasks","fStatus","Done"],["mOverdue","tasks","fStatus","overdue"],["mVat","clients","clientFilter","vat"],["mPvt","clients","clientFilter","pvt"],["mDue","clients","clientFilter","due"]].forEach(([m,...a])=>$(m).parentNode.onclick=()=>go(...a));
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act],[data-tab],[data-goto]");
+  if(!el){ if(e.target===$("side")) return; if(!e.target.closest(".side")) $("side").classList.remove("open"); return; }
+  if(el.dataset.tab) return go(el.dataset.tab);
+  if(el.dataset.goto!==undefined){
+    if(el.dataset.goto==="work"){ $("fStatus").value=el.dataset.status||""; $("tq").value=$("fPriority").value=$("fClient").value=""; }
+    else { cFilter=el.dataset.filter||""; $("cq").value=""; page=0; }
+    return go(el.dataset.goto);
+  }
+  if(el.dataset.act!=="menu") $("side").classList.remove("open");
+  ACTIONS[el.dataset.act]?.(el);
+});
+document.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.target, btn=e.submitter||form.querySelector("button");
+  if(btn.disabled) return; btn.disabled=true;
+  try{
+    if(form.id==="loginForm"){
+      $("loginMsg").textContent="Checking account...";
+      const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+      if(error) $("loginMsg").textContent=error.message;
+      else try{ await enter(data.user); $("loginMsg").textContent=""; }catch(err){ await logout(); $("loginMsg").textContent=err.message||"Admin verification failed."; }
+    }
+    else if(form.id==="clientForm") await saveClient(form);
+    else if(form.id==="taskForm") await saveTask(form);
+    else if(form.id==="bulkForm") await bulkCreate(form);
+    else if(form.id==="passForm"){
+      if($("p1").value!==$("p2").value) return toast("Passwords do not match.",true);
+      const {error}=await db.auth.updateUser({password:$("p1").value});
+      if(error) toast(error.message,true); else { form.reset(); toast("Password updated"); }
+    }
+  }catch(err){ toast(err.message||"Something went wrong.",true); }
+  finally{ btn.disabled=false; }
+});
+$("range").onclick=e=>{ const b=e.target.closest("[data-r]"); if(!b) return; range=b.dataset.r; [...$("range").children].forEach(x=>x.classList.toggle("on",x===b)); renderCharts(); };
+$("cMode").onclick=e=>{ const b=e.target.closest("[data-m]"); if(!b) return; cMode=b.dataset.m; [...$("cMode").children].forEach(x=>x.classList.toggle("on",x===b)); renderClients(); };
+$("tMode").onclick=e=>{ const b=e.target.closest("[data-m]"); if(!b) return; tMode=b.dataset.m; [...$("tMode").children].forEach(x=>x.classList.toggle("on",x===b)); renderWork(); };
+$("cq").oninput=$("cSort").onchange=()=>{page=0;renderClients()};
+$("tq").oninput=$("fStatus").onchange=$("fPriority").onchange=$("fClient").onchange=renderWork;
+$("pq").oninput=$("pFilter").onchange=renderCompliance;
+$("csvFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) importCsv(f); };
+$("jsonFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) restore(f); };
+document.addEventListener("change",e=>{
+  if(e.target.dataset.move) moveTask(e.target.dataset.move,e.target.value);
+  if(e.target.id==="pickAll") $$(".pick").forEach(x=>x.checked=e.target.checked);
+});
+/* Drag & drop on the board */
+let dragId=null;
+document.addEventListener("dragstart",e=>{ const t=e.target.closest?.(".tk"); if(!t) return; dragId=t.dataset.id; e.dataTransfer.setData("text/plain",dragId); t.classList.add("drag"); });
+document.addEventListener("dragend",()=>{ dragId=null; $$(".drag,.over").forEach(x=>x.classList.remove("drag","over")); });
+document.addEventListener("dragover",e=>{ const l=e.target.closest?.(".lane"); if(!l||!dragId) return; e.preventDefault(); $$(".lane.over").forEach(x=>x!==l&&x.classList.remove("over")); l.classList.add("over"); });
+document.addEventListener("drop",e=>{ const l=e.target.closest?.(".lane"); if(!l||!dragId) return; e.preventDefault(); const t=taskById(dragId); if(t&&statusOf(t)!==l.dataset.stage) moveTask(dragId,l.dataset.stage); });
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&user){ e.preventDefault(); openSearch(); }
+  if(e.key==="Escape"){ if(!$("confirmBox").classList.contains("hidden")) $("confirmNo").click(); else if(!$("modalBox").classList.contains("hidden")) closeModal(); else closeDrawer(); }
+});
+["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,resetIdle,{passive:true}));
+addEventListener("focus",()=>{ if(user&&Date.now()-lastLoad>120000&&$("modalBox").classList.contains("hidden")) loadData(); });
+
+/* ================= START ================= */
 async function start(){
- const {data,error}=await db.auth.getSession();
- if(error||!data.session){loginView();return;}
- try{await verifyAdmin(data.session.user);appView();await loadData();}
- catch(e){await db.auth.signOut();loginView();msg("loginMessage","Please sign in with an active admin account.");}
+  $$("i[data-i]").forEach(i=>i.innerHTML=icon(i.dataset.i));
+  if(store.get("atsDark")) document.body.classList.add("dark");
+  $("fStatus").innerHTML='<option value="">All status</option><option value="open">Open</option><option value="overdue">Overdue</option>'+STAGES.map(s=>`<option>${s}</option>`).join("");
+  if(!window.supabase){ showLogin(); $("loginMsg").textContent="Could not load the database library. Check internet and reload."; return; }
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  db.auth.onAuthStateChange(ev=>{ if(ev==="SIGNED_OUT") showLogin(); });
+  busy(true);
+  try{
+    const {data}=await db.auth.getSession();
+    if(!data.session) showLogin(); else await enter(data.session.user);
+  }catch(e){ await logout(); $("loginMsg").textContent="Please sign in with an active admin account."; }
+  finally{ busy(false); }
 }
-db.auth.onAuthStateChange((_event,session)=>{if(!session){loginView();}});
 start();
 </script>
 </body>
