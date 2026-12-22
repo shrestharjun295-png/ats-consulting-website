@@ -33,6 +33,251 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
 .footer-note{font-size:12px;color:var(--muted);margin-top:18px}
 @media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:14px}.top{padding:14px}}
 </style>
+/* ===== ATS PREMIUM DASHBOARD UPGRADE ===== */
+
+.dashboard-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.dashboard-heading h1 {
+  margin:0;
+  font-size:27px;
+  color:var(--navy);
+  letter-spacing:-.5px;
+}
+
+.dashboard-heading p {
+  margin:5px 0 0;
+  color:var(--muted);
+}
+
+.dashboard-date {
+  background:#eaf4ff;
+  color:#102b50;
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.dashboard-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:20px;
+}
+
+.stat-card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+  position:relative;
+  overflow:hidden;
+}
+
+.stat-card::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:100%;
+  background:var(--blue);
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+
+.stat-value {
+  font-size:32px;
+  font-weight:800;
+  color:var(--navy);
+  margin:9px 0 3px;
+}
+
+.stat-note {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.stat-card.warning::after {background:#e59a18}
+.stat-card.danger::after {background:#d64545}
+.stat-card.success::after {background:#16804a}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.dashboard-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  min-width:0;
+  box-shadow:0 5px 18px rgba(16,43,80,.035);
+}
+
+.dashboard-panel h2 {
+  margin:0 0 17px;
+  color:var(--navy);
+  font-size:17px;
+}
+
+.dashboard-panel .panel-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin:-10px 0 17px;
+}
+
+.progress-row {
+  margin-bottom:18px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.progress-track {
+  width:100%;
+  height:9px;
+  background:#edf1f6;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  border-radius:20px;
+  transition:width .3s ease;
+}
+
+.progress-blue {background:#1674c8}
+.progress-green {background:#16804a}
+.progress-orange {background:#e59a18}
+.progress-red {background:#d64545}
+
+.deadline-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.deadline-item:last-child {border-bottom:0}
+
+.deadline-title {
+  font-weight:700;
+  font-size:13px;
+  color:var(--text);
+}
+
+.deadline-client {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.deadline-date {
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#eaf4ff;
+  color:#1674c8;
+}
+
+.deadline-date.overdue {
+  background:#feecec;
+  color:#b42318;
+}
+
+.deadline-date.today {
+  background:#fff2d8;
+  color:#9a5b00;
+}
+
+.priority-item {
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.priority-item:last-child {border-bottom:0}
+
+.dashboard-empty {
+  color:var(--muted);
+  font-size:13px;
+  padding:15px 0;
+}
+
+.recent-table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+.recent-table td {
+  padding:12px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.recent-table tr:last-child td {border-bottom:0}
+
+.dashboard-status {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:20px;
+  background:#edf2f7;
+  font-size:11px;
+  font-weight:700;
+}
+
+@media(max-width:850px) {
+  .dashboard-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .dashboard-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:480px) {
+  .dashboard-stats {
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  .stat-card {
+    padding:13px;
+  }
+  .stat-value {
+    font-size:25px;
+  }
+  .dashboard-heading h1 {
+    font-size:22px;
+  }
+}
+
 </head>
 <body>
 <section id="loginView">
@@ -62,14 +307,121 @@ textarea{min-height:75px;resize:vertical}label{display:block;font-size:13px;font
       <button data-tab="backup">Backup</button>
     </nav>
     <section id="dashboardTab">
-      <div class="cards">
-        <div class="card"><div class="muted">Total clients</div><div class="metric" id="mClients">0</div></div>
-        <div class="card"><div class="muted">Total tasks</div><div class="metric" id="mTasks">0</div></div>
-        <div class="card"><div class="muted">Pending / in progress</div><div class="metric" id="mPending">0</div></div>
-        <div class="card"><div class="muted">Completed</div><div class="metric" id="mDone">0</div></div>
+      
+<section id="dashboardTab">
+
+  <div class="dashboard-heading">
+    <div>
+      <h1>Good to see you, Admin.</h1>
+      <p>Here is your ATS office overview.</p>
+    </div>
+    <div class="dashboard-date" id="dashboardDate">
+      Office Overview
+    </div>
+  </div>
+
+  <!-- MAIN STATISTICS -->
+  <div class="dashboard-stats">
+
+    <div class="stat-card">
+      <div class="stat-label">Total Clients</div>
+      <div class="stat-value" id="mClients">0</div>
+      <div class="stat-note">Registered client records</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Total Tasks</div>
+      <div class="stat-value" id="mTasks">0</div>
+      <div class="stat-note">All recorded office work</div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-label">Pending / Running</div>
+      <div class="stat-value" id="mPending">0</div>
+      <div class="stat-note">Work not yet completed</div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-label">Completed Tasks</div>
+      <div class="stat-value" id="mDone">0</div>
+      <div class="stat-note">Successfully completed work</div>
+    </div>
+
+    <div class="stat-card danger">
+      <div class="stat-label">Overdue Tasks</div>
+      <div class="stat-value" id="mOverdue">0</div>
+      <div class="stat-note">Deadline has passed</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Due Within 7 Days</div>
+      <div class="stat-value" id="mDueSoon">0</div>
+      <div class="stat-note">Upcoming task deadlines</div>
+    </div>
+
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="dashboard-grid">
+
+    <div class="dashboard-panel">
+      <h2>Work Progress Overview</h2>
+      <p class="panel-subtitle">
+        Current task status distribution
+      </p>
+
+      <div id="statusBreakdown">
+        <div class="dashboard-empty">Loading task statistics...</div>
       </div>
-      <div class="panel"><h2>Upcoming deadlines</h2><div id="upcomingList" class="muted">No upcoming deadlines.</div></div>
-      <div class="panel"><div class="toolbar"><h2 style="margin:0">Recent work</h2><button class="secondary" id="refreshBtn">Refresh data</button></div><div id="recentList" class="muted">Loading...</div></div>
+    </div>
+
+    <div class="dashboard-panel">
+      <h2>Task Priority</h2>
+      <p class="panel-subtitle">
+        Priority distribution of recorded work
+      </p>
+
+      <div id="priorityBreakdown">
+        <div class="dashboard-empty">Loading priorities...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DEADLINES -->
+  <div class="dashboard-panel">
+    <h2>Upcoming & Overdue Deadlines</h2>
+    <p class="panel-subtitle">
+      Keep track of important office deadlines
+    </p>
+
+    <div id="upcomingList">
+      <div class="dashboard-empty">Loading deadlines...</div>
+    </div>
+  </div>
+
+  <!-- RECENT WORK -->
+  <div class="dashboard-panel" style="margin-top:18px">
+
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0">Recent Office Work</h2>
+        <div class="muted">Latest recorded tasks</div>
+      </div>
+
+      <button class="secondary" id="refreshBtn">
+        Refresh Data
+      </button>
+    </div>
+
+    <div id="recentList">
+      <div class="dashboard-empty">Loading recent work...</div>
+    </div>
+
+  
+
+
+
     </section>
     <section id="clientsTab" class="hidden">
       <div class="panel">
