@@ -782,6 +782,7 @@ function toggleTheme(){ const d=document.body.classList.toggle("dark"); store.se
 /* ================= EVENTS ================= */
 const ACTIONS = {
   logout, menu:()=>$("side").classList.toggle("open"), search:openSearch, bell:openBell, theme:toggleTheme,
+  openFinance:()=>{ window.location.href='./finance.html'; },
   refresh:()=>loadData(), closeModal, closeDrawer, print:()=>window.print(), exportJson, csvClients, csvTasks, bulkCreate:bulkForm,
   addClient:()=>clientForm(), addTask:el=>taskForm(null,el.dataset.client),
   viewClient:el=>{closeModal();viewClient(el.dataset.id)}, editClient:el=>clientForm(el.dataset.id), delClient:el=>deleteClient(el.dataset.id),
