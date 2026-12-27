@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ATS Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--frame:#bfe3de;--panel:#e3f1ef;--card:#f1f9f7;--solid:#fff;--ink:#0e2421;--head:#0f5c50;--muted:#6f8b87;--line:#d3e7e3;--teal:#12a58c;--deep:#0f5c50;--red:#c2382f;--amber:#b86e00;--green:#15854f;--side:linear-gradient(170deg,#336b63 0%,#23877a 45%,#4ecdb0 100%);--shadow:0 10px 30px #0f5c5018}
+body.dark{--frame:#081513;--panel:#0f211e;--card:#142a26;--solid:#183330;--ink:#e2f2ef;--head:#7fe0cc;--muted:#8aaaa4;--line:#22423d;--shadow:0 10px 30px #0006;--side:linear-gradient(170deg,#0d2a26,#0f4c42 60%,#146b5b)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font:14px/1.5 Inter,system-ui,Arial,sans-serif;background:var(--frame);color:var(--ink)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}.hidden{display:none!important}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#busy{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#12a58c,transparent);z-index:50;animation:slide 1s infinite linear}
+#layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto;min-height:100vh}
+.side{position:sticky;top:18px;height:calc(100vh - 36px);background:var(--side);border-radius:22px;padding:24px 18px;color:#fff;display:flex;flex-direction:column;gap:8px;overflow:auto}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:4px 4px 26px}.brand b{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#fff;color:#0f5c50}.side nav{display:flex;flex-direction:column;gap:8px}.nav{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;border-radius:13px;color:#d9f3ed;font-weight:600;text-align:left}.nav:hover{background:#ffffff1a}.nav.on{background:#ffffff38;color:#fff;box-shadow:inset 0 0 0 1px #ffffff30}.side .foot{margin-top:auto}
+main{min-width:0;display:flex;flex-direction:column;gap:16px}.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border-radius:20px;padding:18px 22px;position:sticky;top:8px;z-index:4;box-shadow:var(--shadow)}.top h1{font-size:25px;color:var(--head);line-height:1.2}.sub{color:var(--muted);font-size:13px}.spacer{flex:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:12px;background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;font-weight:600}.btn.soft{background:var(--solid);color:var(--head);border:1px solid var(--line)}.btn.red{background:var(--red)}.btn.sm{padding:5px 10px;font-size:12px;border-radius:9px}.btn:disabled{opacity:.5;cursor:default}.ico{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--solid);color:var(--head)}
+.panel{background:var(--panel);border-radius:20px;padding:20px;min-width:0}.panel h2{font-size:17px;color:var(--head)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{background:var(--card);border-radius:17px;border-top:3px solid var(--teal);padding:16px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:27px;font-weight:800;margin:4px 0;color:var(--ink);overflow-wrap:anywhere}.stat small{color:var(--muted);font-size:11px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:16px}.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px;align-items:center}.tools input{flex:1;min-width:180px}.tools select{width:auto;min-width:140px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--solid)}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}textarea{min-height:76px;resize:vertical}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wide{grid-column:1/-1}.scroll{overflow:auto;border-radius:14px;background:var(--card)}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}tbody tr:hover{background:#12a58c12}.badge{display:inline-block;padding:3px 9px;border-radius:20px;font:600 11px/1.5 Inter;background:#12a58c22;color:var(--green);white-space:nowrap}.badge.red{background:#c2382f20;color:var(--red)}.badge.grey{background:#7d949422;color:var(--muted)}.empty{padding:26px;text-align:center;color:var(--muted)}.account-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}.account-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.account-card h3{font-size:15px;color:var(--head);margin:0 0 4px}.account-balance{font-size:23px;font-weight:800;margin:9px 0}.divider{height:1px;background:var(--line);margin:14px 0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kv>div{background:var(--card);border-radius:12px;padding:12px}.kv strong{display:block;font-size:18px;margin-top:3px}.notice{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px 14px;color:var(--muted);font-size:12px}.back{position:fixed;inset:0;background:#06201c80;backdrop-filter:blur(4px);z-index:20;display:flex;align-items:center;justify-content:center;padding:15px}.modal{background:var(--solid);border-radius:20px;width:min(700px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px #0003}.modal.small{width:min(440px,100%)}.toast-wrap{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:8px}.toast{background:var(--deep);color:white;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px #0003;max-width:340px}.toast.bad{background:var(--red)}#blocked{max-width:600px;margin:10vh auto;padding:26px;background:var(--solid);border-radius:20px;box-shadow:var(--shadow)}@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}@media(max-width:850px){#layout{grid-template-columns:1fr;padding:10px}.side{position:relative;top:auto;height:auto;padding:14px}.brand{margin:2px 4px 12px}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .foot{margin-top:0}.top{position:relative;top:auto;padding:14px}.top h1{font-size:21px}}@media(max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px}.stat .value{font-size:20px}.form,.kv{grid-template-columns:1fr}.panel{padding:14px}.side nav{grid-template-columns:1fr 1fr}.top .btn{font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div id="busy" class="hidden"></div>
+<div id="blocked" class="hidden">
+  <h2 style="color:var(--head);margin-bottom:8px">ATS Finance access required</h2>
+  <p id="blockedMessage" class="muted" style="font-size:14px;margin-bottom:16px">Sign in to ATS Office using your existing administrator account, then open Finance again.</p>
+  <a class="btn" href="./index.html" style="text-decoration:none">Return to ATS Office login</a>
+</div>
+<div id="layout" class="hidden">
+  <aside class="side">
+    <div class="brand"><b>₹</b> ATS Finance</div>
+    <nav>
+      <button class="nav on" data-view="overview">▦ &nbsp; Finance Dashboard</button>
+      <button class="nav" data-view="transactions">⇄ &nbsp; Transactions</button>
+      <button class="nav" data-view="accounts">▣ &nbsp; Cash &amp; Bank</button>
+      <button class="nav" data-view="reports">▤ &nbsp; Reports</button>
+    </nav>
+    <nav class="foot"><a class="nav" href="./index.html" style="text-decoration:none">← &nbsp; ATS Office</a></nav>
+  </aside>
+  <main>
+    <header class="top">
+      <div><h1 id="pageTitle">Finance Dashboard</h1><p class="sub" id="welcome">ATS Consulting · Business finance</p></div>
+      <span class="spacer"></span>
+      <button class="btn soft" id="refreshBtn">↻ Refresh</button>
+      <button class="btn soft" id="themeBtn">◐ Theme</button>
+    </header>
+    <section id="view-overview" class="view">
+      <div class="head"><div><h2 style="color:var(--head)">Financial overview</h2><p class="muted">All recorded transactions · NPR</p></div><div class="actions"><button class="btn" data-new="income">＋ Record income</button><button class="btn soft" data-new="expense">＋ Record expense</button></div></div>
+      <div class="stats" id="summaryStats"></div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="panel"><div class="head"><h2>Recent transactions</h2><button class="btn soft sm" data-view="transactions">View all</button></div><div id="recentTransactions"></div></div>
+        <div class="panel"><div class="head"><h2>Cash &amp; bank balances</h2><button class="btn soft sm" data-view="accounts">Manage</button></div><div id="overviewAccounts"></div></div>
+      </div>
+      <div class="notice" style="margin-top:16px">Basic accounting mode: ATS Finance records income, expenses, account balances and summary reports. It does not yet create double-entry journals or statutory VAT/TDS returns.</div>
+    </section>
+    <section id="view-transactions" class="view hidden">
+      <div class="panel">
+        <div class="head"><div><h2>Income &amp; expenses</h2><p class="muted">Record and review business money movements.</p></div><div class="actions"><button class="btn soft" id="exportCsv">Export CSV</button><button class="btn" data-new="income">＋ Add transaction</button></div></div>
+        <div class="tools"><input id="searchTransactions" type="search" placeholder="Search description, category or party"><select id="typeFilter"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><input id="monthFilter" type="month" aria-label="Filter by month" style="max-width:190px"></div>
+        <div id="transactionTable"></div>
+      </div>
+    </section>
+    <section id="view-accounts" class="view hidden">
+      <div class="panel">
+        <div class="head"><div><h2>Cash &amp; bank accounts</h2><p class="muted">Add cash boxes and business bank accounts.</p></div><button class="btn" id="addAccountBtn">＋ Add account</button></div>
+        <div class="account-grid" id="accountGrid"></div>
+        <div class="notice" style="margin-top:14px">Balances are calculated from each account's opening balance plus recorded income less recorded expenses. Deactivate an account instead of deleting an account that has transaction history.</div>
+      </div>
+    </section>
+    <section id="view-reports" class="view hidden">
+      <div class="panel">
+        <div class="head"><div><h2>Income &amp; expense report</h2><p class="muted">A simple management report based on saved transactions.</p></div><input id="reportMonth" type="month" style="max-width:190px"></div>
+        <div class="stats" id="reportStats"></div>
+        <div class="divider"></div>
+        <div class="head"><h2>Category summary</h2><button class="btn soft sm" id="reportCsv">Export report CSV</button></div>
+        <div id="categoryReport"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="back hidden" id="modalBack"><div class="modal" id="modal"><div class="head"><h2 id="modalTitle" style="color:var(--head)"></h2><button class="ico" id="closeModal" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+// Uses the SAME Supabase project and persisted auth session as office-management/index.html.
+const SUPABASE_URL = "https://bruyoolphfzexpwbfrvc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk";
+let db, user, profile, accounts = [], transactions = [], activeView = "overview";
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "Rs. " + Number(n || 0).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const dateLabel = v => v ? new Date(v + "T00:00:00").toLocaleDateString("en-GB", {day:"2-digit",month:"short",year:"numeric"}) : "—";
+const monthKey = v => String(v || "").slice(0,7);
+function toast(message, bad=false){ const el=document.createElement("div"); el.className="toast"+(bad?" bad":""); el.textContent=message; $("toasts").appendChild(el); setTimeout(()=>el.remove(),4500); }
+function busy(on){ $("busy").classList.toggle("hidden", !on); }
+function accountById(id){ return accounts.find(a => String(a.id) === String(id)); }
+function accountBalance(account){ const rows=transactions.filter(t=>String(t.account_id)===String(account.id)); return Number(account.opening_balance||0)+rows.reduce((s,t)=>s+(t.transaction_type==="income"?1:-1)*Number(t.amount||0),0); }
+function sum(type, rows=transactions){ return rows.filter(t=>t.transaction_type===type).reduce((s,t)=>s+Number(t.amount||0),0); }
+function showBlocked(message){ $("layout").classList.add("hidden"); $("blocked").classList.remove("hidden"); if(message) $("blockedMessage").textContent=message; }
+async function fetchAll(table, orderColumn="id"){
+  let all=[];
+  for(let offset=0; ; offset+=1000){
+    const {data,error}=await db.from(table).select("*").order(orderColumn,{ascending:false}).order("id",{ascending:false}).range(offset,offset+999);
+    if(error) throw error;
+    all=all.concat(data||[]);
+    if(!data || data.length<1000) return all;
+  }
+}
+async function loadData(){
+  busy(true);
+  try{
+    const [a,t]=await Promise.all([fetchAll("finance_accounts"),fetchAll("finance_transactions","transaction_date")]);
+    accounts=a; transactions=t; renderAll();
+  }catch(e){ toast(e.message || "Unable to load finance records. Check that the SQL setup has been completed.",true); }
+  finally{ busy(false); }
+}
+async function start(){
+  if(localStorage.getItem("atsDark")) document.body.classList.add("dark");
+  if(!window.supabase){ showBlocked("The Supabase library did not load. Check your internet connection and return to ATS Office."); return; }
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  db.auth.onAuthStateChange((event)=>{ if(event === "SIGNED_OUT") showBlocked("Your ATS Office session has ended. Sign in again to continue using Finance."); });
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error || !data.session){ showBlocked("Your ATS Office sign-in session was not found. Sign in to ATS Office first, then reopen Finance."); return; }
+    user=data.session.user;
+    const p=await db.from("profiles").select("id,full_name,email,role,is_active").eq("id",user.id).single();
+    if(p.error || !p.data || p.data.role!=="admin" || p.data.is_active!==true){ showBlocked("This page is restricted to active ATS administrators. Return to ATS Office and check your admin access."); return; }
+    profile=p.data;
+    $("welcome").textContent=`ATS Consulting · ${profile.full_name || profile.email} · Business finance`;
+    $("blocked").classList.add("hidden"); $("layout").classList.remove("hidden");
+    await loadData();
+  }catch(e){ showBlocked(e.message || "Could not verify the existing ATS administrator session."); }
+}
+function setView(view){
+  activeView=view;
+  const titles={overview:"Finance Dashboard",transactions:"Income & Expenses",accounts:"Cash & Bank Accounts",reports:"Financial Reports"};
+  $("pageTitle").textContent=titles[view] || "ATS Finance";
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!=="view-"+view));
+  document.querySelectorAll("[data-view]").forEach(x=>{ if(x.classList.contains("nav")) x.classList.toggle("on",x.dataset.view===view); });
+  if(view==="reports") renderReports();
+}
+function renderAll(){ renderOverview(); renderTransactions(); renderAccounts(); if(activeView==="reports") renderReports(); }
+function renderOverview(){
+  const income=sum("income"), expense=sum("expense"), net=income-expense, balance=accounts.reduce((s,a)=>s+accountBalance(a),0);
+  const cards=[
+    ["Total income",income,"All recorded receipts","positive"],
+    ["Total expenses",expense,"All recorded payments",""],
+    ["Net movement",net,"Income less expenses",net>=0?"positive":"negative"],
+    ["Cash & bank balance",balance,"Opening balances plus movements",balance>=0?"positive":"negative"]
+  ];
+  $("summaryStats").innerHTML=cards.map(([label,value,note,cls])=>`<div class="stat"><div class="label">${label}</div><div class="value ${cls}">${money(value)}</div><small>${note}</small></div>`).join("");
+  const recent=transactions.slice(0,7);
+  $("recentTransactions").innerHTML=recent.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Details</th><th>Type</th><th>Amount</th></tr></thead><tbody>${recent.map(t=>`<tr><td>${dateLabel(t.transaction_date)}</td><td><b>${esc(t.description)}</b><br><span class="muted">${esc(t.category)} · ${esc(t.party_name||"—")}</span></td><td><span class="badge ${t.transaction_type==="expense"?"red":""}">${t.transaction_type}</span></td><td class="${t.transaction_type==="income"?"positive":"negative"}">${money(t.amount)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No transactions recorded yet.</div>`;
+  const active=accounts.filter(a=>a.is_active);
+  $("overviewAccounts").innerHTML=active.length?active.map(a=>`<div class="head" style="margin:0;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(a.name)}</b><div class="muted">${a.account_type==="bank"?esc(a.bank_name||"Bank account"):"Cash account"}</div></div><b>${money(accountBalance(a))}</b></div>`).join(""):`<div class="empty">No accounts yet. Add a cash or bank account to get started.</div>`;
+}
+function renderTransactions(){
+  if(!$("transactionTable")) return;
+  const q=$("searchTransactions").value.trim().toLowerCase(), type=$("typeFilter").value, month=$("monthFilter").value;
+  const rows=transactions.filter(t=>{const a=accountById(t.account_id); const text=[t.description,t.category,t.party_name,t.reference_no,a?.name].join(" ").toLowerCase(); return (!q||text.includes(q))&&(!type||t.transaction_type===type)&&(!month||monthKey(t.transaction_date)===month);});
+  $("transactionTable").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Description / Party</th><th>Category</th><th>Account</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${dateLabel(t.transaction_date)}</td><td><b>${esc(t.description)}</b><br><span class="muted">${esc(t.party_name||"—")}${t.reference_no?" · Ref "+esc(t.reference_no):""}</span></td><td>${esc(t.category)}</td><td>${esc(accountById(t.account_id)?.name||"Account unavailable")}</td><td><span class="badge ${t.transaction_type==="expense"?"red":""}">${t.transaction_type}</span></td><td class="${t.transaction_type==="income"?"positive":"negative"}">${money(t.amount)}</td><td><div class="actions"><button class="btn soft sm" data-edit-transaction="${t.id}">Edit</button><button class="btn red sm" data-delete-transaction="${t.id}">Delete</button></div></td></tr>`).join("")}</tbody></table></div><p class="muted" style="margin-top:9px">${rows.length} transaction(s)</p>`:`<div class="empty">No transactions match these filters.</div>`;
+}
+function renderAccounts(){
+  const active=accounts.filter(a=>a.is_active), inactive=accounts.filter(a=>!a.is_active);
+  $("accountGrid").innerHTML=accounts.length?accounts.map(a=>`<div class="account-card"><div class="head" style="margin-bottom:5px"><span class="badge ${a.is_active?"":"grey"}">${a.is_active?"Active":"Inactive"}</span><button class="btn soft sm" data-edit-account="${a.id}">Edit</button></div><h3>${esc(a.name)}</h3><div class="muted">${a.account_type==="bank"?"Bank · "+esc(a.bank_name||"Not specified"):"Cash"}</div><div class="account-balance">${money(accountBalance(a))}</div><div class="muted">Opening balance: ${money(a.opening_balance)}</div><div class="divider"></div><button class="btn soft sm" data-toggle-account="${a.id}">${a.is_active?"Deactivate":"Activate"}</button></div>`).join(""):`<div class="empty">No accounts added. Create a cash account or bank account to record transactions.</div>`;
+}
+function openTransaction(type="income", record=null){
+  if(!accounts.some(a=>a.is_active)){ toast("Add an active cash or bank account first.",true); setView("accounts"); return; }
+  const isEdit=!!record, selected=record?.account_id || accounts.find(a=>a.is_active)?.id;
+  const accountOptions=accounts.filter(a=>a.is_active || String(a.id)===String(selected)).map(a=>`<option value="${a.id}" ${String(a.id)===String(selected)?"selected":""}>${esc(a.name)}</option>`).join("");
+  $("modalTitle").textContent=isEdit?"Edit transaction":(type==="income"?"Record income":"Record expense");
+  $("modal").classList.remove("small");
+  $("modalBody").innerHTML=`<form id="transactionForm" data-id="${record?.id||""}"><div class="form">
+    <div><label for="tx_type">Transaction type</label><select id="tx_type" name="transaction_type"><option value="income" ${type==="income"?"selected":""}>Income / Receipt</option><option value="expense" ${type==="expense"?"selected":""}>Expense / Payment</option></select></div>
+    <div><label for="tx_date">Date</label><input id="tx_date" name="transaction_date" type="date" required value="${esc(record?.transaction_date||today())}"></div>
+    <div><label for="tx_amount">Amount (NPR)</label><input id="tx_amount" name="amount" type="number" min="0.01" step="0.01" required value="${esc(record?.amount??"")}" placeholder="0.00"></div>
+    <div><label for="tx_account">Cash / bank account</label><select id="tx_account" name="account_id" required>${accountOptions}</select></div>
+    <div><label for="tx_category">Category</label><input id="tx_category" name="category" required maxlength="80" value="${esc(record?.category||"")}" placeholder="e.g. Consultancy fee, Salary, Rent"></div>
+    <div><label for="tx_party">Customer / Supplier / Paid to</label><input id="tx_party" name="party_name" maxlength="160" value="${esc(record?.party_name||"")}" placeholder="Optional party name"></div>
+    <div class="wide"><label for="tx_description">Description</label><input id="tx_description" name="description" required maxlength="200" value="${esc(record?.description||"")}" placeholder="What was this transaction for?"></div>
+    <div><label for="tx_reference">Reference / Voucher no.</label><input id="tx_reference" name="reference_no" maxlength="80" value="${esc(record?.reference_no||"")}"></div>
+    <div class="wide"><label for="tx_notes">Notes</label><textarea id="tx_notes" name="notes" maxlength="2000">${esc(record?.notes||"")}</textarea></div>
+    </div><div class="actions" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn soft" id="cancelModal">Cancel</button><button class="btn">Save transaction</button></div></form>`;
+  $("modalBack").classList.remove("hidden");
+}
+function openAccount(record=null){
+  $("modalTitle").textContent=record?"Edit account":"Add cash / bank account"; $("modal").classList.remove("small");
+  $("modalBody").innerHTML=`<form id="accountForm" data-id="${record?.id||""}"><div class="form">
+    <div class="wide"><label for="ac_name">Account name</label><input id="ac_name" name="name" maxlength="100" required value="${esc(record?.name||"")}" placeholder="e.g. Office Cash, Nabil Bank"></div>
+    <div><label for="ac_type">Account type</label><select id="ac_type" name="account_type"><option value="cash" ${record?.account_type!=="bank"?"selected":""}>Cash</option><option value="bank" ${record?.account_type==="bank"?"selected":""}>Bank</option></select></div>
+    <div><label for="ac_bank">Bank name (if applicable)</label><input id="ac_bank" name="bank_name" maxlength="100" value="${esc(record?.bank_name||"")}" placeholder="Bank name"></div>
+    <div class="wide"><label for="ac_opening">Opening balance (NPR)</label><input id="ac_opening" name="opening_balance" type="number" step="0.01" required value="${esc(record?.opening_balance??"0")}"></div>
+    </div><p class="muted" style="margin-top:10px">Enter the balance in this account as at the time you start using ATS Finance. Do not enter the same opening balance twice.</p>
+    <div class="actions" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn soft" id="cancelModal">Cancel</button><button class="btn">Save account</button></div></form>`;
+  $("modalBack").classList.remove("hidden");
+}
+function closeModal(){ $("modalBack").classList.add("hidden"); $("modalBody").innerHTML=""; }
+async function submitTransaction(form){
+  const f=new FormData(form), id=form.dataset.id;
+  const payload={transaction_date:f.get("transaction_date"),transaction_type:f.get("transaction_type"),amount:Number(f.get("amount")),account_id:Number(f.get("account_id")),category:String(f.get("category")||"").trim(),party_name:String(f.get("party_name")||"").trim()||null,description:String(f.get("description")||"").trim(),reference_no:String(f.get("reference_no")||"").trim()||null,notes:String(f.get("notes")||"").trim()||null,updated_at:new Date().toISOString()};
+  if(!payload.description||!payload.category||!payload.transaction_date||!Number.isFinite(payload.amount)||payload.amount<=0) return toast("Please complete the required fields and enter an amount greater than zero.",true);
+  if(!accountById(payload.account_id)?.is_active) return toast("Choose an active cash or bank account.",true);
+  busy(true);
+  try{ let q=id?db.from("finance_transactions").update(payload).eq("id",id):db.from("finance_transactions").insert({...payload,created_by:user.id}); const {data,error}=await q.select("id"); if(error) throw error; if(!data?.length) throw new Error("No transaction was saved. Check permissions and try again."); closeModal(); toast("Transaction saved successfully."); await loadData(); }
+  catch(e){ toast(e.message||"Could not save transaction.",true); } finally{busy(false);}
+}
+async function submitAccount(form){
+  const f=new FormData(form), id=form.dataset.id;
+  const payload={name:String(f.get("name")||"").trim(),account_type:f.get("account_type"),bank_name:String(f.get("bank_name")||"").trim()||null,opening_balance:Number(f.get("opening_balance")),updated_at:new Date().toISOString()};
+  if(!payload.name||!Number.isFinite(payload.opening_balance)) return toast("Enter an account name and a valid opening balance.",true);
+  busy(true);
+  try{ let q=id?db.from("finance_accounts").update(payload).eq("id",id):db.from("finance_accounts").insert({...payload,created_by:user.id}); const {data,error}=await q.select("id"); if(error) throw error; if(!data?.length) throw new Error("No account was saved. Check permissions and try again."); closeModal(); toast("Account saved successfully."); await loadData(); }
+  catch(e){ toast(e.message||"Could not save account.",true); } finally{busy(false);}
+}
+async function deleteTransaction(id){
+  if(!confirm("Delete this transaction? This will change the displayed account balance.")) return;
+  busy(true); try{const {data,error}=await db.from("finance_transactions").delete().eq("id",id).select("id"); if(error) throw error; if(!data?.length) throw new Error("No transaction was deleted. Check permission."); toast("Transaction deleted."); await loadData();}catch(e){toast(e.message,true);}finally{busy(false);}
+}
+async function toggleAccount(id){
+  const a=accountById(id); if(!a) return;
+  const next=!a.is_active; if(!confirm(`${next?"Activate":"Deactivate"} ${a.name}?`)) return;
+  busy(true); try{const {data,error}=await db.from("finance_accounts").update({is_active:next,updated_at:new Date().toISOString()}).eq("id",id).select("id"); if(error) throw error; if(!data?.length) throw new Error("Account status was not changed."); toast(next?"Account activated.":"Account deactivated."); await loadData();}catch(e){toast(e.message,true);}finally{busy(false);}
+}
+function renderReports(){
+  const month=$("reportMonth").value; const rows=transactions.filter(t=>!month||monthKey(t.transaction_date)===month); const inc=sum("income",rows), exp=sum("expense",rows), net=inc-exp;
+  $("reportStats").innerHTML=[["Income",inc,"positive"],["Expenses",exp,""],["Net result",net,net>=0?"positive":"negative"],["Transactions",rows.length,""]].map(([l,v,c])=>`<div class="stat"><div class="label">${l}</div><div class="value ${c}">${typeof v==="number"&&l!=="Transactions"?money(v):v}</div><small>${month?month:"All recorded dates"}</small></div>`).join("");
+  const map=new Map(); rows.forEach(t=>{const key=(t.transaction_type+"|"+(t.category||"Uncategorised")); map.set(key,(map.get(key)||0)+Number(t.amount));});
+  const entries=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+  $("categoryReport").innerHTML=entries.length?`<div class="scroll"><table><thead><tr><th>Type</th><th>Category</th><th>Total (NPR)</th></tr></thead><tbody>${entries.map(([k,v])=>{const [type,cat]=k.split("|");return `<tr><td><span class="badge ${type==="expense"?"red":""}">${type}</span></td><td>${esc(cat)}</td><td>${money(v)}</td></tr>`;}).join("")}</tbody></table></div>`:`<div class="empty">No transactions in this period.</div>`;
+}
+function csvDownload(filename, rows){ const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"'; const content="\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n"); const a=document.createElement("a"); const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"})); a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+function exportTransactions(){ const rows=[["Date","Type","Category","Description","Party","Account","Amount (NPR)","Reference","Notes"],...transactions.map(t=>[t.transaction_date,t.transaction_type,t.category,t.description,t.party_name,accountById(t.account_id)?.name,t.amount,t.reference_no,t.notes])]; csvDownload(`ATS-finance-transactions-${today()}.csv`,rows); }
+function exportReport(){ const month=$("reportMonth").value; const rows=transactions.filter(t=>!month||monthKey(t.transaction_date)===month); const lines=[["Date","Type","Category","Description","Party","Account","Amount (NPR)"],...rows.map(t=>[t.transaction_date,t.transaction_type,t.category,t.description,t.party_name,accountById(t.account_id)?.name,t.amount])]; csvDownload(`ATS-finance-report-${month||"all"}.csv`,lines); }
+// Delegated navigation and actions.
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-view]"); if(nav){setView(nav.dataset.view);return;}
+  const add=e.target.closest("[data-new]"); if(add){openTransaction(add.dataset.new);return;}
+  const editTx=e.target.closest("[data-edit-transaction]"); if(editTx){const rec=transactions.find(t=>String(t.id)===editTx.dataset.editTransaction);if(rec)openTransaction(rec.transaction_type,rec);return;}
+  const delTx=e.target.closest("[data-delete-transaction]"); if(delTx){deleteTransaction(delTx.dataset.deleteTransaction);return;}
+  const editAc=e.target.closest("[data-edit-account]"); if(editAc){const rec=accountById(editAc.dataset.editAccount);if(rec)openAccount(rec);return;}
+  const toggle=e.target.closest("[data-toggle-account]"); if(toggle){toggleAccount(toggle.dataset.toggleAccount);return;}
+  if(e.target.id==="addAccountBtn") openAccount();
+  if(e.target.id==="closeModal"||e.target.id==="cancelModal"||e.target===$("modalBack")) closeModal();
+});
+document.addEventListener("submit",e=>{ if(e.target.id==="transactionForm"){e.preventDefault();submitTransaction(e.target);} if(e.target.id==="accountForm"){e.preventDefault();submitAccount(e.target);} });
+$("refreshBtn").addEventListener("click",loadData);
+$("themeBtn").addEventListener("click",()=>{const dark=document.body.classList.toggle("dark");localStorage.setItem("atsDark",dark?"1":"");});
+$("exportCsv").addEventListener("click",exportTransactions);
+$("reportCsv").addEventListener("click",exportReport);
+$("reportMonth").addEventListener("change",renderReports);
+["searchTransactions","typeFilter","monthFilter"].forEach(id=>$(id).addEventListener(id==="searchTransactions"?"input":"change",renderTransactions));
+db = null;
+start();
+</script>
+</body>
+</html>
