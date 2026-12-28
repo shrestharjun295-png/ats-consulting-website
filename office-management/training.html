@@ -17,7 +17,8 @@ nav button{display:block;width:100%;text-align:left;padding:12px;border:0;backgr
 nav button:hover,nav button.active{background:#2857a0;color:white}
 main{margin-left:225px;padding:24px;max-width:1500px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-h1{font-size:25px;margin:0}h2{font-size:17px;margin:0 0 15px}
+h1{font-size:25px;margin:0}
+h2{font-size:17px;margin:0 0 15px}
 p{color:var(--muted)}
 button,.btn{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font-weight:600}
 button.secondary{background:#eaf0fa;color:var(--ink)}
@@ -27,8 +28,10 @@ button:disabled{opacity:.5;cursor:wait}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
 .stat small{color:var(--muted)}
 .stat strong{display:block;font-size:26px;margin-top:9px}
-.stat.blue{border-top:3px solid #2779e8}.stat.green{border-top:3px solid #0ba477}
-.stat.purple{border-top:3px solid #9064d8}.stat.orange{border-top:3px solid #e99a3a}
+.stat.blue{border-top:3px solid #2779e8}
+.stat.green{border-top:3px solid #0ba477}
+.stat.purple{border-top:3px solid #9064d8}
+.stat.orange{border-top:3px solid #e99a3a}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;margin-top:5px}
@@ -45,10 +48,18 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .empty{padding:25px;text-align:center;color:var(--muted)}
 #message{position:fixed;bottom:20px;right:20px;background:#17264a;color:white;padding:13px 18px;border-radius:9px;display:none;z-index:20}
 #loading{padding:50px;text-align:center}
-@media(max-width:750px){aside{position:relative;width:100%;padding:12px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:12px;padding:9px}main{margin:0;padding:13px}header{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){
+ aside{position:relative;width:100%;padding:12px}
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button{font-size:12px;padding:9px}
+ main{margin:0;padding:13px}
+ header{align-items:flex-start}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
+
 <aside>
 <div class="brand">ATS CONSULTING<small>TRAINING MANAGEMENT</small></div>
 <nav id="nav">
@@ -68,12 +79,17 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 
 <main>
 <header>
-<div><h1 id="heading">Dashboard</h1><p id="welcome">ATS Education & Training</p></div>
+<div>
+<h1 id="heading">Dashboard</h1>
+<p id="welcome">ATS Education & Training</p>
+</div>
 <button class="secondary" onclick="loadAll()">↻ Refresh</button>
 </header>
+
 <div id="loading">Checking administrator access...</div>
 <div id="app" hidden></div>
 </main>
+
 <div id="message"></div>
 
 <script>
@@ -82,76 +98,152 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 const client = window.supabase.createClient(
   "https://bruyoolphfzexpwbfrvc.supabase.co",
   "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk"
-);const $=id=>document.getElementById(id);
+);
+
+const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN");
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-const db={courses:[],enquiries:[],students:[],batches:[],payments:[],expenses:[],attendance:[]};
-let current="dashboard",busy=false; let editingId=null; let editingTable=null;
+
+const db={
+ courses:[],
+ enquiries:[],
+ students:[],
+ batches:[],
+ payments:[],
+ expenses:[],
+ attendance:[]
+};
+
+let current="dashboard";
+let busy=false;
+let editingId=null;
+let editingTable=null;
 
 function msg(t){
- const x=$("message");x.textContent=t;x.style.display="block";
+ const x=$("message");
+ x.textContent=t;
+ x.style.display="block";
  setTimeout(()=>x.style.display="none",3000);
 }
-function sum(a,k){return a.reduce((n,x)=>n+Number(x[k]||0),0)}
-function paid(s){return sum(db.payments.filter(p=>p.student_id===s.id),"amount")}
-function due(s){return Number(s.course_fee)-Number(s.discount||0)-paid(s)}
-function course(id){return db.courses.find(x=>x.id===id)}
-function student(id){return db.students.find(x=>x.id===id)}
-function batch(id){return db.batches.find(x=>x.id===id)}
+
+function sum(a,k){
+ return a.reduce((n,x)=>n+Number(x[k]||0),0);
+}
+
+function paid(s){
+ return sum(db.payments.filter(p=>p.student_id===s.id),"amount");
+}
+
+function due(s){
+ return Number(s.course_fee)-Number(s.discount||0)-paid(s);
+}
+
+function course(id){
+ return db.courses.find(x=>x.id===id);
+}
+
+function student(id){
+ return db.students.find(x=>x.id===id);
+}
+
+function batch(id){
+ return db.batches.find(x=>x.id===id);
+}
+
 function options(list,value,label){
  return list.map(x=>`<option value="${esc(x.id)}" ${x.id===value?"selected":""}>${esc(label(x))}</option>`).join("");
 }
+
 function card(title,value,color="blue"){
  return `<div class="card stat ${color}"><small>${title}</small><strong>${value}</strong></div>`;
 }
+
 function panel(title,content){
  return `<section class="card"><h2>${title}</h2>${content}</section>`;
 }
+
 function table(headers,rows){
  return `<div class="scroll"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="empty">No records found.</td></tr>`}</tbody></table></div>`;
 }
+
 function field(label,name,value="",type="text",required=false){
  return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${required?"required":""}></label>`;
 }
+
 function selectField(label,name,list,value,display){
  return `<label>${label}<select name="${name}" required><option value="">Choose</option>${options(list,value,display)}</select></label>`;
 }
+
 function formButton(text="Save"){
  return `<div class="full row">
   <button type="submit">${editingId?"Update Record":text}</button>
   ${editingId?'<button type="button" class="secondary" onclick="cancelEdit()">Cancel</button>':""}
  </div>`;
 }
-}
+
 function formData(e){
  return Object.fromEntries(new FormData(e.target).entries());
 }
-function cash(value){return Number(value||0)}
+
+function cash(value){
+ return Number(value||0);
+}
 
 async function loadAll(){
  if(busy)return;
  busy=true;
+
  try{
-  const names=["courses","enquiries","students","batches","payments","expenses","attendance"];
-  const tables=["training_courses","training_enquiries","training_students","training_batches","training_payments","training_expenses","training_attendance"];
-  const results=await Promise.all(tables.map(t=>client.from(t).select("*").order("created_at",{ascending:false})));
+  const names=[
+   "courses","enquiries","students","batches",
+   "payments","expenses","attendance"
+  ];
+
+  const tables=[
+   "training_courses",
+   "training_enquiries",
+   "training_students",
+   "training_batches",
+   "training_payments",
+   "training_expenses",
+   "training_attendance"
+  ];
+
+  const results=await Promise.all(
+   tables.map(t=>client.from(t).select("*").order("created_at",{ascending:false}))
+  );
+
   results.forEach((r,i)=>{
    if(r.error)throw r.error;
    db[names[i]]=r.data||[];
   });
+
   render();
- }catch(e){msg("Database error: "+e.message)}
- finally{busy=false}
+
+ }catch(e){
+  msg("Database error: "+e.message);
+ }finally{
+  busy=false;
+ }
 }
 
 function go(page){
  current=page;
- $("heading").textContent=page.charAt(0).toUpperCase()+page.slice(1);
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+ $("heading").textContent=
+  page.charAt(0).toUpperCase()+page.slice(1);
+
+ document.querySelectorAll("[data-page]").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===page)
+ );
+
  render();
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+
+document.querySelectorAll("[data-page]").forEach(b=>
+ b.onclick=()=>go(b.dataset.page)
+);
 
 async function save(table,data,id){
  let q=id
@@ -172,12 +264,19 @@ async function save(table,data,id){
 
  await loadAll();
  return true;
-}async function remove(table,id){
- if(!confirm("Delete this record?"))return;
- const {error}=await client.from(table).delete().eq("id",id);
- if(error)return msg(error.message);
- msg("Deleted.");await loadAll();
 }
+
+async function remove(table,id){
+ if(!confirm("Delete this record?"))return;
+
+ const {error}=await client.from(table).delete().eq("id",id);
+
+ if(error)return msg(error.message);
+
+ msg("Deleted.");
+ await loadAll();
+}
+
 function actions(table,id){
  return `
  <div class="row">
@@ -187,6 +286,7 @@ function actions(table,id){
 }
 
 function editRecord(table,id){
+
  const pageMap={
   training_courses:"courses",
   training_enquiries:"enquiries",
@@ -218,6 +318,7 @@ function editRecord(table,id){
  };
 
  const record=dataMap[table]?.find(x=>x.id===id);
+
  if(!record)return msg("Record not found.");
 
  editingId=id;
@@ -226,16 +327,19 @@ function editRecord(table,id){
  go(pageMap[table]);
 
  const form=$(formMap[table]);
+
  if(!form)return;
 
  Object.entries(record).forEach(([key,value])=>{
   const input=form.elements.namedItem(key);
+
   if(input && value!==null && value!==undefined){
    input.value=value;
   }
  });
 
  const submit=form.querySelector('[type="submit"]');
+
  if(submit)submit.textContent="Update Record";
 
  msg("Edit the details and click Update Record.");
@@ -249,37 +353,52 @@ function cancelEdit(){
 }
 
 function dashboard(){
+
  const total=sum(db.students,"course_fee")-sum(db.students,"discount");
  const received=sum(db.payments,"amount");
  const remaining=db.students.reduce((n,s)=>n+Math.max(0,due(s)),0);
  const expenses=sum(db.expenses,"amount");
+
  return `<div class="grid">
  ${card("Total students",db.students.length)}
  ${card("Total course fees",money(total),"purple")}
  ${card("Fees received",money(received),"green")}
  ${card("Fees remaining",money(remaining),"orange")}
  </div>
+
  <div class="grid">
  ${card("Active courses",db.courses.filter(x=>x.active).length)}
  ${card("New enquiries",db.enquiries.filter(x=>["New","Follow up","Interested"].includes(x.status)).length)}
  ${card("Training expenses",money(expenses),"orange")}
  ${card("Net cash balance",money(received-expenses),"green")}
  </div>
+
  <div class="grid">
- ${panel("Recent admissions",table(["Student","Course","Phone","Due"],db.students.slice(0,6).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(course(s.course_id)?.name)}</td><td>${esc(s.phone)}</td><td>${money(due(s))}</td></tr>`)))}
- ${panel("Follow-up enquiries",table(["Name","Phone","Follow-up"],db.enquiries.filter(x=>x.follow_up_date&&x.follow_up_date<=today()&&x.status!=="Admitted"&&x.status!=="Not interested").slice(0,6).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.follow_up_date)}</td></tr>`)))}
+ ${panel("Recent admissions",table(["Student","Course","Phone","Due"],
+ db.students.slice(0,6).map(s=>
+ `<tr><td>${esc(s.name)}</td><td>${esc(course(s.course_id)?.name)}</td><td>${esc(s.phone)}</td><td>${money(due(s))}</td></tr>`
+ )))}
+
+ ${panel("Follow-up enquiries",table(["Name","Phone","Follow-up"],
+ db.enquiries.filter(x=>x.follow_up_date&&x.follow_up_date<=today()&&x.status!=="Admitted"&&x.status!=="Not interested").slice(0,6).map(x=>
+ `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.follow_up_date)}</td></tr>`
+ )))}
  </div>`;
 }
 
 function courses(){
  return `<div class="grid">${panel("Add course",`<form id="courseForm">
- ${field("Course name","name","", "text",true)}
+ ${field("Course name","name","","text",true)}
  ${field("Category","category")}
  ${field("Duration","duration")}
  ${field("Fee (Rs.)","fee",0,"number",true)}
  ${formButton()}
  </form>`)}</div>`+
- panel("Course list",table(["Course","Category","Duration","Fee","Status",""],db.courses.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td>${esc(c.duration)}</td><td>${money(c.fee)}</td><td>${c.active?"Active":"Inactive"}</td><td>${actions("training_courses",c.id)}</td></tr>`)));
+
+ panel("Course list",table(["Course","Category","Duration","Fee","Status",""],
+ db.courses.map(c=>
+ `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td>${esc(c.duration)}</td><td>${money(c.fee)}</td><td>${c.active?"Active":"Inactive"}</td><td>${actions("training_courses",c.id)}</td></tr>`
+ )));
 }
 
 function enquiries(){
@@ -294,7 +413,11 @@ function enquiries(){
  ${field("Follow-up date","follow_up_date",today(),"date")}
  <label class="full">Note<textarea name="note"></textarea></label>
  ${formButton()}</form>`)}</div>`+
- panel("All enquiries",table(["Name","Phone","Course","Source","Status","Follow-up",""],db.enquiries.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(course(x.course_id)?.name)}</td><td>${esc(x.source)}</td><td>${esc(x.status)}</td><td>${esc(x.follow_up_date)}</td><td>${actions("training_enquiries",x.id)}</td></tr>`)));
+
+ panel("All enquiries",table(["Name","Phone","Course","Source","Status","Follow-up",""],
+ db.enquiries.map(x=>
+ `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(course(x.course_id)?.name)}</td><td>${esc(x.source)}</td><td>${esc(x.status)}</td><td>${esc(x.follow_up_date)}</td><td>${actions("training_enquiries",x.id)}</td></tr>`
+ )));
 }
 
 function students(){
@@ -311,7 +434,11 @@ function students(){
  ${field("Discount","discount",0,"number")}
  <div class="full">${formButton("Admit student")}</div>
  </form>`)}</div>`+
- panel("Student register",table(["Name","Phone","Course","Batch","Fee","Paid","Due","Status",""],db.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${esc(course(s.course_id)?.name)}</td><td>${esc(batch(s.batch_id)?.name)}</td><td>${money(s.course_fee-s.discount)}</td><td>${money(paid(s))}</td><td>${money(due(s))}</td><td>${esc(s.status)}</td><td>${actions("training_students",s.id)}</td></tr>`)));
+
+ panel("Student register",table(["Name","Phone","Course","Batch","Fee","Paid","Due","Status",""],
+ db.students.map(s=>
+ `<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${esc(course(s.course_id)?.name)}</td><td>${esc(batch(s.batch_id)?.name)}</td><td>${money(s.course_fee-s.discount)}</td><td>${money(paid(s))}</td><td>${money(due(s))}</td><td>${esc(s.status)}</td><td>${actions("training_students",s.id)}</td></tr>`
+ )));
 }
 
 function batches(){
@@ -323,19 +450,32 @@ function batches(){
  ${field("End date","end_date","","date")}
  ${field("Capacity","capacity",10,"number")}
  ${formButton()}</form>`)}</div>`+
- panel("Batch list",table(["Batch","Course","Shift","Start","End","Status",""],db.batches.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(course(b.course_id)?.name)}</td><td>${esc(b.shift)}</td><td>${esc(b.start_date)}</td><td>${esc(b.end_date)}</td><td>${esc(b.status)}</td><td>${actions("training_batches",b.id)}</td></tr>`)));
+
+ panel("Batch list",table(["Batch","Course","Shift","Start","End","Status",""],
+ db.batches.map(b=>
+ `<tr><td>${esc(b.name)}</td><td>${esc(course(b.course_id)?.name)}</td><td>${esc(b.shift)}</td><td>${esc(b.start_date)}</td><td>${esc(b.end_date)}</td><td>${esc(b.status)}</td><td>${actions("training_batches",b.id)}</td></tr>`
+ )));
 }
 
 function payments(){
  return `<div class="grid">${panel("Receive fee",`<form id="paymentForm">
- ${selectField("Student","student_id",db.students.filter(s=>due(s)>0),"",s=>s.name+" — "+money(due(s)))}
+ ${selectField("Student","student_id",db.students,"",s=>s.name+" — "+money(due(s)))}
  ${field("Amount (Rs.)","amount","","number",true)}
  ${field("Payment date","payment_date",today(),"date",true)}
  <label>Method<select name="method"><option>Cash</option><option>Bank</option><option>eSewa</option><option>Khalti</option></select></label>
  ${field("Receipt number","receipt_no")}
  ${field("Note","note")}
  ${formButton("Receive payment")}</form>`)}</div>`+
- panel("Payment history",table(["Date","Student","Method","Receipt","Amount",""],db.payments.map(p=>`<tr><td>${esc(p.payment_date)}</td><td>${esc(student(p.student_id)?.name)}</td><td>${esc(p.method)}</td><td>${esc(p.receipt_no)}</td><td>${money(p.amount)}</td><td>  <div class="row">   <button class="secondary" onclick="receipt('${p.id}')">Receipt</button>   ${actions("training_payments",p.id)}  </div> </td></tr>`)));
+
+ panel("Payment history",table(["Date","Student","Method","Receipt","Amount",""],
+ db.payments.map(p=>
+ `<tr><td>${esc(p.payment_date)}</td><td>${esc(student(p.student_id)?.name)}</td><td>${esc(p.method)}</td><td>${esc(p.receipt_no)}</td><td>${money(p.amount)}</td><td>
+ <div class="row">
+ <button class="secondary" onclick="receipt('${p.id}')">Receipt</button>
+ ${actions("training_payments",p.id)}
+ </div>
+ </td></tr>`
+ )));
 }
 
 function expenses(){
@@ -346,7 +486,11 @@ function expenses(){
  ${field("Date","expense_date",today(),"date",true)}
  <label class="full">Note<textarea name="note"></textarea></label>
  ${formButton()}</form>`)}</div>`+
- panel("Expense history",table(["Date","Details","Category","Amount",""],db.expenses.map(e=>`<tr><td>${esc(e.expense_date)}</td><td>${esc(e.title)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${actions("training_expenses",e.id)}</td></tr>`)));
+
+ panel("Expense history",table(["Date","Details","Category","Amount",""],
+ db.expenses.map(e=>
+ `<tr><td>${esc(e.expense_date)}</td><td>${esc(e.title)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${actions("training_expenses",e.id)}</td></tr>`
+ )));
 }
 
 function attendance(){
@@ -356,127 +500,237 @@ function attendance(){
  ${field("Date","attendance_date",today(),"date",true)}
  <label>Status<select name="status"><option>Present</option><option>Absent</option><option>Late</option><option>Leave</option></select></label>
  ${formButton("Save attendance")}</form>`)}</div>`+
- panel("Attendance history",table(["Date","Student","Batch","Status",""],db.attendance.map(a=>`<tr><td>${esc(a.attendance_date)}</td><td>${esc(student(a.student_id)?.name)}</td><td>${esc(batch(a.batch_id)?.name)}</td><td>${esc(a.status)}</td><td>${actions("training_attendance",a.id)}</td></tr>`)));
+
+ panel("Attendance history",table(["Date","Student","Batch","Status",""],
+ db.attendance.map(a=>
+ `<tr><td>${esc(a.attendance_date)}</td><td>${esc(student(a.student_id)?.name)}</td><td>${esc(batch(a.batch_id)?.name)}</td><td>${esc(a.status)}</td><td>${actions("training_attendance",a.id)}</td></tr>`
+ )));
 }
 
 function reports(){
- const inc=sum(db.payments,"amount"),out=sum(db.expenses,"amount");
- return `<div class="grid">${card("Total collected",money(inc),"green")}${card("Total expenses",money(out),"orange")}${card("Net cash",money(inc-out),"blue")}${card("Outstanding fees",money(db.students.reduce((n,s)=>n+due(s),0)),"purple")}</div>
+ const inc=sum(db.payments,"amount");
+ const out=sum(db.expenses,"amount");
+
+ return `<div class="grid">
+ ${card("Total collected",money(inc),"green")}
+ ${card("Total expenses",money(out),"orange")}
+ ${card("Net cash",money(inc-out),"blue")}
+ ${card("Outstanding fees",money(db.students.reduce((n,s)=>n+due(s),0)),"purple")}
+ </div>
+
  ${panel("Export data",`<div class="row">
- ${["students","payments","enquiries","attendance","expenses"].map(k=>`<button onclick="exportCsv('${k}')">Export ${k}</button>`).join("")}
- </div>`)}`;
+ ${["students","payments","enquiries","attendance","expenses"].map(k=>
+ `<button onclick="exportCsv('${k}')">Export ${k}</button>`
+ ).join("")}
+ </div>`)}
+ `;
 }
 
 function render(){
  if(!$("app").hidden){
-  const views={dashboard,courses,enquiries,students,batches,payments,expenses,attendance,reports};
+  const views={
+   dashboard,courses,enquiries,students,batches,
+   payments,expenses,attendance,reports
+  };
+
   $("app").innerHTML=views[current]();
  }
 }
 
 $("app").addEventListener("submit",async e=>{
  e.preventDefault();
- const f=e.target,d=formData(e);
- const n=["courseForm","batchForm"].includes(f.id)?["fee","capacity"]:f.id==="studentForm"?["course_fee","discount"]:f.id==="paymentForm"||f.id==="expenseForm"?["amount"]:[];
- n.forEach(k=>{if(d[k]!==undefined)d[k]=cash(d[k])});
+
+ const f=e.target;
+ const d=formData(e);
+
+ const n=["courseForm","batchForm"].includes(f.id)
+  ?["fee","capacity"]
+  :f.id==="studentForm"
+   ?["course_fee","discount"]
+   :f.id==="paymentForm"||f.id==="expenseForm"
+    ?["amount"]
+    :[];
+
+ n.forEach(k=>{
+  if(d[k]!==undefined)d[k]=cash(d[k]);
+ });
+
  let tableName={
- courseForm:"training_courses",
- enquiryForm:"training_enquiries",
- studentForm:"training_students",
- batchForm:"training_batches",
- paymentForm:"training_payments",
- expenseForm:"training_expenses",
- attendanceForm:"training_attendance"
+  courseForm:"training_courses",
+  enquiryForm:"training_enquiries",
+  studentForm:"training_students",
+  batchForm:"training_batches",
+  paymentForm:"training_payments",
+  expenseForm:"training_expenses",
+  attendanceForm:"training_attendance"
  }[f.id];
+
  if(!tableName)return;
 
- if(f.id==="studentForm"&&d.discount>d.course_fee)return msg("Discount cannot exceed course fee.");
+ if(f.id==="studentForm"&&d.discount>d.course_fee){
+  return msg("Discount cannot exceed course fee.");
+ }
+
+ // Payment validation, including payment editing
  if(f.id==="paymentForm"){
+
   const s=student(d.student_id);
 
   const oldPayment=editingTable==="training_payments"
-    ?db.payments.find(p=>p.id===editingId)
-    :null;
+   ?db.payments.find(p=>p.id===editingId)
+   :null;
 
   const available=s
-    ?due(s)+(oldPayment&&oldPayment.student_id===s.id
-      ?Number(oldPayment.amount||0):0)
-    :0;
+   ?due(s)+(oldPayment&&oldPayment.student_id===s.id
+     ?Number(oldPayment.amount||0):0)
+   :0;
 
-  if(!s||d.amount>available||d.amount<=0)
-    return msg("Payment exceeds outstanding fee or amount is invalid.");
-}
+  if(!s||d.amount>available||d.amount<=0){
+   return msg("Payment exceeds outstanding fee or amount is invalid.");
+  }
  }
+
+ // Attendance duplicate validation, excluding current record
  if(f.id==="attendanceForm"){
-  const exists=db.attendance.some(a=>a.student_id===d.student_id&&a.attendance_date===d.attendance_date);
-  if(exists)return msg("Attendance already recorded for this student on this date.");
+
+  const exists=db.attendance.some(a=>
+   a.student_id===d.student_id &&
+   a.attendance_date===d.attendance_date &&
+   a.id!==editingId
+  );
+
+  if(exists){
+   return msg("Attendance already recorded for this student on this date.");
+  }
  }
- if(f.id==="enquiryForm")d.enquiry_date=today();
- const ok=await save(tableName,d);
+
+ // Preserve original enquiry date when editing
+ if(f.id==="enquiryForm"&&!editingId){
+  d.enquiry_date=today();
+ }
+
+ // Pass existing ID for updates instead of inserting duplicates
+ const recordId=editingTable===tableName?editingId:null;
+
+ const ok=await save(tableName,d,recordId);
+
  if(ok)f.reset();
 });
 
 async function receipt(id){
- const p=db.payments.find(x=>x.id===id),s=student(p.student_id);
- if(!p||!s)return;
+
+ const p=db.payments.find(x=>x.id===id);
+
+ if(!p)return;
+
+ const s=student(p.student_id);
+
+ if(!s)return;
+
  const w=window.open("");
+
  if(!w)return msg("Allow pop-ups to print.");
- w.document.write(`<html><head><title>ATS Fee Receipt</title></head><body style="font:16px Arial;padding:35px"><h2>ATS Consulting – Training</h2><hr><h3>Fee Receipt</h3><p>Receipt: ${esc(p.receipt_no||p.id.slice(0,8))}</p><p>Date: ${esc(p.payment_date)}</p><p>Student: ${esc(s.name)}</p><p>Course: ${esc(course(s.course_id)?.name)}</p><h2>Amount: ${money(p.amount)}</h2><p>Method: ${esc(p.method)}</p><br><br>Authorized signature: __________</body></html>`);
- w.document.close();w.print();
+
+ w.document.write(`
+ <html>
+ <head><title>ATS Fee Receipt</title></head>
+ <body style="font:16px Arial;padding:35px">
+ <h2>ATS Consulting – Training</h2>
+ <hr>
+ <h3>Fee Receipt</h3>
+ <p>Receipt: ${esc(p.receipt_no||p.id.slice(0,8))}</p>
+ <p>Date: ${esc(p.payment_date)}</p>
+ <p>Student: ${esc(s.name)}</p>
+ <p>Course: ${esc(course(s.course_id)?.name)}</p>
+ <h2>Amount: ${money(p.amount)}</h2>
+ <p>Method: ${esc(p.method)}</p>
+ <br><br>
+ Authorized signature: __________
+ </body>
+ </html>
+ `);
+
+ w.document.close();
+ w.print();
 }
 
 function exportCsv(key){
+
  const rows=db[key]||[];
+
  if(!rows.length)return msg("No records to export.");
+
  const cols=Object.keys(rows[0]);
+
  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const csv=[cols.map(q).join(","),...rows.map(r=>cols.map(c=>q(r[c])).join(","))].join("\n");
+
+ const csv=[
+  cols.map(q).join(","),
+  ...rows.map(r=>cols.map(c=>q(r[c])).join(","))
+ ].join("\n");
+
  const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
- a.download="ats-training-"+key+"-"+today()+".csv";a.click();
+
+ a.href=URL.createObjectURL(
+  new Blob(["\ufeff"+csv],{type:"text/csv"})
+ );
+
+ a.download="ats-training-"+key+"-"+today()+".csv";
+ a.click();
+
  URL.revokeObjectURL(a.href);
 }
 
-async function remove(table,id){
- if(!confirm("Delete this record?"))return;
- const {error}=await client.from(table).delete().eq("id",id);
- if(error)return msg(error.message);
- msg("Deleted.");await loadAll();
-}
 async function logout(){
  await client.auth.signOut();
  location.href="./index.html";
 }
 
 async function start(){
+
  try{
+
   const {data,error}=await client.auth.getSession();
+
   if(error)throw error;
+
   if(!data.session){
    $("loading").innerHTML='Please sign in through <a href="./index.html">ATS Office Management</a> first.';
    return;
   }
+
   const {data:profile,error:pe}=await client.from("profiles")
    .select("id,full_name,email,role,is_active")
-   .eq("id",data.session.user.id).single();
+   .eq("id",data.session.user.id)
+   .single();
+
   if(pe)throw pe;
+
   if(profile.role!=="admin"||profile.is_active!==true){
    await client.auth.signOut();
    throw new Error("Active ATS administrator access required.");
   }
+
   $("welcome").textContent="Welcome, "+(profile.full_name||profile.email);
+
   $("loading").hidden=true;
   $("app").hidden=false;
+
   await loadAll();
+
  }catch(e){
-  $("loading").textContent="Access error: "+e.message+" — Return to office login.";
+
+  $("loading").textContent=
+   "Access error: "+e.message+" — Return to office login.";
+
  }
 }
+
 client.auth.onAuthStateChange((event)=>{
  if(event==="SIGNED_OUT")location.href="./index.html";
 });
+
 start();
 </script>
 </body>
 </html>
-
