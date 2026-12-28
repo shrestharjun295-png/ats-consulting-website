@@ -87,7 +87,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN");
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const db={courses:[],enquiries:[],students:[],batches:[],payments:[],expenses:[],attendance:[]};
-let current="dashboard",busy=false;
+let current="dashboard",busy=false; let editingId=null; let editingTable=null;
 
 function msg(t){
  const x=$("message");x.textContent=t;x.style.display="block";
@@ -163,7 +163,74 @@ async function remove(table,id){
  msg("Deleted.");await loadAll();
 }
 function actions(table,id){
- return `<button class="danger" onclick="remove('${table}','${id}')">Delete</button>`;
+ return `
+ <div class="row">
+  <button class="secondary" onclick="editRecord('${table}','${id}')">✏ Edit</button>
+  <button class="danger" onclick="remove('${table}','${id}')">Delete</button>
+ </div>`;
+}
+
+function editRecord(table,id){
+ const pageMap={
+  training_courses:"courses",
+  training_enquiries:"enquiries",
+  training_students:"students",
+  training_batches:"batches",
+  training_payments:"payments",
+  training_expenses:"expenses",
+  training_attendance:"attendance"
+ };
+
+ const formMap={
+  training_courses:"courseForm",
+  training_enquiries:"enquiryForm",
+  training_students:"studentForm",
+  training_batches:"batchForm",
+  training_payments:"paymentForm",
+  training_expenses:"expenseForm",
+  training_attendance:"attendanceForm"
+ };
+
+ const dataMap={
+  training_courses:db.courses,
+  training_enquiries:db.enquiries,
+  training_students:db.students,
+  training_batches:db.batches,
+  training_payments:db.payments,
+  training_expenses:db.expenses,
+  training_attendance:db.attendance
+ };
+
+ const record=dataMap[table]?.find(x=>x.id===id);
+ if(!record)return msg("Record not found.");
+
+ editingId=id;
+ editingTable=table;
+
+ go(pageMap[table]);
+
+ const form=$(formMap[table]);
+ if(!form)return;
+
+ Object.entries(record).forEach(([key,value])=>{
+  const input=form.elements.namedItem(key);
+  if(input && value!==null && value!==undefined){
+   input.value=value;
+  }
+ });
+
+ const submit=form.querySelector('[type="submit"]');
+ if(submit)submit.textContent="Update Record";
+
+ msg("Edit the details and click Update Record.");
+}
+
+function cancelEdit(){
+ editingId=null;
+ editingTable=null;
+ render();
+ msg("Edit cancelled.");
+}
 }
 
 function dashboard(){
