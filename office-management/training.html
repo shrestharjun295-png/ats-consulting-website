@@ -79,10 +79,10 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 <script>
 "use strict";
 
-const URL="https://bruyoolphfzexpwbfrvc.supabase.co";
-const KEY="sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk";
-const client=window.supabase.createClient(URL,KEY);
-const $=id=>document.getElementById(id);
+const client = window.supabase.createClient(
+  "https://bruyoolphfzexpwbfrvc.supabase.co",
+  "sb_publishable_MIFWB5XE4WeiQFYqu2Zvsw_3g5SE4kk"
+);const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN");
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
