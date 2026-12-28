@@ -118,7 +118,11 @@ function selectField(label,name,list,value,display){
  return `<label>${label}<select name="${name}" required><option value="">Choose</option>${options(list,value,display)}</select></label>`;
 }
 function formButton(text="Save"){
- return `<div class="full"><button type="submit">${text}</button></div>`;
+ return `<div class="full row">
+  <button type="submit">${editingId?"Update Record":text}</button>
+  ${editingId?'<button type="button" class="secondary" onclick="cancelEdit()">Cancel</button>':""}
+ </div>`;
+}
 }
 function formData(e){
  return Object.fromEntries(new FormData(e.target).entries());
@@ -150,13 +154,25 @@ function go(page){
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
 
 async function save(table,data,id){
- let q=id?client.from(table).update(data).eq("id",id):client.from(table).insert(data);
+ let q=id
+  ?client.from(table).update(data).eq("id",id)
+  :client.from(table).insert(data);
+
  const {error}=await q;
- if(error){msg(error.message);return false}
- msg("Saved successfully.");
- await loadAll();return true;
-}
-async function remove(table,id){
+
+ if(error){
+  msg(error.message);
+  return false;
+ }
+
+ editingId=null;
+ editingTable=null;
+
+ msg(id?"Record updated successfully.":"Saved successfully.");
+
+ await loadAll();
+ return true;
+}async function remove(table,id){
  if(!confirm("Delete this record?"))return;
  const {error}=await client.from(table).delete().eq("id",id);
  if(error)return msg(error.message);
@@ -230,7 +246,6 @@ function cancelEdit(){
  editingTable=null;
  render();
  msg("Edit cancelled.");
-}
 }
 
 function dashboard(){
@@ -320,7 +335,7 @@ function payments(){
  ${field("Receipt number","receipt_no")}
  ${field("Note","note")}
  ${formButton("Receive payment")}</form>`)}</div>`+
- panel("Payment history",table(["Date","Student","Method","Receipt","Amount",""],db.payments.map(p=>`<tr><td>${esc(p.payment_date)}</td><td>${esc(student(p.student_id)?.name)}</td><td>${esc(p.method)}</td><td>${esc(p.receipt_no)}</td><td>${money(p.amount)}</td><td><button class="secondary" onclick="receipt('${p.id}')">Receipt</button></td></tr>`)));
+ panel("Payment history",table(["Date","Student","Method","Receipt","Amount",""],db.payments.map(p=>`<tr><td>${esc(p.payment_date)}</td><td>${esc(student(p.student_id)?.name)}</td><td>${esc(p.method)}</td><td>${esc(p.receipt_no)}</td><td>${money(p.amount)}</td><td>  <div class="row">   <button class="secondary" onclick="receipt('${p.id}')">Receipt</button>   ${actions("training_payments",p.id)}  </div> </td></tr>`)));
 }
 
 function expenses(){
@@ -378,7 +393,19 @@ $("app").addEventListener("submit",async e=>{
  if(f.id==="studentForm"&&d.discount>d.course_fee)return msg("Discount cannot exceed course fee.");
  if(f.id==="paymentForm"){
   const s=student(d.student_id);
-  if(!s||d.amount>due(s))return msg("Payment exceeds outstanding fee.");
+
+  const oldPayment=editingTable==="training_payments"
+    ?db.payments.find(p=>p.id===editingId)
+    :null;
+
+  const available=s
+    ?due(s)+(oldPayment&&oldPayment.student_id===s.id
+      ?Number(oldPayment.amount||0):0)
+    :0;
+
+  if(!s||d.amount>available||d.amount<=0)
+    return msg("Payment exceeds outstanding fee or amount is invalid.");
+}
  }
  if(f.id==="attendanceForm"){
   const exists=db.attendance.some(a=>a.student_id===d.student_id&&a.attendance_date===d.attendance_date);
